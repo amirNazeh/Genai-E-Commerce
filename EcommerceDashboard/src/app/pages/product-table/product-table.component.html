@@ -1,0 +1,83 @@
+<div>
+  <h1 class="text-center">Product Table</h1>
+  <div class="d-flex justify-content-between mb-2">
+    <div>
+      <label>Filters: </label>
+      <p-multiSelect
+        [options]="categoryList"
+        [(ngModel)]="selectedCategory"
+        optionLabel="name"
+        placeholder="Select Category "
+        class="mx-2"
+        (onChange)="onFilterChange()"
+      />
+
+      <p-multiSelect
+        [options]="tagList"
+        [(ngModel)]="selectedTags"
+        optionLabel="name"
+        placeholder="Select Tags"
+        (onChange)="onFilterChange()"
+      />
+
+      <input
+        [(ngModel)]="searchedName"
+        placeholder="search by name"
+        (ngModelChange)="onFilterChange()"
+        class="mx-2"
+      />
+    </div>
+    <button routerLink="/product-From" class="btn btn-primary">
+      Add Product
+    </button>
+  </div>
+  <h1 class="text-center mt-5" *ngIf="filteredProducts.length === 0">
+    No Product Yet
+  </h1>
+  <p-table
+    [value]="filteredProducts"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    *ngIf="filteredProducts.length > 0"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Categories</th>
+        <th>Tags</th>
+        <th>Image</th>
+        <!-- New column for the image -->
+        <th>Control</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-product let-i="index">
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>
+          <div *ngFor="let category of product.categories">
+            {{ category.name }}
+          </div>
+        </td>
+        <td>
+          <div *ngFor="let tag of product.tags">{{ tag.name }}</div>
+        </td>
+        <td>
+          <img
+            *ngIf="product.productColors?.[0]?.images?.[0]?.imageUrl"
+            [src]="getFullImageUrl(product.productColors[0].images[0].imageUrl)"
+            alt="Product Image"
+            style="width: 100px; height: auto"
+          />
+        </td>
+        <td>
+          <i
+            class="pi pi-file-edit"
+            routerLink="/product-From/{{ product.productId }}"
+          ></i>
+          <i class="pi pi-trash" (click)="deleteProduct(product.productId)"></i>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

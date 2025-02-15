@@ -1,0 +1,650 @@
+import { Component, QueryList, ViewChildren } from '@angular/core';
+import {
+  FormGroup,
+  FormBuilder,
+  Validators,
+  FormArray,
+  FormControl,
+} from '@angular/forms';
+import { CategoryService } from 'src/app/service/category.service';
+import { TagService } from 'src/app/service/tag.service';
+import { deleteDialog } from 'src/app/shared/dialog';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from 'src/app/service/product.service';
+import { ShippingService } from 'src/app/service/shipping.service';
+import { distinctUntilChanged } from 'rxjs';
+import { FileUpload } from 'primeng/fileupload';
+
+@Component({
+  selector: 'app-product-form',
+  templateUrl: './product-form.component.html',
+  styleUrls: ['./product-form.component.css'],
+})
+export class ProductFormComponent {
+  productForm!: FormGroup;
+  categoryList: any[] = [];
+  tagList: any[] = [];
+
+  selectedFiles: File[] = [];
+
+  shippingsList: any[] = [];
+
+  images: any[] = [];
+  dialog = {
+    categoryDialog: false,
+    tagDialog: false,
+    shippingsDialog: false,
+  };
+  id: string | null = null;
+  sizeType = ['M-L-S', 'Number', 'One Size'];
+  size = [
+    { size: 'XS' },
+
+    { size: 'S' },
+    { size: 'M' },
+    { size: 'L' },
+    { size: 'Xl' },
+    { size: 'XXL' },
+    { size: 'XXXL' },
+  ];
+
+  colors = [
+    'red',
+    'blue',
+    'green',
+    'yellow',
+    'orange',
+    'purple',
+    'pink',
+    'cyan',
+    'teal',
+    'magenta',
+    'lime',
+    'brown',
+    'black',
+    'white',
+    'gray',
+    'gold',
+    'silver',
+    'maroon',
+    'navy',
+    'olive',
+  ];
+  constructor(
+    private fb: FormBuilder,
+    private categoryService: CategoryService,
+    private tagService: TagService,
+    private shippingService: ShippingService,
+    private route: ActivatedRoute,
+    private productService: ProductService
+  ) {
+    this.id = this.route.snapshot.paramMap.get('id');
+    if (this.id) {
+      this.getProductById();
+    }
+    this.getCategory();
+    this.getTag();
+    this.getShipping();
+  }
+
+  ngOnInit(): void {
+    this.productForm = this.fb.group({
+      name: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.pattern(/^(?!\d+$).+/),
+        ],
+      ],
+
+      description: ['', Validators.required],
+      weight: ['', [Validators.required, Validators.pattern(/^\d+(\.\d+)?$/)]],
+
+      dimensions: [
+        '',
+        [Validators.required, Validators.pattern('^[0-9]+\\*[0-9]+\\*[0-9]+$')],
+      ],
+      sizeType: ['One Size', Validators.required],
+      selectedSizes: this.fb.array([], Validators.required),
+      productColors: this.fb.array([], Validators.required),
+      categories: this.fb.array([], Validators.required),
+      tags: this.fb.array([]),
+      shippings: this.fb.array([], Validators.required),
+    });
+    this.addProductColors();
+    !this.id && this.setOneSizeDefault();
+  }
+  setOneSizeDefault() {
+    this.productForm.setControl(
+      'selectedSizes',
+      this.fb.array([this.fb.group({ size: 'One Size' })])
+    );
+    this.onSelectedSizeChange('One Size');
+  }
+  get sizesArray(): any {
+    return this.productForm.get('selectedSizes') as FormArray;
+  }
+
+  onSizeTypeChange(value: string) {
+    this.clearSizes();
+
+    if (value === 'Number') {
+      this.productColors.controls.forEach((_, index) => {
+        const sizes = this.getSizes(index);
+        sizes.clear();
+      });
+      this.productForm.setControl(
+        'selectedSizes',
+        this.fb.array([this.fb.group({ size: ['', Validators.required] })])
+      );
+    } else if (value === 'M-L-S') {
+      this.productForm.setControl('selectedSizes', new FormControl([]));
+      this.productForm
+        .get('selectedSizes')
+        ?.setValidators([Validators.required]);
+    } else if (value === 'One Size') {
+      this.productForm.setControl(
+        'selectedSizes',
+        this.fb.array([this.fb.group({ size: 'One Size' })])
+      );
+      this.onSelectedSizeChange('One Size');
+    }
+  }
+  onSelectedSizeChange(event: any) {
+    console.log(event);
+    const size =
+      event?.target?.value || event?.target?.innerText || event.size || event;
+
+    this.productColors.controls.forEach((_, index) => {
+      const sizes = this.getSizes(index);
+
+      this.onSizeToggle(size, index);
+
+      // this.sizesArray.value.forEach((item: any) => {
+      //   this.onSizeToggle(item.size, index);
+      // });
+    });
+  }
+  addSizeInput() {
+    this.sizesArray.push(this.fb.group({ size: ['', Validators.required] }));
+  }
+
+  removeSizeInput(index: number) {
+    const value = this.sizesArray.at(index)?.value;
+    console.log(value);
+    if (value !== undefined) {
+      this.sizesArray.removeAt(index);
+      this.onSelectedSizeChange(value);
+    }
+  }
+  clearSizes() {
+    this.productColors.controls.forEach((_, index) => {
+      const sizes = this.getSizes(index);
+      sizes.clear();
+    });
+  }
+  onIsMainTogle(index: any) {
+    this.productColors.controls.forEach((control, i) => {
+      control.get('isMain')?.setValue(i === index);
+    });
+  }
+  get productColors(): FormArray {
+    return this.productForm.get('productColors') as FormArray;
+  }
+
+  get categories(): FormArray {
+    return this.productForm.get('categories') as FormArray;
+  }
+
+  get tags(): FormArray {
+    return this.productForm.get('tags') as FormArray;
+  }
+  get sizeTypeValue() {
+    return this.productForm.get('sizeType')?.value;
+  }
+  get shippings(): FormArray {
+    return this.productForm.get('shippings') as FormArray;
+  }
+  removePromotion(variantIndex: number, promotionIndex: number) {
+    this.getPromotions(variantIndex).removeAt(promotionIndex);
+  }
+  removeVariant(index: number): void {
+    this.productColors.removeAt(index);
+  }
+
+  onUploadImage(event: any, i: number) {
+    var j = 0;
+
+    // Get selected color from the form array
+    const selectedColor = this.productColors.controls[i].get('color')?.value || 'unknown-color';
+
+    // Replace spaces with underscores for safe file naming
+    const colorName = selectedColor.replace(/\s+/g, '_').toLowerCase();
+
+    for (let file of event.files) {
+      const newFileName = colorName + '_' + j + '_' + file.name;
+      j++;
+      const fileWithUniqueId = new File([file], newFileName, {
+        type: file.type,
+        lastModified: file.lastModified,
+      });
+
+      // Here you might want to create the JSON object
+      const fileInfo = {
+        fileName: newFileName,
+      };
+
+      this.selectedFiles.push(fileWithUniqueId);
+    }
+  }
+  onRemoveImage(event: any): void {
+    // Use includes to check if the name of any selected file contains the name of the file to be removed
+    this.selectedFiles = this.selectedFiles.filter(
+      (file) => !file.name.includes(event.file.name)
+    );
+  }
+
+  addProductColors() {
+    this.productColors.push(
+      this.fb.group({
+        name: [''],
+        color: ['', Validators.required],
+        colorId: [''],
+        description: [''],
+        isMain: [this.productColors.length === 0, Validators.required],
+        images: this.fb.array([]),
+        sizes: this.fb.array([]),
+        promotions: this.fb.array([]),
+      })
+    );
+
+    const colorIndex = this.productColors?.length - 1;
+
+    this.sizesArray?.value.forEach((item: any) => {
+      this.onSizeToggle(item.size, colorIndex);
+    });
+  }
+  getSizes(colorIndex: number): FormArray {
+    return this.productColors.at(colorIndex).get('sizes') as FormArray;
+  }
+
+  onSizeToggle(size: any, colorIndex: number) {
+    const sizes = this.getSizes(colorIndex);
+
+    const index = sizes.controls.findIndex(
+      (group) => group.value.size === size
+    );
+    const isInclude = this.sizesArray.value.some(
+      (item: any) => item.size === size
+    );
+
+    if (isInclude && index === -1) {
+      sizes.push(
+        this.fb.group({
+          size: [size],
+          stock: [
+            '',
+            [Validators.required, Validators.pattern(/^\d+(\.\d+)?$/)],
+          ],
+          sku: ['', Validators.required],
+          price: [
+            '',
+            [Validators.required, Validators.pattern(/^\d+(\.\d+)?$/)],
+          ],
+          promotions: this.fb.array([]),
+        })
+      );
+    } else {
+      if (!isInclude && index !== -1) {
+        sizes.removeAt(index);
+      }
+    }
+  }
+  removeSize(colorIndex: number, sizeIndex: number) {
+    const sizes = this.getSizes(colorIndex);
+
+    sizes.removeAt(sizeIndex);
+  }
+  isSizeSelected(size: any, colorIndex: number): boolean {
+    return (
+      this.getSizes(colorIndex).controls.findIndex(
+        (group) => group.value.size === size
+      ) !== -1
+    );
+  }
+  addSizePromotion(colorIndex: number, sizeIndex: number) {
+    const sizes = this.getSizes(colorIndex);
+    const promotions = sizes.at(sizeIndex).get('promotions') as FormArray;
+    promotions.push(
+      this.fb.group({
+        description: ['', Validators.required],
+        discountType: ['', Validators.required],
+        discountValue: ['', Validators.required],
+        startDate: ['', Validators.required],
+        endDate: ['', Validators.required],
+      })
+    );
+  }
+  getPromotionsForSize(colorIndex: number, sizeIndex: number): FormArray {
+    const size = this.getSizes(colorIndex).at(sizeIndex);
+    return size.get('promotions') as FormArray;
+  }
+  removePromotionsForSize(
+    colorIndex: number,
+    sizeIndex: number,
+    promotionIndex: number
+  ) {
+    const promotionsSizeArray = this.getPromotionsForSize(
+      colorIndex,
+      sizeIndex
+    );
+
+    promotionsSizeArray.removeAt(promotionIndex);
+  }
+  addshippings() {
+    this.shippings.push(
+      this.fb.group({
+        companyName: [''],
+        cost: [''],
+        deleveryTime: [''],
+      })
+    );
+  }
+
+  addPromotion(variantIndex: number) {
+    console.log(variantIndex);
+    this.getPromotions(variantIndex).push(
+      this.fb.group({
+        description: ['', Validators.required],
+        discountType: ['', Validators.required],
+        discountValue: ['', Validators.required],
+        startDate: ['', Validators.required],
+        endDate: ['', Validators.required],
+      })
+    );
+  }
+
+  getPromotions(variantIndex: number): FormArray {
+    const productVariant = this.productColors.at(variantIndex) as FormGroup;
+    return productVariant.get('promotions') as FormArray;
+  }
+
+  onCategoryChange(event: any) {
+    const tags = this.productForm.get('categories') as FormArray;
+    if (event.target.checked) {
+      tags.push(this.fb.group({ name: event.target.value }));
+    } else {
+      const index = tags.controls.findIndex(
+        (control) => control.get('name')?.value === event.target.value
+      );
+      if (index >= 0) {
+        tags.removeAt(index);
+      }
+    }
+  }
+  isChecked(control: string, name: string): boolean {
+    const tags = this.productForm.get(control) as FormArray;
+    return tags.controls.some((control) => control.get('name')?.value === name);
+  }
+  onTagChange(event: any) {
+    const tags = this.productForm.get('tags') as FormArray;
+    if (event.target.checked) {
+      tags.push(this.fb.group({ name: event.target.value }));
+    } else {
+      const index = tags.controls.findIndex(
+        (control) => control.get('name')?.value === event.target.value
+      );
+      if (index >= 0) {
+        tags.removeAt(index);
+      }
+    }
+  }
+
+  onshippingsChange(event: any, ship: any) {
+    console.log(ship);
+    if (event.target.checked) {
+      const formattedShip = this.fb.group({
+        ...ship,
+        governorates: this.fb.array(
+          ship.governorates.map((gov: any) => this.fb.group(gov))
+        ),
+      });
+
+      this.shippings.push(formattedShip);
+      console.log(this.shippings.value);
+    } else {
+      const index = this.shippings.controls.findIndex(
+        (control) => control.get('name')?.value === ship.name
+      );
+      if (index >= 0) {
+        this.shippings.removeAt(index);
+      }
+    }
+  }
+
+  getProductById() {
+    this.productService.getProductById(this.id).subscribe({
+      next: (response) => {
+        this.generateForm(response);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
+  }
+  generateForm(data: any) {
+    const formControls: any = {};
+
+    Object.keys(data).forEach((key) => {
+      if (Array.isArray(data[key])) {
+        formControls[key] = this.fb.array(
+          data[key].map((item: any) => this.fb.group(item))
+        );
+      } else {
+        formControls[key] = this.fb.control(data[key]);
+      }
+    });
+
+    this.productForm = this.fb.group(formControls);
+  }
+  addProduct() {
+    const formData = new FormData();
+    formData.append('product', JSON.stringify(this.productForm.value));
+    Array.from(this.selectedFiles).forEach((file) => {
+      formData.append('images', file);
+    });
+
+    console.log(formData);
+
+    this.productService.addProduct(formData).subscribe({
+      next: (response) => {
+        console.log(response);
+        this.restForm();
+      },
+    });
+  }
+
+  updateProduct(data: any) {
+    this.productService.updateProduct(data).subscribe({
+      next: (response) => {
+        console.log(response);
+        this.productForm.reset();
+      },
+    });
+  }
+  onSubmit() {
+    console.log(this.productForm.value);
+
+    if (this.productForm.invalid) {
+      this.productForm.markAllAsTouched();
+      return;
+    } else if (this.productForm.valid) {
+      if (this.id) {
+        this.updateProduct(this.productForm.value);
+      } else {
+        this.addProduct();
+      }
+    } else {
+      console.log('Form is invalid');
+    }
+  }
+  @ViewChildren('fileUpload') fileUploads!: QueryList<FileUpload>;
+  restForm() {
+    const productColors = this.productForm.get('productColors') as FormArray;
+
+    productColors.controls.forEach((control, index) => {
+      control.reset();
+      control.patchValue({
+        isMain: index === 0,
+      });
+    });
+    this.productForm.reset({
+      sizeType: 'One Size',
+      productColors: productColors.value,
+    });
+    (this.productForm.get('categories') as FormArray).clear();
+    (this.productForm.get('tags') as FormArray).clear();
+    (this.productForm.get('shippings') as FormArray).clear();
+    this.clearSizes();
+    this.setOneSizeDefault();
+    this.fileUploads.forEach((fileUpload) => fileUpload.clear());
+    this.selectedFiles = [];
+  }
+  getCategory() {
+    this.categoryService.getCategories().subscribe({
+      next: (response) => {
+        console.log(response);
+        this.categoryList = response;
+        console.log(this.categoryList);
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
+  }
+
+  addCategory(data: any) {
+    console.log(data.value);
+    this.categoryService.addCategories(data.value).subscribe({
+      next: (res) => {
+        this.dialog.categoryDialog = false;
+        data.reset();
+        this.getCategory();
+      },
+      error: (error) => {
+        console.log(error);
+        this.dialog.categoryDialog = false;
+      },
+    });
+  }
+
+  deleteCategory(id: any) {
+    deleteDialog().then((result) => {
+      if (result.isConfirmed) {
+        this.categoryService.deleteCategories(id).subscribe({
+          next: () => {
+            this.getCategory();
+          },
+          error: (error) => {
+            console.log(error);
+          },
+        });
+      }
+    });
+  }
+
+  getTag() {
+    this.tagService.getTags().subscribe({
+      next: (response) => {
+        console.log(response);
+        this.tagList = response;
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
+  }
+
+  addTag(data: any) {
+    console.log(data.value);
+    this.tagService.addTags(data.value).subscribe({
+      next: (res) => {
+        console.log(res);
+        this.dialog.tagDialog = false;
+        data.reset();
+
+        this.getTag();
+      },
+      error: (error) => {
+        console.log(error);
+        this.dialog.tagDialog = false;
+      },
+    });
+  }
+
+  deleteTag(id: any) {
+    deleteDialog().then((result) => {
+      if (result.isConfirmed) {
+        this.tagService.deleteTags(id).subscribe({
+          next: (res) => {
+            console.log(res);
+            this.getTag();
+          },
+          error: (error) => {
+            console.log(error);
+          },
+        });
+      }
+    });
+  }
+
+  getShipping() {
+    this.shippingService.getAllShippings().subscribe({
+      next: (response) => {
+        console.log(response);
+        this.shippingsList = response;
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
+  }
+
+  addShipping(data: any) {
+    console.log(data.value);
+    this.shippingService.addShipping(data.value).subscribe({
+      next: (res) => {
+        this.dialog.shippingsDialog = false;
+        data.reset();
+        this.getShipping();
+      },
+      error: (error) => {
+        console.log(error);
+        this.dialog.shippingsDialog = false;
+      },
+    });
+  }
+
+  deleteShipping(id: any) {
+    deleteDialog().then((result) => {
+      if (result.isConfirmed) {
+        this.shippingService.deleteShipping(id).subscribe({
+          next: () => {
+            this.getShipping();
+          },
+          error: (error) => {
+            console.log(error);
+          },
+        });
+      }
+    });
+  }
+
+  scrollEnd() {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: 'smooth',
+    });
+  }
+}

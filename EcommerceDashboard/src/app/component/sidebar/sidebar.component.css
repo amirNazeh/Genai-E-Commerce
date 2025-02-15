@@ -1,0 +1,57 @@
+::ng-deep .p-sidebar-left {
+  transition: width 0.1s ease-in-out;
+}
+
+::ng-deep .mini-sidebar .p-sidebar-left {
+  width: 5rem !important;
+}
+
+::ng-deep .p-sidebar-left {
+  width: 15rem !important;
+}
+
+::ng-deep .p-sidebar-mask {
+  background: none !important;
+}
+.menu {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+i {
+  font-size: 20px !important;
+  font-weight: bold !important;
+}
+.menu li:hover {
+  background-color: #f0f0f0;
+}
+
+.menu li.active {
+  background-color: #2f8df1;
+  color: white;
+}
+.mini-item {
+  justify-content: center;
+}
+
+.mini-item span {
+  display: none;
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+}

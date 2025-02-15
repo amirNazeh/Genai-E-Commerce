@@ -1,0 +1,59 @@
+package net.genai.ecommerce.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import net.genai.ecommerce.dto.CategoryDto;
+import net.genai.ecommerce.model.Category;
+import net.genai.ecommerce.response.ErrorResponse;
+import net.genai.ecommerce.response.OkResponse;
+import net.genai.ecommerce.service.CategoryService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@RestController
+@RequestMapping("/ecommerce")
+@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/" })
+public class CategoryController {
+    @Autowired
+    private CategoryService categoryService;
+
+    @PostMapping("/addcategory")
+    public ResponseEntity<?> addCategory(@RequestBody Category category) {
+        categoryService.saveCategory(category);
+        return ResponseEntity.ok(category);
+    }
+
+    @GetMapping("/getCategories")
+    public ResponseEntity<?> getCategories() {
+        List<CategoryDto> categoryDtos = new ArrayList<>();
+        List<Category> categories = categoryService.getCategories();
+        for (Category category : categories) {
+            CategoryDto categoryDto = new CategoryDto();
+            categoryDto.setCategoryId(category.getCategoryId());
+            categoryDto.setName(category.getName());
+            categoryDtos.add(categoryDto);
+        }
+        return ResponseEntity.ok(categoryDtos);
+    }
+
+    @PostMapping("/delete/category")
+    public ResponseEntity<?> deleteCategory(@RequestBody Category category) {
+    	System.out.println(category.toString());
+        Optional<Category> deleteCategory = categoryService.deleteCategory(category.getCategoryId());
+        if (deleteCategory.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ErrorResponse("Category with ID " + category.getCategoryId() + " not found."));
+        }
+        return ResponseEntity.ok(new OkResponse("the Category is deleted"));
+    }
+}

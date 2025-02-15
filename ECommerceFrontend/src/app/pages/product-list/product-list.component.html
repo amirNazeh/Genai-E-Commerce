@@ -1,0 +1,34 @@
+<div class="row w-100 p-3">
+  <div
+    *ngFor="let product of filteredProducts"
+    class="col-md-3 col-sm-6 col-12"
+  >
+    <ng-container
+      *ngFor="let color of product.productColors; let variantIndex = index"
+    >
+      <div
+        *ngIf="color.isMain"
+        class="card pointer mt-3"
+        [routerLink]="['/productDetails', product.productId, color.colorId]"
+      >
+        <img
+          [src]="'http://localhost:5010/' + color.images[0]?.imageUrl"
+          alt="product image"
+          class="product-image card-img-top"
+        />
+
+        <div class="card-body">
+          <h3 class="product-name card-title">{{ product.name }}</h3>
+
+          <p class="m-0">{{ product.description }}</p>
+
+          <p class="m-0">price: {{ color.sizes[0].price }} l.e</p>
+
+          <p class="m-0">color: {{ color.color }}</p>
+
+          <p class="m-0">dimensions: {{ product.dimensions }}</p>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

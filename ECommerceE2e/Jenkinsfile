@@ -1,0 +1,69 @@
+pipeline {
+    agent any
+
+    environment {
+        // Define the local paths for your frontend and backend projects
+        FRONTEND_PATH = 'C:/Users/anai19/Documents/gpttoolFronend/gpttool'
+        BACKEND_PATH = 'C:/Users/anai19/Documents/workspace-spring-tool-suite-4-4.11.0.RELEASE/gpttoolmaven-4'
+        E2E_TESTS_PATH = 'C:/Users/anai19/Documents/workspace-spring-tool-suite-4-4.11.0.RELEASE/e2e-test'
+    }
+
+    stages {
+        stage('Prepare') {
+            steps {
+                // Clean workspace
+                cleanWs()
+                // Copy or sync the local repository to the Jenkins workspace
+                // You might need to adjust these commands based on your OS and file structure
+                
+                
+                
+            }
+        }
+        
+        stage('Build Frontend') {
+            steps {
+                script {
+						// Change to the FRONTEND_PATH directory and run npm commands
+						bat """
+						cd /d "${FRONTEND_PATH}"
+						ng serve						
+						"""
+					}
+                
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                script {
+                    // Use 'withMaven' step to run Maven commands
+                    withMaven(
+                        maven: 'Maven 3.9.6',
+                    ) {                        
+                        bat """cd /d "${BACKEND_PATH}" mvn clean install"""
+                    }
+                }
+            }
+        }
+
+        stage('Run E2E Tests') {
+            steps {
+               script {
+						bat """						
+							cd /d "${E2E_TESTS_PATH}"                    
+							mvn test
+						"""
+                }
+            }
+        }
+    }
+    post {
+        always {
+            // Collect artifacts or perform cleanup
+            // For example, archive the test results
+            archiveArtifacts artifacts: '**/target/*.jar', allowEmptyArchive: true
+            junit '**/target/surefire-reports/TEST-*.xml'
+        }
+    }
+}

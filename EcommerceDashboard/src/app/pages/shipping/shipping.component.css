@@ -1,0 +1,47 @@
+input,
+textarea {
+  width: 100%;
+}
+button {
+  margin: auto;
+  margin-block: 10px;
+}
+p-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+p-table th,
+p-table td {
+  text-align: center;
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+  border: 1px solid #ddd;
+}
+p-table td {
+  text-align: center;
+}
+p-table th {
+  text-align: center;
+  background-color: #f4f4f4;
+  font-weight: bold;
+  border-bottom: 2px solid #bbb;
+}
+i {
+  cursor: pointer;
+}
+::ng-deep p-menu a {
+  text-decoration: none;
+  font-size: large;
+}
+::ng-deep .p-dropdown {
+  width: 100%;
+}
+::ng-deep .p-dropdown-items {
+  padding: 0;
+}
+.card {
+  text-align: center;
+  padding: 10px;
+}

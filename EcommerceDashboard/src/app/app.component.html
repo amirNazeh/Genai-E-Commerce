@@ -1,0 +1,4 @@
+<app-sidebar (sidebarToggled)="onSidebarToggle($event)" />
+<div class="content" [style.margin-inline-start.rem]="isSidebarOpen ? 5 : 15">
+  <router-outlet></router-outlet>
+</div>

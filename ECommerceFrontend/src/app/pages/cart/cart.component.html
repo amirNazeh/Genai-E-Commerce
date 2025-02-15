@@ -1,0 +1,51 @@
+<div class="container my-4 text-center">
+  <h2 class="mb-3">Cart</h2>
+  <table class="table table-bordered" *ngIf="cartList && cartList.length > 0">
+    <thead class="table-light align-items-center">
+      <tr>
+        <th>#</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of cartList; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>
+          <img
+            [src]="'http://localhost:5010/' + product.images[0]?.imageUrl"
+            alt="{{ product.name }}"
+            class="img-thumbnail"
+            style="width: 60px; height: 60px; object-fit: cover"
+          />
+        </td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.sizes[0].price }}</td>
+        <td>
+          <i
+            class="bi bi-trash"
+            (click)="removeFromCart(product.variantId)"
+            style="cursor: pointer"
+            title="Remove from cart"
+          ></i>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+        <td colspan="2">
+          <strong>{{ getTotalPrice() }}</strong>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+  <h6
+    *ngIf="(cartList && cartList.length === 0) || !cartList"
+    class="text-center text-muted"
+  >
+    Your cart is empty.
+  </h6>
+</div>
