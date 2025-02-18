@@ -475,6 +475,18 @@ export class ProductFormComponent {
   }
   onSubmit() {
     console.log(this.productForm.value);
+    if (this.productForm.invalid) {
+      this.productForm.markAllAsTouched();
+      return;
+    } else if (this.productForm.valid) {
+      if (this.id) {
+        this.updateProduct(this.productForm.value);
+      } else {
+        this.addProduct();
+      }
+    } else {
+      console.log('Form is invalid');
+    }
 
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();

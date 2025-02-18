@@ -1,19 +1,13 @@
 package de.backend.app.productformpage;
 
+import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ProductFormComp extends ProductFormWebElement {
-
 
 
     public void checkProductFormPageExist() {
@@ -33,17 +27,6 @@ public class ProductFormComp extends ProductFormWebElement {
         addTagButton.click();
     }
 
-    public void clickAddShippingButton() throws InterruptedException {
-        WebElement addShippingButton = getAddShippingButtonElement();
-        CheckIfNotNull(addShippingButton, "Add Shipping Button");
-        Actions actions = new Actions(getDriver());
-        actions.scrollToElement(addShippingButton);
-        WebDriverWait wait = new WebDriverWait(getDriver(),Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOf(addShippingButton));
-        actions.click(addShippingButton).perform();
-
-    }
-
     public void checkCategoryDialogOpened() {
         WebElement openDialog = getAddCategoryDialogElement();
         CheckIfNotNull(openDialog, "Open Category Dialog");
@@ -52,11 +35,6 @@ public class ProductFormComp extends ProductFormWebElement {
     public void checkTagDialogOpened() {
         WebElement openDialog = getAddTagDialogElement();
         CheckIfNotNull(openDialog, "Open Tag Dialog");
-    }
-
-    public void checkShippingDialogOpened() {
-        WebElement openDialog = getAddShippingDialogElement();
-        CheckIfNotNull(openDialog, "Open Shipping Dialog");
     }
 
     public void enterCategoryName(String categoryName) {
@@ -69,18 +47,6 @@ public class ProductFormComp extends ProductFormWebElement {
         WebElement addTagName = getTagNameInputElement();
         CheckIfNotNull(addTagName, "Add Tag Button");
         addTagName.sendKeys(tagName);
-    }
-    public void enterShippingData(String companyName, String cost, String deliveryTime) {
-        List<WebElement> fillShippingData = getShippingFormElements();
-        fillShippingData.get(0).sendKeys(companyName);
-        fillShippingData.get(1).sendKeys(cost);
-        fillShippingData.get(2).sendKeys(deliveryTime);
-    }
-
-    public void enterShippingCompanyName(String companyName) {
-        WebElement addTagName = getShippingCompanyNameInputElement();
-        CheckIfNotNull(addTagName, "Add Tag Button");
-        addTagName.sendKeys("tagName");
     }
 
     public void checkAddButtonIsExist() {
@@ -104,13 +70,6 @@ public class ProductFormComp extends ProductFormWebElement {
         WebElement addTagButton = getAddTagNameButton();
         if (addTagButton.isEnabled()) {
             addTagButton.click();
-        }
-    }
-    public void clickAddShippingButtonInsideDialog() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfNotNull(addShippingButton, "Add Shipping Button");
-        if (addShippingButton.isEnabled()) {
-            addShippingButton.click();
         }
     }
 
@@ -143,18 +102,6 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfDuplicationIsExist(duplicationIsExist, "Tag name");
     }
 
-    public void checkNoDuplicationOccurredInShipping(String companyName, String cost, String deliveryTime) {
-        boolean duplicationIsExist = false;
-        WebElement div = getDivContainsShippingCheckBox();
-        try {
-            div.findElement(By.xpath("//div[contains(text(), ' "+companyName+","+cost+","+deliveryTime+" ')]"));
-            duplicationIsExist = true;
-            CheckIfDuplicationIsExist(duplicationIsExist, "shipping");
-        }catch (NoSuchElementException e){
-            logger.info("There is no duplication");
-        }
-    }
-
     public void clickAddButtonIsDisabled() {
         WebElement addCategoryButton = getAddCategoryNameButton();
         CheckIfAddButtonIsDisabled(addCategoryButton, "Add Category Button");
@@ -163,16 +110,6 @@ public class ProductFormComp extends ProductFormWebElement {
     public void clickAddTagButtonIsDisabled() {
         WebElement addTagButton = getAddTagNameButton();
         CheckIfAddButtonIsDisabled(addTagButton, "Add Tag Button");
-    }
-
-    public void checkAddShippingButtonIsDisabled() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfAddButtonIsDisabled(addShippingButton, "Add Shipping Button");
-    }
-
-    public void checkAddShippingButtonIsEnabled() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfAddButtonIsEnabled(addShippingButton, "Add Shipping Button");
     }
 
     public void checkClosedButtonIsExist() {
@@ -185,11 +122,6 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(closeTagDialogButton, "Close Tag Button");
     }
 
-    public void checkCloseShippingButtonIsExist() {
-        WebElement closeShippingDialogButton = getClosedButtonInShippingDialog();
-        CheckIfNotNull(closeShippingDialogButton, "Close Shipping Button");
-    }
-
     public void clickCloseButton() {
         WebElement closeDialogButton = getClosedButtonInDialog();
         closeDialogButton.click();
@@ -197,11 +129,6 @@ public class ProductFormComp extends ProductFormWebElement {
 
     public void clickCloseTagButton() {
         WebElement closeDialogButton = getClosedButtonInTagDialog();
-        closeDialogButton.click();
-    }
-
-    public void clickCloseShippingButton() {
-        WebElement closeDialogButton = getClosedButtonInShippingDialog();
         closeDialogButton.click();
     }
 
@@ -217,13 +144,6 @@ public class ProductFormComp extends ProductFormWebElement {
         waitForAFixedPeriod(3);
         CheckIfNotNull(tagDialogElement, "Tag Dialog Element");
         CheckIfDialogDismissed(tagDialogElement, "Tag Dialog Element");
-    }
-
-    public void checkShippingDialogIsClosed() {
-        WebElement shippingDialogElement = getAddShippingDialogElement();
-        waitForAFixedPeriod(3);
-        CheckIfNotNull(shippingDialogElement, "Shipping Dialog Element");
-        CheckIfDialogDismissed(shippingDialogElement, "Shipping Dialog Element");
     }
 
     public void checkCategoryIsExist() {
@@ -269,13 +189,6 @@ public class ProductFormComp extends ProductFormWebElement {
         getAllButtons.get(0).click();
     }
 
-    public void checkDeleteCategoryDialogIsClosed() {
-        WebElement deleteCategoryDialog = getDeleteDialog();
-        CheckIfNotNull(deleteCategoryDialog, "Category Dialog Element");
-        waitForAFixedPeriod(3);
-        CheckIfDialogDismissed(deleteCategoryDialog, "Category Dialog Element");
-    }
-
     public void checkTheCategoryIsExist(String CATEGORY_NAME) {
         boolean isFound = false;
         WebElement div = getDivContainsCheckBox();
@@ -310,28 +223,6 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfTheCategoryOrTagAdded(isFound, "new category");
     }
 
-    public void checkThatShippingAddedSuccessfully(String companyName, String cost, String deliveryTime) {
-        WebElement div = getDivContainsShippingCheckBox();
-        try {
-            div.findElement(By.xpath("//div[contains(text(), ' "+companyName+","+cost+","+deliveryTime+" ')]"));
-        }catch (NoSuchElementException e){
-            CheckIfTheCategoryOrTagAdded(false, "new shipping");
-        }
-
-//        List<WebElement> checkbox = div.findElements(By.tagName("div"));
-//        for (WebElement element : checkbox) {
-//            String shippingData = String.valueOf(element.findElement(By.tagName("input")).getAttribute("value"));
-//            String[] parts = shippingData.split(",");
-//            String part1 = parts[0];
-//            String part2 = parts[1];
-//            String part3 = parts[2];
-//            if (part1.equals(companyName) && part2.equals(cost) && part3.equals(deliveryTime)) {
-//                isFound = true;
-//                break;
-//            }
-//        }
-//        CheckIfTheCategoryOrTagAdded(isFound, "new shipping");
-    }
 
     public void checkTheCategoryIsDeleted(String categoryName) {
         boolean isFound = false;
@@ -405,10 +296,282 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(getDialogAppears, "dialog");
     }
 
-    public void checkDeleteTagDialogIsClosed() {
+/*
+    public void clickAddShippingButton() throws InterruptedException {
+        WebElement addShippingButton = getAddShippingButtonElement();
+        CheckIfNotNull(addShippingButton, "Add Shipping Button");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(addShippingButton);
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOf(addShippingButton));
+        actions.click(addShippingButton).perform();
+
+    }
+
+    public void checkShippingDialogOpened() {
+        WebElement openDialog = getAddShippingDialogElement();
+        CheckIfNotNull(openDialog, "Open Shipping Dialog");
+    }
+
+
+    public void enterShippingData(String companyName, String cost, String deliveryTime) {
+        List<WebElement> fillShippingData = getShippingFormElements();
+        fillShippingData.get(0).sendKeys(companyName);
+        fillShippingData.get(1).sendKeys(cost);
+        fillShippingData.get(2).sendKeys(deliveryTime);
+    }
+
+    public void enterShippingCompanyName(String companyName) {
+        WebElement addTagName = getShippingCompanyNameInputElement();
+        CheckIfNotNull(addTagName, "Add Tag Button");
+        addTagName.sendKeys("tagName");
+    }
+
+    public void clickAddShippingButtonInsideDialog() {
+        WebElement addShippingButton = getAddShippingButton();
+        CheckIfNotNull(addShippingButton, "Add Shipping Button");
+        if (addShippingButton.isEnabled()) {
+            addShippingButton.click();
+        }
+    }
+
+    public void checkNoDuplicationOccurredInShipping(String companyName, String cost, String deliveryTime) {
+        boolean duplicationIsExist = false;
+        WebElement div = getDivContainsShippingCheckBox();
+        try {
+            div.findElement(By.xpath("//div[contains(text(), ' " + companyName + "," + cost + "," + deliveryTime + " ')]"));
+            duplicationIsExist = true;
+            CheckIfDuplicationIsExist(duplicationIsExist, "shipping");
+        } catch (NoSuchElementException e) {
+            logger.info("There is no duplication");
+        }
+    }
+
+    public void checkAddShippingButtonIsDisabled() {
+        WebElement addShippingButton = getAddShippingButton();
+        CheckIfAddButtonIsDisabled(addShippingButton, "Add Shipping Button");
+    }
+
+    public void checkAddShippingButtonIsEnabled() {
+        WebElement addShippingButton = getAddShippingButton();
+        CheckIfAddButtonIsEnabled(addShippingButton, "Add Shipping Button");
+    }
+
+    public void checkCloseShippingButtonIsExist() {
+        WebElement closeShippingDialogButton = getClosedButtonInShippingDialog();
+        CheckIfNotNull(closeShippingDialogButton, "Close Shipping Button");
+    }
+
+    public void clickCloseShippingButton() {
+        WebElement closeDialogButton = getClosedButtonInShippingDialog();
+        closeDialogButton.click();
+    }
+
+    public void checkShippingDialogIsClosed() {
+        WebElement shippingDialogElement = getAddShippingDialogElement();
+        waitForAFixedPeriod(3);
+        CheckIfNotNull(shippingDialogElement, "Shipping Dialog Element");
+        CheckIfDialogDismissed(shippingDialogElement, "Shipping Dialog Element");
+    }
+
+    public void checkDeleteCategoryDialogIsClosed() {
+        WebElement deleteCategoryDialog = getDeleteDialog();
+        CheckIfNotNull(deleteCategoryDialog, "Category Dialog Element");
+        waitForAFixedPeriod(3);
+        CheckIfDialogDismissed(deleteCategoryDialog, "Category Dialog Element");
+    }
+
+    public void checkDeleteTagDialogIsClosed () {
         WebElement getDialogClosed = getDeleteDialog();
         CheckIfNotNull(getDialogClosed, "dialog");
         CheckIfDialogDismissed(getDialogClosed, "dialog");
+    }
+ */
+
+    public void fillProductNameField(String productName){
+        WebElement getProductName = getProductNameField();
+        CheckIfNotNull(getProductName, "Product Name Field");
+        getProductName.sendKeys(productName);
+    }
+
+    public void fillProductWeightField(String productWeight){
+        WebElement getProductWeight = getProductWeightField();
+        CheckIfNotNull(getProductWeight, "Product Weight Field");
+        getProductWeight.sendKeys(productWeight);
+    }
+    public void fillProductDimensionsField(String productDimensions){
+        WebElement getProductDimensions = getProductDimensionsField();
+        CheckIfNotNull(getProductDimensions, "Product Dimensions Field");
+        getProductDimensions.sendKeys(productDimensions);
+    }
+    public void fillProductDescriptionField(String productDescription){
+        WebElement getProductDescription = getProductDescriptionField();
+        CheckIfNotNull(getProductDescription, "Product Description Field");
+        getProductDescription.sendKeys(productDescription);
+    }
+
+    public void selectTheAddedCategory(String categoryName){
+        boolean isFound = false;
+        WebElement div = getDivContainsCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        for (WebElement element : checkbox) {
+            String value = element.findElement(By.tagName("input")).getAttribute("value");
+            if (value.equals(categoryName)) {
+                isFound = true;
+                element.findElement(By.tagName("input")).click();
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, "Checkbox");
+    }
+
+    public void selectTheAddedTag(String tagName){
+        boolean isFound = false;
+        WebElement div = getDivContainsTagCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        for (WebElement element : checkbox) {
+            String value = element.findElement(By.tagName("input")).getAttribute("value");
+            if (value.equals(tagName)) {
+                isFound = true;
+                element.findElement(By.tagName("input")).click();
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, "Checkbox");
+    }
+
+    public void selectMLSTab(){
+        WebElement mls = getMLSTab();
+        CheckIfNotNull(mls, "MLS");
+        mls.click();
+    }
+    public void selectNumberTab(){
+        WebElement number = getNumberTab();
+        CheckIfNotNull(number, "Number");
+        number.click();
+    }
+    public void selectOneSizeTab(){
+        WebElement oneSize = getOneSizeTab();
+        CheckIfNotNull(oneSize, "One Size");
+        String isChecked = oneSize.getAttribute("aria-checked");
+        if (isChecked.equals("false"))
+            oneSize.click();
+    }
+
+    public void fillProductColorOneNameField(String name){
+        WebElement colorSectionName = getProductColorOneNameField();
+        CheckIfNotNull(colorSectionName, "variant 1 name");
+        colorSectionName.sendKeys(name);
+    }
+    public void fillProductColorOneDescriptionField(String desc){
+        WebElement colorSectionDesc = getProductColorOneDescField();
+        CheckIfNotNull(colorSectionDesc, "variant 1 description");
+        colorSectionDesc.sendKeys(desc);
+    }
+
+    public void selectProductColorOneColor(){
+        WebElement colorList = getProductColorOneColorList();
+        CheckIfNotNull(colorList, "Color List");
+        colorList.click();
+        WebElement color = getColorFromList();
+        color.click();
+    }
+    public void selectProductColorOneIsMainCheckbox() {
+        WebElement isMainCheckbox = getProductColorOneIsMain();
+        if(!isMainCheckbox.isSelected()){
+            isMainCheckbox.click();
+        }
+    }
+
+    public void fillProductColorOneStockField() {
+        WebElement stock = getProductOneColorStock();
+        CheckIfNotNull(stock, "stock element");
+        stock.sendKeys(""+ RandomMethods.generateRandomNumber(101));
+    }
+
+    public void fillProductColorOneStockField(int order) {
+        WebElement stock = getProductOneColorStock(order);
+        CheckIfNotNull(stock, "stock element");
+        stock.sendKeys(""+ RandomMethods.generateRandomNumber(101));
+    }
+
+    public void fillProductColorOneSKUField() {
+        WebElement sku = getProductOneColorSKU();
+        CheckIfNotNull(sku, "SKU element");
+        sku.sendKeys("sku"+RandomMethods.generateRandomNumber(1001));
+    }
+
+    public void fillProductColorOneSKUField(int order) {
+        WebElement sku = getProductOneColorSKU(order);
+        CheckIfNotNull(sku, "SKU element");
+        sku.sendKeys("sku"+RandomMethods.generateRandomNumber(1001));
+    }
+
+    public void fillProductColorOnePriceField() {
+        WebElement price = getProductOneColorPrice();
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
+    }
+
+    public void fillProductColorOnePriceField(int order) {
+        WebElement price = getProductOneColorPrice(order);
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
+    }
+
+    // for sizing by number
+    public void fillSizeNumberField(int order){
+        WebElement num1 = getSizeInputField(order);
+        CheckIfNotNull(num1, "size field");
+        num1.sendKeys(""+RandomMethods.generateRandomNumber(101));
+    }
+
+    public void clickAddSizeButton(){
+        WebElement addSize = getAddSizeButton();
+        CheckIfNotNull(addSize, "Add Size Button");
+        addSize.click();
+    }
+
+    public void closeSizeNumber(int order){
+        WebElement closeSize = getCloseSizeInputField(order);
+        CheckIfNotNull(closeSize, "Close Size");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(closeSize);
+        actions.click(closeSize).perform();
+    }
+
+    public void chooseImageForProductColorOne(String[] imageArray){
+        WebElement image = getImageFromLocalDevice();
+        CheckIfNotNull(image, "image button");
+        image.click();
+        waitForAFixedPeriod(2);
+        // Locate the hidden file input
+        WebElement fileInput = getDriver().findElement(By.cssSelector("input[type='file']"));
+
+        // Upload an image
+        for (String s : imageArray) {
+            fileInput.sendKeys(s);
+        }
+
+    }
+
+    public void selectShippingCompany(){
+        WebElement shipping = getShippingCompanyCheckbox("JET Express");
+        CheckIfNotNull(shipping, "shipping checkbox");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(shipping);
+        if (!shipping.isSelected()) {
+            actions.click(shipping).perform();
+        }
+    }
+
+    public void addNewProduct(){
+        WebElement addProductButton = getAddProductButtonElement();
+        CheckIfNotNull(addProductButton, "Add Button");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(addProductButton);
+//        addProductButton.click();
+        actions.click(addProductButton).perform();
     }
 
 }
