@@ -45,6 +45,11 @@ input[type="checkbox"] {
   transform: translateY(-50%);
   color: #073681;
 }
+.size-selected .p-button.p-highlight {
+  background-color: green !important;
+  border: 2px solid darkgreen !important;
+  color: white !important;
+}
 ::ng-deep .p-selectbutton .p-button-label {
   margin-inline: 15px;
 }
@@ -52,4 +57,21 @@ input[type="checkbox"] {
   color: red;
   font-size: 0.9rem;
   margin-top: 5px;
+}
+.image-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline: 15px;
+  margin-block: 8px;
+}
+
+.uploaded-image {
+  width: 55px;
+  object-fit: contain;
+}
+.image-container button {
+  height: fit-content;
+  border-radius: 0;
+  margin: 0;
 }

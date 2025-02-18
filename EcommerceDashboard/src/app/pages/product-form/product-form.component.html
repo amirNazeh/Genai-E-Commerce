@@ -163,8 +163,7 @@
         [options]="size"
         [multiple]="true"
         optionLabel="size"
-        formControlName="selectedSizes"
-        (click)="onSelectedSizeChange($event)"
+        (click)="onSizeSelectSizeChange($event)"
       />
       <div
         *ngIf="
@@ -502,6 +501,24 @@
               [auto]="true"
               accept="image/*"
             >
+              <ng-template pTemplate="content">
+                <div
+                  *ngFor="let file of getCurrentImages(i); let imgIndex = index"
+                  class="image-container"
+                >
+                  <img
+                    [src]="getFullImageUrl(file.imageUrl)"
+                    class="uploaded-image"
+                  />
+                  <button
+                    type="button"
+                    (click)="removeCurrentImage(i, imgIndex)"
+                    class="btn btn-primary"
+                  >
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </ng-template>
             </p-fileUpload>
           </div>
         </div>

@@ -71,11 +71,20 @@
           />
         </td>
         <td>
-          <i
-            class="pi pi-file-edit"
+          <button
+            type="button"
+            class="btn btn-primary"
             routerLink="/product-From/{{ product.productId }}"
-          ></i>
-          <i class="pi pi-trash" (click)="deleteProduct(product.productId)"></i>
+          >
+            <i class="pi pi-file-edit"></i> Edit
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="deleteProduct(product.productId)"
+          >
+            <i class="bi bi-trash-fill"></i> Delete
+          </button>
         </td>
       </tr>
     </ng-template>

@@ -12,8 +12,9 @@ import { deleteDialog } from 'src/app/shared/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from 'src/app/service/product.service';
 import { ShippingService } from 'src/app/service/shipping.service';
-import { distinctUntilChanged } from 'rxjs';
+import { connect, distinctUntilChanged } from 'rxjs';
 import { FileUpload } from 'primeng/fileupload';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-product-form',
@@ -76,7 +77,8 @@ export class ProductFormComponent {
     private tagService: TagService,
     private shippingService: ShippingService,
     private route: ActivatedRoute,
-    private productService: ProductService
+    private productService: ProductService,
+    private imageService: ImageService
   ) {
     this.id = this.route.snapshot.paramMap.get('id');
     if (this.id) {
@@ -112,9 +114,10 @@ export class ProductFormComponent {
       tags: this.fb.array([]),
       shippings: this.fb.array([], Validators.required),
     });
-    this.addProductColors();
-    !this.id && this.setOneSizeDefault();
+    !this.id && this.addProductColors();
+    this.setOneSizeDefault();
   }
+
   setOneSizeDefault() {
     this.productForm.setControl(
       'selectedSizes',
@@ -143,6 +146,10 @@ export class ProductFormComponent {
       this.productForm
         .get('selectedSizes')
         ?.setValidators([Validators.required]);
+      // this.productForm.setControl(
+      //   'selectedSizes',
+      //   this.fb.array([], Validators.required)
+      // );
     } else if (value === 'One Size') {
       this.productForm.setControl(
         'selectedSizes',
@@ -153,6 +160,7 @@ export class ProductFormComponent {
   }
   onSelectedSizeChange(event: any) {
     console.log(event);
+
     const size =
       event?.target?.value || event?.target?.innerText || event.size || event;
 
@@ -217,7 +225,8 @@ export class ProductFormComponent {
     var j = 0;
 
     // Get selected color from the form array
-    const selectedColor = this.productColors.controls[i].get('color')?.value || 'unknown-color';
+    const selectedColor =
+      this.productColors.controls[i].get('color')?.value || 'unknown-color';
 
     // Replace spaces with underscores for safe file naming
     const colorName = selectedColor.replace(/\s+/g, '_').toLowerCase();
@@ -238,13 +247,35 @@ export class ProductFormComponent {
       this.selectedFiles.push(fileWithUniqueId);
     }
   }
+
   onRemoveImage(event: any): void {
     // Use includes to check if the name of any selected file contains the name of the file to be removed
     this.selectedFiles = this.selectedFiles.filter(
       (file) => !file.name.includes(event.file.name)
     );
   }
+  getCurrentImages(index: number): any[] {
+    const productColor = this.productColors.at(index);
+    const images = productColor?.get('images')?.value;
 
+    console.log(Array.isArray(images) ? images : images ? [images] : []);
+    return Array.isArray(images) ? images : images ? [images] : [];
+  }
+  removeCurrentImage(colorIndex: number, imageIndex: number) {
+    const productColor = this.productColors.at(colorIndex);
+    let images = productColor?.get('images')?.value || [];
+
+    if (Array.isArray(images)) {
+      images.splice(imageIndex, 1);
+    } else {
+      images = [];
+    }
+
+    productColor?.get('images')?.setValue(images);
+  }
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl);
+  }
   addProductColors() {
     this.productColors.push(
       this.fb.group({
@@ -268,17 +299,61 @@ export class ProductFormComponent {
   getSizes(colorIndex: number): FormArray {
     return this.productColors.at(colorIndex).get('sizes') as FormArray;
   }
+  onSizeSelectSizeChange(event: any) {
+    const size = event.target.innerText;
+    if (this.id) {
+      const indexToRemove = this.sizesArray.controls.findIndex(
+        (control: any) => control.value.size === size
+      );
 
+      if (indexToRemove === -1) {
+        this.sizesArray.push(new FormControl({ size: size }));
+      } else {
+        this.sizesArray.removeAt(indexToRemove);
+      }
+    } else {
+      const selectedSizes = this.productForm.get('selectedSizes')?.value || [];
+
+      const isSizeSelected = selectedSizes.some(
+        (item: any) => item.size === size
+      );
+
+      if (!isSizeSelected) {
+        selectedSizes.push({ size: size });
+      } else {
+        const indexToRemove = selectedSizes.findIndex(
+          (item: any) => item.size === size
+        );
+        if (indexToRemove !== -1) {
+          selectedSizes.splice(indexToRemove, 1);
+        }
+      }
+
+      this.productForm.patchValue({
+        selectedSizes: selectedSizes,
+      });
+    }
+
+    this.onSelectedSizeChange(event);
+  }
+  SizeSelected(size: any): boolean {
+    console.log(size);
+    const selectedSizes = this.productForm.get('selectedSizes')?.value || [];
+    return selectedSizes.includes(size.size);
+  }
   onSizeToggle(size: any, colorIndex: number) {
     const sizes = this.getSizes(colorIndex);
 
+    console.log(this.sizesArray);
+
     const index = sizes.controls.findIndex(
-      (group) => group.value.size === size
+      (group) => group.value?.size === size
     );
+    console.log(index);
     const isInclude = this.sizesArray.value.some(
       (item: any) => item.size === size
     );
-
+    console.log(isInclude);
     if (isInclude && index === -1) {
       sizes.push(
         this.fb.group({
@@ -319,7 +394,7 @@ export class ProductFormComponent {
     promotions.push(
       this.fb.group({
         description: ['', Validators.required],
-        discountType: ['', Validators.required],
+        discountType: ['Percentage', Validators.required],
         discountValue: ['', Validators.required],
         startDate: ['', Validators.required],
         endDate: ['', Validators.required],
@@ -342,22 +417,13 @@ export class ProductFormComponent {
 
     promotionsSizeArray.removeAt(promotionIndex);
   }
-  addshippings() {
-    this.shippings.push(
-      this.fb.group({
-        companyName: [''],
-        cost: [''],
-        deleveryTime: [''],
-      })
-    );
-  }
 
   addPromotion(variantIndex: number) {
     console.log(variantIndex);
     this.getPromotions(variantIndex).push(
       this.fb.group({
         description: ['', Validators.required],
-        discountType: ['', Validators.required],
+        discountType: ['Percentage', Validators.required],
         discountValue: ['', Validators.required],
         startDate: ['', Validators.required],
         endDate: ['', Validators.required],
@@ -427,6 +493,8 @@ export class ProductFormComponent {
     this.productService.getProductById(this.id).subscribe({
       next: (response) => {
         this.generateForm(response);
+
+        console.log(this.productForm.value);
       },
       error: (error) => {
         console.log(error);
@@ -439,7 +507,72 @@ export class ProductFormComponent {
     Object.keys(data).forEach((key) => {
       if (Array.isArray(data[key])) {
         formControls[key] = this.fb.array(
-          data[key].map((item: any) => this.fb.group(item))
+          data[key].map((item: any) => {
+            if (key === 'productColors') {
+              return this.fb.group({
+                name: [item.name],
+                color: [item.color, Validators.required],
+                colorId: [item.colorId],
+                description: [item.description],
+                isMain: [item.isMain, Validators.required],
+                images: this.fb.array(item.images || []),
+                sizes: this.fb.array(
+                  item.sizes?.map((size: any) =>
+                    this.fb.group({
+                      size: [size.size, Validators.required],
+                      stock: [
+                        size.stock,
+                        [
+                          Validators.required,
+                          Validators.pattern(/^\d+(\.\d+)?$/),
+                        ],
+                      ],
+                      sku: [size.sku, Validators.required],
+                      price: [
+                        size.price,
+                        [
+                          Validators.required,
+                          Validators.pattern(/^\d+(\.\d+)?$/),
+                        ],
+                      ],
+                      promotions: this.fb.array(
+                        size.promotions?.map((promo: any) =>
+                          this.fb.group({
+                            description: [
+                              promo.description,
+                              Validators.required,
+                            ],
+                            discountType: [
+                              promo.discountType,
+                              Validators.required,
+                            ],
+                            discountValue: [
+                              promo.discountValue,
+                              Validators.required,
+                            ],
+                            startDate: [promo.startDate, Validators.required],
+                            endDate: [promo.endDate, Validators.required],
+                          })
+                        ) || []
+                      ),
+                    })
+                  ) || []
+                ),
+                promotions: this.fb.array(
+                  item.promotions?.map((promo: any) =>
+                    this.fb.group({
+                      description: [promo.description, Validators.required],
+                      discountType: [promo.discountType, Validators.required],
+                      discountValue: [promo.discountValue, Validators.required],
+                      startDate: [promo.startDate, Validators.required],
+                      endDate: [promo.endDate, Validators.required],
+                    })
+                  ) || []
+                ),
+              });
+            }
+            return this.fb.group(item);
+          })
         );
       } else {
         formControls[key] = this.fb.control(data[key]);
@@ -448,6 +581,7 @@ export class ProductFormComponent {
 
     this.productForm = this.fb.group(formControls);
   }
+
   addProduct() {
     const formData = new FormData();
     formData.append('product', JSON.stringify(this.productForm.value));
@@ -647,4 +781,257 @@ export class ProductFormComponent {
       behavior: 'smooth',
     });
   }
+
+  data = {
+    createdAt: '2025-02-17T16:25:22.595987',
+    updatedAt: '2025-02-17T16:25:22.809107',
+    productId: 'bab69aa3-96d2-481f-950f-36519fbdf129',
+    name: 'test',
+    description: 'test',
+    weight: 50.0,
+    dimensions: '50*60*100',
+    categories: [
+      {
+        createdAt: '2025-02-16T15:35:39.646345',
+        updatedAt: '2025-02-16T15:35:39.646345',
+        categoryId: 'f2dacea7-38e6-41f6-9bb0-5c57f10365c5',
+        name: 'jacket',
+      },
+    ],
+    tags: [
+      {
+        createdAt: '2025-02-16T15:35:45.882161',
+        updatedAt: '2025-02-16T15:35:45.882161',
+        tagId: '99d7e1d5-2742-4bf0-8e9e-8fa23e4aa35a',
+        name: 'modern',
+      },
+    ],
+    productColors: [
+      {
+        createdAt: '2025-02-17T16:25:22.607985',
+        updatedAt: '2025-02-17T16:25:22.607985',
+        colorId: '2a47c524-3972-4bac-89a5-99dea7f4387b',
+        name: 'test',
+        description: 'test',
+        color: 'blue',
+        isMain: true,
+        promotions: [
+          {
+            promotionId: '7add93da-3edf-4423-ab1e-65a5c9caf890',
+            description: 'por2',
+            discountType: 'Value',
+            discountValue: 100.0,
+            startDate: '2025-02-17',
+            endDate: '2025-02-20',
+            active: null,
+          },
+        ],
+        images: [
+          {
+            createdAt: '2025-02-17T16:25:22.790112',
+            updatedAt: '2025-02-17T16:25:22.790112',
+            imageId: 'a3ff7eae-04fe-4630-b059-cbe416dd72fb',
+            fileName: '0_2920c0faddbf2934a709e3a31f84b38f.jpg',
+            imageUrl:
+              'images/bab69aa3-96d2-481f-950f-36519fbdf129/blue/0_2920c0faddbf2934a709e3a31f84b38f.jpg',
+          },
+        ],
+        sizes: [
+          {
+            sizeId: 'ecfd3dbe-295b-4fac-8dfd-2c72f2863b8e',
+            size: 'XS',
+            stock: 50,
+            sku: '20000',
+            price: 5000.0,
+            promotions: [
+              {
+                promotionId: '64208bc6-1497-4e33-9099-f544448d5985',
+                description: 'teeest',
+                discountType: 'Percentage',
+                discountValue: 50.0,
+                startDate: '2025-02-17',
+                endDate: '2025-02-19',
+                active: null,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    averageRating: 0.0,
+    shippings: [
+      {
+        createdAt: '2025-02-16T15:36:00',
+        updatedAt: '2025-02-16T15:36:00',
+        shippingId: '25bb2181-7f07-412b-b944-d2a8bef2155e',
+        name: 'posta',
+        governorates: [
+          {
+            governorateId: '03b97307-5081-42d7-bfb1-fee8da6f5063',
+            name: 'Gharbia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '0a62b38e-11a0-4d9a-8d85-2d277131e3d5',
+            name: 'Giza',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '1d08cbee-00f6-459a-9d78-c8cb43f17ede',
+            name: 'Beni Suef',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '1f6f767b-2bff-4eb8-b8bd-d3ba667738b1',
+            name: 'Sohag',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '20c03bac-ba3a-4df1-8d48-403da23a559f',
+            name: 'Minya',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '23634eab-5c8c-42ae-93c4-f3b698f9bb4d',
+            name: 'Matrouh',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '2685b720-f5c8-4a70-b4a4-31921b36204d',
+            name: 'New Valley',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '26f0b132-938e-4c89-b7a0-9ab094f55de3',
+            name: 'Luxor',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '2a857636-075c-43b0-bd52-42e8ef5b91b5',
+            name: 'North Sinai',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '42ffe726-ca1d-4bc5-8106-0aff74c3102e',
+            name: 'Qalyubia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '513e280b-75a6-4730-b962-179056de8836',
+            name: 'Dakahlia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '56968c66-e4b9-4bd9-889b-fe8b9db71726',
+            name: 'Kafr El-Sheikh',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '6a5289b5-1ef9-432d-9306-7adda966e884',
+            name: 'Qena',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '6e22f62e-d71f-429a-bc86-4a223b871697',
+            name: 'Cairo',
+            cost: 50.0,
+            time: '2',
+          },
+          {
+            governorateId: '7a74175a-f28f-45f7-8abc-200555ec19ba',
+            name: 'Monufia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '7bb07ff5-4217-426a-b5c1-f764fc37c1b5',
+            name: 'Beheira',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '8dec4a72-4b71-43a5-8a23-ccde2f12a2b0',
+            name: 'Ismailia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: '966d9efd-1771-4f87-a9a3-57fde377fe0e',
+            name: 'Alexandria',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'a376cf5a-0e52-4408-abd3-e02f6aa237c7',
+            name: 'Red Sea',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'aa2f8ee7-f176-450f-a27b-a41c399960b3',
+            name: 'Sharqia',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'ac093682-3d2b-4706-8c9b-edc57f7e6467',
+            name: 'Suez',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'c1a8af65-ecab-4b44-9824-70c1a8694cfa',
+            name: 'Port Said',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'c68a2e67-393f-49fe-903a-60427296d276',
+            name: 'Damietta',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'e705ddf7-b8b9-4c6f-a33b-cafe112de1a2',
+            name: 'Assiut',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'f51bc289-7547-4bd6-85f9-817b0ee126a6',
+            name: 'Aswan',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'f66432ee-3725-42ce-9422-1e27d4614a14',
+            name: 'South Sinai',
+            cost: 0.0,
+            time: '0',
+          },
+          {
+            governorateId: 'f8a4d913-3845-4233-a7a5-fdcb9ef04d6b',
+            name: 'Fayoum',
+            cost: 0.0,
+            time: '0',
+          },
+        ],
+      },
+    ],
+    selectedSizes: [{ size: 'XS' }],
+    sizeType: 'M-L-S',
+  };
 }

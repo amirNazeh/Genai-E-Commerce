@@ -40,7 +40,7 @@ public class Product extends BaseEntity {
 	@OneToMany
 	@JoinColumn()
 	private List<Shipping> shippings;
-	@OneToMany
+	@OneToMany(cascade = CascadeType.ALL)
 	@JoinColumn()
 	private List<SelectedSize> selectedSizes;
 	private String sizeType;
