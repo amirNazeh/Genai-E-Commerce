@@ -258,7 +258,6 @@ export class ProductFormComponent {
     const productColor = this.productColors.at(index);
     const images = productColor?.get('images')?.value;
 
-    console.log(Array.isArray(images) ? images : images ? [images] : []);
     return Array.isArray(images) ? images : images ? [images] : [];
   }
   removeCurrentImage(colorIndex: number, imageIndex: number) {
@@ -300,7 +299,7 @@ export class ProductFormComponent {
     return this.productColors.at(colorIndex).get('sizes') as FormArray;
   }
   onSizeSelectSizeChange(event: any) {
-    const size = event.target.innerText;
+    const size = event;
     if (this.id) {
       const indexToRemove = this.sizesArray.controls.findIndex(
         (control: any) => control.value.size === size
@@ -337,14 +336,14 @@ export class ProductFormComponent {
     this.onSelectedSizeChange(event);
   }
   SizeSelected(size: any): boolean {
-    console.log(size);
-    const selectedSizes = this.productForm.get('selectedSizes')?.value || [];
-    return selectedSizes.includes(size.size);
+    const isInclude = this.sizesArray.value.some(
+      (item: any) => item.size === size
+    );
+
+    return isInclude;
   }
   onSizeToggle(size: any, colorIndex: number) {
     const sizes = this.getSizes(colorIndex);
-
-    console.log(this.sizesArray);
 
     const index = sizes.controls.findIndex(
       (group) => group.value?.size === size
@@ -353,7 +352,7 @@ export class ProductFormComponent {
     const isInclude = this.sizesArray.value.some(
       (item: any) => item.size === size
     );
-    console.log(isInclude);
+
     if (isInclude && index === -1) {
       sizes.push(
         this.fb.group({
@@ -609,6 +608,18 @@ export class ProductFormComponent {
   }
   onSubmit() {
     console.log(this.productForm.value);
+    if (this.productForm.invalid) {
+      this.productForm.markAllAsTouched();
+      return;
+    } else if (this.productForm.valid) {
+      if (this.id) {
+        this.updateProduct(this.productForm.value);
+      } else {
+        this.addProduct();
+      }
+    } else {
+      console.log('Form is invalid');
+    }
 
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();

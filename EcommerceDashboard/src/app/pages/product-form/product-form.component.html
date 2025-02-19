@@ -157,14 +157,18 @@
         >
       </div>
     </div>
-    <div class="col-12 d-flex gap-2" *ngIf="sizeTypeValue === 'M-L-S'">
+    <div class="col-12 d-flex" *ngIf="sizeTypeValue === 'M-L-S'">
       <label>Size:</label>
-      <p-selectButton
-        [options]="size"
-        [multiple]="true"
-        optionLabel="size"
-        (click)="onSizeSelectSizeChange($event)"
-      />
+
+      <div
+        class="size-selector"
+        *ngFor="let s of size"
+        (click)="onSizeSelectSizeChange(s.size)"
+        [ngClass]="{ 'size-selected': SizeSelected(s.size) }"
+      >
+        {{ s.size }}
+      </div>
+
       <div
         *ngIf="
           productForm.get('selectedSizes')?.invalid &&

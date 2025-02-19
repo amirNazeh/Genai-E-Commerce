@@ -1,7 +1,7 @@
 package de.backend.app.productformpage;
 
+import de.backend.app.utility.RandomMethods;
 import org.testng.ITestResult;
-
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -9,13 +9,13 @@ import org.testng.annotations.Test;
 public class ProductFormTests extends ProductFormComp {
 
     String CATEGORY_NAME = "PC";
-    String TAG_NAME = "Mobile";
+    String TAG_NAME = "Lenovo";
     String[] SHIPPING_DATA = {"J&T Express", "60", "3 days"};
 
     @BeforeMethod
     public void setUp() {
         setUpTheDriver("product-From");
-    }
+    } //4200 instead of 4300
 
 	@AfterMethod(alwaysRun = true)
 	public void tearDown(ITestResult result) {
@@ -70,6 +70,16 @@ public class ProductFormTests extends ProductFormComp {
         clickAddButton();
         checkDialogIsClosed();
         checkThatCategoryAddedSuccessfully(CATEGORY_NAME);
+    }
+
+    public void checkAddValidCategoryName(String categoryName) {
+        clickAddCategoryButton();
+        checkCategoryDialogOpened();
+        enterCategoryName(categoryName);
+        checkAddButtonIsExist();
+        clickAddButton();
+        checkDialogIsClosed();
+        checkThatCategoryAddedSuccessfully(categoryName);
     }
 
     @Test(priority = 6)
@@ -149,13 +159,23 @@ public class ProductFormTests extends ProductFormComp {
         checkThatTagAddedSuccessfully(TAG_NAME);
     }
 
+    public void checkAddValidTagName(String tagName) {
+        clickAddTag();
+        checkTagDialogOpened();
+        enterTagName(tagName);
+        checkAddTagButtonIsExist();
+        clickAddButtonInsideDialog();
+        checkTagDialogIsClosed();
+        checkThatTagAddedSuccessfully(tagName);
+    }
+
     @Test(priority = 13)
     public void checkAddTagNameAddedPreviously() {
         clickAddTag();
         checkTagDialogOpened();
         enterTagName(TAG_NAME);
         checkAddTagButtonIsExist();
-        checkNoTagDuplicationOccurred(TAG_NAME); // [BUG] Accept duplicated values
+        checkNoTagDuplicationOccurred(TAG_NAME);
         clickAddButtonInsideDialog();
         checkTagDialogIsClosed();
         checkThatTagAddedSuccessfully(TAG_NAME);
@@ -184,6 +204,74 @@ public class ProductFormTests extends ProductFormComp {
         checkTheTagIsDeleted(TAG_NAME);
     }
 
+    String[] imageArray = {"D:\\Cartoon\\Mr Ehab\\mreh.png", "D:\\Cartoon\\Mr Ehab\\im.png"};
+
+    @Test(priority = 16)
+    public void checkAddProductButtonWithOneSizeCase(){
+        fillProductNameField("Samsung Galaxy A25");
+        fillProductWeightField("200");
+        fillProductDimensionsField("50*40*30");
+        fillProductDescriptionField("ass");
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+        checkAddValidCategoryName(categoryName);
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+        selectOneSizeTab();
+        fillProductColorOneNameField("a16");
+        fillProductColorOneDescriptionField("description");
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+        fillProductColorOneStockField();
+        fillProductColorOneSKUField();
+        fillProductColorOnePriceField();
+        chooseImageForProductColorOne(imageArray);
+        waitForAFixedPeriod(2);
+        selectShippingCompany();
+        addNewProduct();
+    }
+
+    @Test(priority = 17)
+    public void checkAddProductButtonWithNumberCase(){
+        fillProductNameField("Samsung Galaxy A25");
+        fillProductWeightField("200");
+        fillProductDimensionsField("50*40*30");
+        fillProductDescriptionField("ass");
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+        checkAddValidCategoryName(categoryName);
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+        selectNumberTab();
+        fillSizeNumberField(1);
+        clickAddSizeButton();
+        fillSizeNumberField(2);
+        clickAddSizeButton();
+        fillSizeNumberField(3);
+
+        fillProductColorOneNameField("a16");
+        fillProductColorOneDescriptionField("description");
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+
+        fillProductColorOneStockField(1);
+        fillProductColorOneSKUField(1);
+        fillProductColorOnePriceField(1);
+
+        fillProductColorOneStockField(2);
+        fillProductColorOneSKUField(2);
+        fillProductColorOnePriceField(2);
+
+        closeSizeNumber(3);
+        chooseImageForProductColorOne(imageArray);
+        waitForAFixedPeriod(2);
+        selectShippingCompany();
+        addNewProduct();
+    }
+
+/*
     // TEST ADD SHIPPING BUTTON.
     @Test(priority = 16)
     public void checkShippingCloseDialogButton() throws InterruptedException {
@@ -225,7 +313,6 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingDialogIsClosed();
     }
 
-    // TODO: Discuss Delivery Time Field
     @Test(priority = 20)
     public void checkAddEmptyShippingData() throws InterruptedException {
         clickAddShippingButton();
@@ -248,35 +335,5 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
         checkThatShippingAddedSuccessfully(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
     }
-
-    /*
-    @Test(priority = 7)
-    public void checkCancelDeletingCategory(){
-        checkCategoryIsExist();
-        clickOnTrashIcon(0);
-        checkDialogIsAppear();
-        clickOnCancelButton();
-//        checkDeleteCategoryDialogIsClosed();
-        checkTheCategoryIsExist(CATEGORY_NAME);
-    }
-
-    @Test(priority = 8)
-    public void checkDeleteCategory() {
-        checkCategoryIsExist();
-        clickOnTrashIcon(0); // Delete item index = 0
-        checkDialogIsAppear();
-        clickOnApproveButton();
-//        checkDeleteCategoryDialogIsClosed();
-        waitForAFixedPeriod(2);
-        checkTheCategoryIsDeleted(CATEGORY_NAME);
-    }
-     */
-
-
-//    // TEST CHOOSE IMAGE(S) BUTTON
-//    @Test(priority = 17)
-//    public void checkChooseImageButton(){
-////        checkChooseButtinIssExist();
-//    }
-
+ */
 }

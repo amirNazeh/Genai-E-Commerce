@@ -75,3 +75,28 @@ input[type="checkbox"] {
   border-radius: 0;
   margin: 0;
 }
+
+.size-selector {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  height: fit-content;
+  padding-inline: 32px;
+}
+
+.size-selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #0056b3;
+  position: relative;
+}
+.size-selected::after {
+  content: "✔";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #073681;
+}
