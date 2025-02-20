@@ -77,17 +77,13 @@ public class ProductController {
         if (product.getProductId() == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse("Product_Id  not exist"));
         }
-        Optional<Product> updateProduct = productService.updateProduct(product);
-        if (updateProduct.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ErrorResponse("Product with ID " + product.getProductId() + " not found."));
-        }
+        Product updateProduct = productService.updateProduct(product);
         return ResponseEntity.ok(updateProduct);
     }
 
     @PostMapping("/delete/product")
     public ResponseEntity<?> deleteProduct(@RequestBody Product product) {
-    	//Delete the folder which have the product ID
+        // Delete the folder which have the product ID
         Optional<Product> deleteProduct = productService.deleteProduct(product.getProductId());
         if (deleteProduct.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
