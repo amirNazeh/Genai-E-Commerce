@@ -12,8 +12,9 @@ import { deleteDialog } from 'src/app/shared/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from 'src/app/service/product.service';
 import { ShippingService } from 'src/app/service/shipping.service';
-import { distinctUntilChanged } from 'rxjs';
+import { connect, distinctUntilChanged } from 'rxjs';
 import { FileUpload } from 'primeng/fileupload';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-product-form',
@@ -76,7 +77,8 @@ export class ProductFormComponent {
     private tagService: TagService,
     private shippingService: ShippingService,
     private route: ActivatedRoute,
-    private productService: ProductService
+    private productService: ProductService,
+    private imageService: ImageService
   ) {
     this.id = this.route.snapshot.paramMap.get('id');
     if (this.id) {
@@ -112,9 +114,10 @@ export class ProductFormComponent {
       tags: this.fb.array([]),
       shippings: this.fb.array([], Validators.required),
     });
-    this.addProductColors();
-    !this.id && this.setOneSizeDefault();
+    !this.id && this.addProductColors();
+    this.setOneSizeDefault();
   }
+
   setOneSizeDefault() {
     this.productForm.setControl(
       'selectedSizes',
@@ -143,6 +146,10 @@ export class ProductFormComponent {
       this.productForm
         .get('selectedSizes')
         ?.setValidators([Validators.required]);
+      // this.productForm.setControl(
+      //   'selectedSizes',
+      //   this.fb.array([], Validators.required)
+      // );
     } else if (value === 'One Size') {
       this.productForm.setControl(
         'selectedSizes',
@@ -153,6 +160,7 @@ export class ProductFormComponent {
   }
   onSelectedSizeChange(event: any) {
     console.log(event);
+
     const size =
       event?.target?.value || event?.target?.innerText || event.size || event;
 
@@ -217,7 +225,8 @@ export class ProductFormComponent {
     var j = 0;
 
     // Get selected color from the form array
-    const selectedColor = this.productColors.controls[i].get('color')?.value || 'unknown-color';
+    const selectedColor =
+      this.productColors.controls[i].get('color')?.value || 'unknown-color';
 
     // Replace spaces with underscores for safe file naming
     const colorName = selectedColor.replace(/\s+/g, '_').toLowerCase();
@@ -238,13 +247,34 @@ export class ProductFormComponent {
       this.selectedFiles.push(fileWithUniqueId);
     }
   }
+
   onRemoveImage(event: any): void {
     // Use includes to check if the name of any selected file contains the name of the file to be removed
     this.selectedFiles = this.selectedFiles.filter(
       (file) => !file.name.includes(event.file.name)
     );
   }
+  getCurrentImages(index: number): any[] {
+    const productColor = this.productColors.at(index);
+    const images = productColor?.get('images')?.value;
 
+    return Array.isArray(images) ? images : images ? [images] : [];
+  }
+  removeCurrentImage(colorIndex: number, imageIndex: number) {
+    const productColor = this.productColors.at(colorIndex);
+    let images = productColor?.get('images')?.value || [];
+
+    if (Array.isArray(images)) {
+      images.splice(imageIndex, 1);
+    } else {
+      images = [];
+    }
+
+    productColor?.get('images')?.setValue(images);
+  }
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl);
+  }
   addProductColors() {
     this.productColors.push(
       this.fb.group({
@@ -315,8 +345,9 @@ export class ProductFormComponent {
     const sizes = this.getSizes(colorIndex);
 
     const index = sizes.controls.findIndex(
-      (group) => group.value.size === size
+      (group) => group.value?.size === size
     );
+    console.log(index);
     const isInclude = this.sizesArray.value.some(
       (item: any) => item.size === size
     );
@@ -361,7 +392,7 @@ export class ProductFormComponent {
     promotions.push(
       this.fb.group({
         description: ['', Validators.required],
-        discountType: ['', Validators.required],
+        discountType: ['Percentage', Validators.required],
         discountValue: ['', Validators.required],
         startDate: ['', Validators.required],
         endDate: ['', Validators.required],
@@ -384,22 +415,13 @@ export class ProductFormComponent {
 
     promotionsSizeArray.removeAt(promotionIndex);
   }
-  addshippings() {
-    this.shippings.push(
-      this.fb.group({
-        companyName: [''],
-        cost: [''],
-        deleveryTime: [''],
-      })
-    );
-  }
 
   addPromotion(variantIndex: number) {
     console.log(variantIndex);
     this.getPromotions(variantIndex).push(
       this.fb.group({
         description: ['', Validators.required],
-        discountType: ['', Validators.required],
+        discountType: ['Percentage', Validators.required],
         discountValue: ['', Validators.required],
         startDate: ['', Validators.required],
         endDate: ['', Validators.required],
@@ -469,6 +491,8 @@ export class ProductFormComponent {
     this.productService.getProductById(this.id).subscribe({
       next: (response) => {
         this.generateForm(response);
+
+        console.log(this.productForm.value);
       },
       error: (error) => {
         console.log(error);
@@ -481,7 +505,72 @@ export class ProductFormComponent {
     Object.keys(data).forEach((key) => {
       if (Array.isArray(data[key])) {
         formControls[key] = this.fb.array(
-          data[key].map((item: any) => this.fb.group(item))
+          data[key].map((item: any) => {
+            if (key === 'productColors') {
+              return this.fb.group({
+                name: [item.name],
+                color: [item.color, Validators.required],
+                colorId: [item.colorId],
+                description: [item.description],
+                isMain: [item.isMain, Validators.required],
+                images: this.fb.array(item.images || []),
+                sizes: this.fb.array(
+                  item.sizes?.map((size: any) =>
+                    this.fb.group({
+                      size: [size.size, Validators.required],
+                      stock: [
+                        size.stock,
+                        [
+                          Validators.required,
+                          Validators.pattern(/^\d+(\.\d+)?$/),
+                        ],
+                      ],
+                      sku: [size.sku, Validators.required],
+                      price: [
+                        size.price,
+                        [
+                          Validators.required,
+                          Validators.pattern(/^\d+(\.\d+)?$/),
+                        ],
+                      ],
+                      promotions: this.fb.array(
+                        size.promotions?.map((promo: any) =>
+                          this.fb.group({
+                            description: [
+                              promo.description,
+                              Validators.required,
+                            ],
+                            discountType: [
+                              promo.discountType,
+                              Validators.required,
+                            ],
+                            discountValue: [
+                              promo.discountValue,
+                              Validators.required,
+                            ],
+                            startDate: [promo.startDate, Validators.required],
+                            endDate: [promo.endDate, Validators.required],
+                          })
+                        ) || []
+                      ),
+                    })
+                  ) || []
+                ),
+                promotions: this.fb.array(
+                  item.promotions?.map((promo: any) =>
+                    this.fb.group({
+                      description: [promo.description, Validators.required],
+                      discountType: [promo.discountType, Validators.required],
+                      discountValue: [promo.discountValue, Validators.required],
+                      startDate: [promo.startDate, Validators.required],
+                      endDate: [promo.endDate, Validators.required],
+                    })
+                  ) || []
+                ),
+              });
+            }
+            return this.fb.group(item);
+          })
         );
       } else {
         formControls[key] = this.fb.control(data[key]);
@@ -490,6 +579,7 @@ export class ProductFormComponent {
 
     this.productForm = this.fb.group(formControls);
   }
+
   addProduct() {
     const formData = new FormData();
     formData.append('product', JSON.stringify(this.productForm.value));
