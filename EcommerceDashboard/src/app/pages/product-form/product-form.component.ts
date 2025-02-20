@@ -269,7 +269,7 @@ export class ProductFormComponent {
     return this.productColors.at(colorIndex).get('sizes') as FormArray;
   }
   onSizeSelectSizeChange(size: any) {
-    if (this.id && this.sizesArray.length >= 0) {
+    if (this.id && this.sizesArray.length) {
       const indexToRemove = this.sizesArray.controls.findIndex(
         (control: any) => control.value.size === size
       );

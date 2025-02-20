@@ -28,7 +28,11 @@
       <h5 class="description">
         {{ productItem.description }}
       </h5>
-      <p-rating [ngModel]="3.5" [cancel]="false" />
+      <p-rating
+        [ngModel]="productItem.averageRating"
+        [readonly]="true"
+        [cancel]="false"
+      />
       <div class="d-flex align-items-center my-2">
         <h5 class="title">price:</h5>
         <h5 class="mx-2">{{ colorItem.sizes[selectedSize].price }}EGP</h5>
@@ -83,7 +87,17 @@
       </div>
 
       <p-accordion>
-        <p-accordionTab header="Details"> </p-accordionTab>
+        <p-accordionTab header="Rewiews">
+          <div>test</div>
+          <div class="card p-3">
+            <h6>Add Review</h6>
+            <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
+              <p-rating [ngModel]="3.5" ngModel name="rating" />
+              <input placeholder="comment" ngModel name="review" />
+              <button class="btn btn-primary" type="submit">Sent</button>
+            </form>
+          </div>
+        </p-accordionTab>
       </p-accordion>
     </div>
   </div>
