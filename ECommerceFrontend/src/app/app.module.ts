@@ -20,9 +20,10 @@ import { ProductListComponent } from './pages/product-list/product-list.componen
 import { IntercptorService } from './service/intercptor.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { CartComponent } from './pages/cart/cart.component';
+import { HeadrComponent } from './component/headr/headr.component';
 
 @NgModule({
-  declarations: [AppComponent, ProductDetailsComponent, ProductListComponent, CartComponent],
+  declarations: [AppComponent, ProductDetailsComponent, ProductListComponent, CartComponent, HeadrComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

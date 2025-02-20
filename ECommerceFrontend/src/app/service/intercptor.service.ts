@@ -51,7 +51,6 @@ export class IntercptorService {
 
       // التعامل مع الاستجابة الناجحة
       tap((event) => {
-        console.log(event);
         if (event instanceof HttpResponse && request.method === 'POST') {
           const responseMessage = event.body?.ok || 'Operation successful!';
           setTimeout(() => {
