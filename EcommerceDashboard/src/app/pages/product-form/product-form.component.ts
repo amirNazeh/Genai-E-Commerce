@@ -298,9 +298,8 @@ export class ProductFormComponent {
   getSizes(colorIndex: number): FormArray {
     return this.productColors.at(colorIndex).get('sizes') as FormArray;
   }
-  onSizeSelectSizeChange(event: any) {
-    const size = event;
-    if (this.id) {
+  onSizeSelectSizeChange(size: any) {
+    if (this.id && this.sizesArray.length >= 0) {
       const indexToRemove = this.sizesArray.controls.findIndex(
         (control: any) => control.value.size === size
       );
@@ -608,19 +607,6 @@ export class ProductFormComponent {
   }
   onSubmit() {
     console.log(this.productForm.value);
-    if (this.productForm.invalid) {
-      this.productForm.markAllAsTouched();
-      return;
-    } else if (this.productForm.valid) {
-      if (this.id) {
-        this.updateProduct(this.productForm.value);
-      } else {
-        this.addProduct();
-      }
-    } else {
-      console.log('Form is invalid');
-    }
-
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
