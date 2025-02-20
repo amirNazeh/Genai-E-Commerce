@@ -157,7 +157,7 @@ export class ProductDetailsComponent {
   isInCart(colorId: string): boolean {
     return this.cartList?.some((item: any) => item?.colorId === colorId);
   }
-
+  //add review
   submitReview(data: any) {
     console.log(data);
     const reviewData = {
