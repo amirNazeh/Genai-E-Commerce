@@ -1,6 +1,8 @@
 package net.genai.ecommerce.model;
 
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -36,7 +38,8 @@ public class Product extends BaseEntity {
 	private List<ProductColor> productColors;
 
 	private double averageRating;
-
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "product", fetch = FetchType.LAZY)
+	private List<Review> reviews = new ArrayList<>();
 	@OneToMany
 	@JoinColumn()
 	private List<Shipping> shippings;
@@ -147,5 +150,13 @@ public class Product extends BaseEntity {
 
 	public void setSelectedSizes(List<SelectedSize> selectedSizes) {
 		this.selectedSizes = selectedSizes;
+	}
+
+	public List<Review> getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
 	}
 }

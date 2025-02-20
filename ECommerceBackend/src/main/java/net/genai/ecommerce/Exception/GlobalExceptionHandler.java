@@ -1,9 +1,13 @@
 package net.genai.ecommerce.Exception;
 
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.hibernate.exception.GenericJDBCException;
+import org.hibernate.exception.JDBCConnectionException;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -68,4 +72,43 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(JDBCConnectionException.class)
+    public ResponseEntity<?> handleJDBCConnectionException(JDBCConnectionException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.INTERNAL_SERVER_ERROR.value());
+        body.put("errorMessage", "Database connection failed. Please check your credentials.");
+        body.put("details", ex.getMessage());
+
+        return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<String> handleDataAccessException(DataAccessException ex) {
+        // Log the error for debugging
+        // logger.error("Database error: ", ex);
+
+        // Return a user-friendly message
+        String errorMessage = "A database error occurred. Please try again later.";
+        return new ResponseEntity<>(errorMessage, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(GenericJDBCException.class)
+    public ResponseEntity<?> handleGenericJDBCException(GenericJDBCException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.BAD_REQUEST.value());
+        body.put("errorMessage", "Database connection failed. Please check your credentials.");
+        return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(SQLException.class)
+    public ResponseEntity<String> handleSQLException(SQLException ex) {
+        // Log the exception if needed
+        System.out.println("SQL Error: " + ex.getMessage());
+
+        // Return a custom message
+        return new ResponseEntity<>("Check your database connection and credentials.",
+                HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }

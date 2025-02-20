@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -55,6 +56,7 @@ public class ProductService {
 					.orElseThrow(() -> new TagNotFoundException(tag.getTagId()));
 			tagSet.add(filterTag);
 		}
+		product.setReviews(new ArrayList<>());
 
 		product.setCreatedAt(LocalDateTime.now());
 		product.setUpdatedAt(LocalDateTime.now());
