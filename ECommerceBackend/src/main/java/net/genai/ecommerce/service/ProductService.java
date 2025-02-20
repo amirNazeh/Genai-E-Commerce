@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import net.genai.ecommerce.Exception.CategoryNotFoundException;
+import net.genai.ecommerce.Exception.ProductNotFoundException;
 import net.genai.ecommerce.Exception.TagNotFoundException;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.model.Image;
@@ -83,11 +84,11 @@ public class ProductService {
 		return optionalproduct;
 	}
 
-	public Optional<Product> updateProduct(Product newProduct) {
+	public Product updateProduct(Product newProduct) {
 		Set<Category> categorySet = new HashSet<>();
 		Optional<Product> optionalproduct = productRepository.findById(newProduct.getProductId());
 		if (optionalproduct.isEmpty()) {
-			return optionalproduct;
+			throw new ProductNotFoundException("Product with ID  " + newProduct.getProductId() + " not found.");
 		}
 		Product product = optionalproduct.get();
 		if (newProduct.getName() != null) {
@@ -116,7 +117,7 @@ public class ProductService {
 
 		productRepository.save(product);
 
-		return Optional.of(product);
+		return product;
 	}
 
 	public void storeImages(Product savedProduct, MultipartFile[] images) {
