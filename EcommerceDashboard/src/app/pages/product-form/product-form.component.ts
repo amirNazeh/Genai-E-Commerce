@@ -268,7 +268,49 @@ export class ProductFormComponent {
   getSizes(colorIndex: number): FormArray {
     return this.productColors.at(colorIndex).get('sizes') as FormArray;
   }
+  onSizeSelectSizeChange(size: any) {
+    if (this.id && this.sizesArray.length >= 0) {
+      const indexToRemove = this.sizesArray.controls.findIndex(
+        (control: any) => control.value.size === size
+      );
 
+      if (indexToRemove === -1) {
+        this.sizesArray.push(new FormControl({ size: size }));
+      } else {
+        this.sizesArray.removeAt(indexToRemove);
+      }
+    } else {
+      const selectedSizes = this.productForm.get('selectedSizes')?.value || [];
+
+      const isSizeSelected = selectedSizes.some(
+        (item: any) => item.size === size
+      );
+
+      if (!isSizeSelected) {
+        selectedSizes.push({ size: size });
+      } else {
+        const indexToRemove = selectedSizes.findIndex(
+          (item: any) => item.size === size
+        );
+        if (indexToRemove !== -1) {
+          selectedSizes.splice(indexToRemove, 1);
+        }
+      }
+
+      this.productForm.patchValue({
+        selectedSizes: selectedSizes,
+      });
+    }
+
+    this.onSelectedSizeChange(event);
+  }
+  SizeSelected(size: any): boolean {
+    const isInclude = this.sizesArray.value.some(
+      (item: any) => item.size === size
+    );
+
+    return isInclude;
+  }
   onSizeToggle(size: any, colorIndex: number) {
     const sizes = this.getSizes(colorIndex);
 
@@ -475,19 +517,6 @@ export class ProductFormComponent {
   }
   onSubmit() {
     console.log(this.productForm.value);
-    if (this.productForm.invalid) {
-      this.productForm.markAllAsTouched();
-      return;
-    } else if (this.productForm.valid) {
-      if (this.id) {
-        this.updateProduct(this.productForm.value);
-      } else {
-        this.addProduct();
-      }
-    } else {
-      console.log('Form is invalid');
-    }
-
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
