@@ -126,7 +126,6 @@ export class ProductDetailsComponent {
   getAllCartItem() {
     this.cartService.getAllCartItem().subscribe({
       next: (response) => {
-        console.log(response?.productVariants);
         this.cartList = response?.productVariants;
       },
     });
@@ -159,16 +158,17 @@ export class ProductDetailsComponent {
   }
   //add review
   submitReview(data: any) {
-    console.log(data);
     const reviewData = {
       productId: this.productItem.productId,
       userId: window.localStorage.getItem('userId'),
       review: data?.value?.review,
       rating: data?.value?.rating,
     };
-    console.log(reviewData);
-    // this.rewiew.addAndUpdateReview(data).subscribe({
-    //   next: () => {},
-    // });
+
+    this.rewiew.addAndUpdateReview(reviewData).subscribe({
+      next: () => {
+        data.reset();
+      },
+    });
   }
 }

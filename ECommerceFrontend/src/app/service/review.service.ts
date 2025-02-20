@@ -9,7 +9,7 @@ import { environment } from 'src/environment/enironment';
 export class ReviewService {
   private apiUrl = environment.apiUrl;
   constructor(private http: HttpClient) {}
-  addAndUpdateReview(formData: FormData): Observable<any> {
+  addAndUpdateReview(formData: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/addreview`, formData);
   }
 }

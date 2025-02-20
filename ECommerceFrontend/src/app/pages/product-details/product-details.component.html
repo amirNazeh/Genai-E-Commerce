@@ -88,11 +88,11 @@
 
       <p-accordion>
         <p-accordionTab header="Rewiews">
-          <div>test</div>
+          <div *ngFor="let review of productItem.reviews"></div>
           <div class="card p-3">
             <h6>Add Review</h6>
             <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
-              <p-rating [ngModel]="3.5" ngModel name="rating" />
+              <p-rating [cancel]="false" ngModel name="rating" />
               <input placeholder="comment" ngModel name="review" />
               <button class="btn btn-primary" type="submit">Sent</button>
             </form>
