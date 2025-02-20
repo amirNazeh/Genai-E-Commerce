@@ -18,8 +18,8 @@ public class ConfigLoader extends E2ELogger{
     private static String pdfFilePath;
     private static String NotPdfFilePath;
     private static String LargePdfFilePath;
-    
-
+    private static String ImagePath;
+    private static String ImagesPaths;
 
     public void loadProperties() {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
@@ -38,6 +38,8 @@ public class ConfigLoader extends E2ELogger{
             pdfFilePath = prop.getProperty("PdfFilePath");
             NotPdfFilePath= prop.getProperty("NotPdfFilePath");
             LargePdfFilePath= prop.getProperty("LargePdfFilePath");
+            ImagePath=prop.getProperty("ImagePath");
+            ImagesPaths=prop.getProperty("ArrayOfImages");
             browserHeadless = Boolean.parseBoolean(prop.getProperty("browserHeadless"));
 
         } catch (IOException ex) {
@@ -77,6 +79,12 @@ public class ConfigLoader extends E2ELogger{
 	public boolean isBrowserHeadless() {
 		return browserHeadless;
 	}
-    
-    
+
+    public static String getImagePath() {
+        return ImagePath;
+    }
+
+    public static String[] getImagesPaths() {
+        return ImagesPaths.split(",");
+    }
 }

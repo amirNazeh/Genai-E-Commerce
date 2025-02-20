@@ -165,6 +165,11 @@ public class ProductFormComp extends ProductFormWebElement {
         targetElement.click();
         CheckIfNotNull(targetElement, "Trash icon");
     }
+    public void clickOnTrashIcon(String categoryName) {
+        WebElement catName = getCategoryTrash(categoryName);
+        CheckIfNotNull(catName, "Trash icon");
+        catName.click();
+    }
 
     public void clickOnTrashTagIcon(int index) {
         WebElement div = getDivContainsTagCheckBox();
@@ -440,11 +445,7 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfItemIsExist(isFound, "Checkbox");
     }
 
-    public void selectMLSTab(){
-        WebElement mls = getMLSTab();
-        CheckIfNotNull(mls, "MLS");
-        mls.click();
-    }
+
     public void selectNumberTab(){
         WebElement number = getNumberTab();
         CheckIfNotNull(number, "Number");
@@ -456,6 +457,48 @@ public class ProductFormComp extends ProductFormWebElement {
         String isChecked = oneSize.getAttribute("aria-checked");
         if (isChecked.equals("false"))
             oneSize.click();
+    }
+
+    public void selectMLSTab(){
+        WebElement mls = getMLSTab();
+        CheckIfNotNull(mls, "MLS");
+        mls.click();
+    }
+
+    public void selectSizeXS(){
+        WebElement xs = getSizeXS();
+        CheckIfNotNull(xs, "xs");
+        xs.click();
+    }
+    public void selectSizeS(){
+        WebElement s = getSizeS();
+        CheckIfNotNull(s, "s");
+        s.click();
+    }
+    public void selectSizeM(){
+        WebElement m = getSizeM();
+        CheckIfNotNull(m, "m");
+        m.click();
+    }
+    public void selectSizeL(){
+        WebElement l = getSizeL();
+        CheckIfNotNull(l, "l");
+        l.click();
+    }
+    public void selectSizeXL(){
+        WebElement xl = getSizeXL();
+        CheckIfNotNull(xl, "xl");
+        xl.click();
+    }
+    public void selectSizeXXL(){
+        WebElement xxl = getSizeXXL();
+        CheckIfNotNull(xxl, "xxl");
+        xxl.click();
+    }
+    public void selectSizeXXXL(){
+        WebElement xxxl = getSizeXXXL();
+        CheckIfNotNull(xxxl, "xxxl");
+        xxxl.click();
     }
 
     public void fillProductColorOneNameField(String name){
@@ -540,10 +583,31 @@ public class ProductFormComp extends ProductFormWebElement {
         actions.click(closeSize).perform();
     }
 
+    public void chooseImageForProductColorOne(String imagePath){
+        WebElement image = getImageFromLocalDevice();
+        CheckIfNotNull(image, "image button");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(image);
+
+        actions.click(image).perform();
+
+        waitForAFixedPeriod(2);
+        // Locate the hidden file input
+        WebElement fileInput = getDriver().findElement(By.cssSelector("input[type='file']"));
+
+        // Upload an image
+         fileInput.sendKeys(imagePath);
+
+
+    }
     public void chooseImageForProductColorOne(String[] imageArray){
         WebElement image = getImageFromLocalDevice();
         CheckIfNotNull(image, "image button");
-        image.click();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(image);
+
+        actions.click(image).perform();
+
         waitForAFixedPeriod(2);
         // Locate the hidden file input
         WebElement fileInput = getDriver().findElement(By.cssSelector("input[type='file']"));
