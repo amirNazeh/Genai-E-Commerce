@@ -6,19 +6,12 @@
   <div class="row">
     <label class="col-4">
       Name:
-      <input formControlName="name" />
-      <div
-        *ngIf="
+      <input formControlName="name" id="productNameField" />
+      <div *ngIf="
           productForm.get('name')?.invalid && productForm.get('name')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('name')?.errors?.['required']"
-          >Product name is required</span
-        >
-        <span *ngIf="productForm.get('name')?.errors?.['minlength']"
-          >Name must be at least 3 characters long</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('name')?.errors?.['required']">Product name is required</span>
+        <span *ngIf="productForm.get('name')?.errors?.['minlength']">Name must be at least 3 characters long</span>
         <span *ngIf="productForm.get('name')?.errors?.['pattern']">
           The name cannot be only numbers; it must contain letters.
         </span>
@@ -27,53 +20,35 @@
 
     <label class="col-4">
       Weight:
-      <input formControlName="weight" type="number" />
-      <div
-        *ngIf="
+      <input formControlName="weight" type="number" id="productWeightField" />
+      <div *ngIf="
           productForm.get('weight')?.invalid &&
           productForm.get('weight')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('weight')?.errors?.['required']"
-          >Weight is required</span
-        >
-        <span *ngIf="productForm.get('weight')?.errors?.['pattern']"
-          >Weight must be a positive number</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('weight')?.errors?.['required']">Weight is required</span>
+        <span *ngIf="productForm.get('weight')?.errors?.['pattern']">Weight must be a positive number</span>
       </div>
     </label>
     <label class="col-4">
       Dimensions(L * W * H):
-      <input formControlName="dimensions" />
-      <div
-        *ngIf="
+      <input formControlName="dimensions" id="productDimensionsField" />
+      <div *ngIf="
           productForm.get('dimensions')?.invalid &&
           productForm.get('dimensions')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('dimensions')?.errors?.['required']"
-          >dimensions is required</span
-        >
-        <span *ngIf="productForm.get('dimensions')?.errors?.['pattern']"
-          >Please enter dimensions in the correct format, e.g., 10*20*30</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('dimensions')?.errors?.['required']">dimensions is required</span>
+        <span *ngIf="productForm.get('dimensions')?.errors?.['pattern']">Please enter dimensions in the correct format,
+          e.g., 10*20*30</span>
       </div>
     </label>
     <label class="col-4">
       Description:
-      <textarea formControlName="description"></textarea>
-      <div
-        *ngIf="
+      <textarea formControlName="description" id="productDescriptionField"></textarea>
+      <div *ngIf="
           productForm.get('description')?.invalid &&
           productForm.get('description')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('description')?.errors?.['required']"
-          >description is required</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('description')?.errors?.['required']">description is required</span>
       </div>
     </label>
 
@@ -81,36 +56,20 @@
       <label>Category:</label>
       <div id="categorySection" class="d-flex flex-wrap">
         <div *ngFor="let item of categoryList" class="mx-1 d-flex">
-          <input
-            type="checkbox"
-            [value]="item.name"
-            [checked]="isChecked('categories', item.name)"
-            (change)="onCategoryChange($event)"
-          />
+          <input type="checkbox" [value]="item.name" [checked]="isChecked('categories', item.name)"
+            (change)="onCategoryChange($event)" />
           {{ item.name }}
-          <i
-            class="bi bi-trash3-fill"
-            (click)="deleteCategory(item.categoryId)"
-          ></i>
+          <i class="bi bi-trash3-fill" (click)="deleteCategory(item.categoryId)"></i>
         </div>
-        <div
-          *ngIf="
+        <div *ngIf="
             productForm.get('categories')?.invalid &&
             productForm.get('categories')?.touched
-          "
-          class="error"
-        >
-          <span *ngIf="productForm.get('categories')?.errors?.['required']"
-            >categories is required</span
-          >
+          " class="error">
+          <span *ngIf="productForm.get('categories')?.errors?.['required']">categories is required</span>
         </div>
       </div>
-      <button
-        type="button"
-        class="btn btn-primary w-auto"
-        id="addCategoryButton"
-        (click)="dialog.categoryDialog = true"
-      >
+      <button type="button" class="btn btn-primary w-auto" id="addCategoryButton"
+        (click)="dialog.categoryDialog = true">
         Add Category
       </button>
     </div>
@@ -118,43 +77,25 @@
       <label>Tags:</label>
       <div id="tagSection" class="d-flex flex-wrap">
         <div *ngFor="let item of tagList" class="mx-1 d-flex">
-          <input
-            type="checkbox"
-            [value]="item.name"
-            [checked]="isChecked('tags', item.name)"
-            (change)="onTagChange($event)"
-          />
+          <input type="checkbox" [value]="item.name" [checked]="isChecked('tags', item.name)"
+            (change)="onTagChange($event)" />
           {{ item.name }}
           <i class="bi bi-trash3-fill" (click)="deleteTag(item.tagId)"></i>
         </div>
       </div>
-      <button
-        type="button"
-        class="btn btn-primary w-auto"
-        (click)="dialog.tagDialog = true"
-        id="addTagButton"
-      >
+      <button type="button" class="btn btn-primary w-auto" (click)="dialog.tagDialog = true" id="addTagButton">
         Add Tag
       </button>
     </div>
     <div class="col-12 d-flex gap-2">
       <label>Size Type:</label>
-      <p-selectButton
-        [options]="sizeType"
-        [multiple]="false"
-        formControlName="sizeType"
-        (onChange)="onSizeTypeChange($event.value)"
-      />
-      <div
-        *ngIf="
+      <p-selectButton [options]="sizeType" [multiple]="false" formControlName="sizeType"
+        (onChange)="onSizeTypeChange($event.value)" />
+      <div *ngIf="
           productForm.get('sizeType')?.invalid &&
           productForm.get('sizeType')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('sizeType')?.errors?.['required']"
-          >sizeType is required</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('sizeType')?.errors?.['required']">sizeType is required</span>
       </div>
     </div>
     <div class="col-12 d-flex" *ngIf="sizeTypeValue === 'M-L-S'">
@@ -169,142 +110,79 @@
         {{ s.size }}
       </div>
 
-      <div
-        *ngIf="
+      <div *ngIf="
           productForm.get('selectedSizes')?.invalid &&
           productForm.get('selectedSizes')?.touched
-        "
-        class="error"
-      >
-        <span *ngIf="productForm.get('selectedSizes')?.errors?.['required']"
-          >selectedSizes is required</span
-        >
+        " class="error">
+        <span *ngIf="productForm.get('selectedSizes')?.errors?.['required']">selectedSizes is required</span>
       </div>
     </div>
-    <div
-      class="col-12 d-flex flex-column gap-2"
-      *ngIf="sizeTypeValue === 'Number'"
-    >
+    <div class="col-12 d-flex flex-column gap-2" *ngIf="sizeTypeValue === 'Number'">
       <label>Enter Size:</label>
       <div class="row">
-        <div
-          *ngFor="let control of sizesArray?.controls; let i = index"
-          class="col-4"
-        >
+        <div *ngFor="let control of sizesArray?.controls; let i = index" class="col-4">
           <div class="d-flex gap-2 align-items-center mt-2">
-            <input
-              [formControl]="control.get('size')"
-              class="form-control"
-              placeholder="Enter Size"
-              (blur)="onSelectedSizeChange($event)"
-            />
+            <input [formControl]="control.get('size')" class="form-control" placeholder="Enter Size"
+              (blur)="onSelectedSizeChange($event)" />
 
-            <button
-              type="button"
-              class="btn btn-danger m-0"
-              (click)="removeSizeInput(i)"
-            >
+            <button type="button" class="btn btn-danger m-0" (click)="removeSizeInput(i)">
               X
             </button>
           </div>
-          <div
-            *ngIf="control.get('size')?.invalid && control.get('size')?.touched"
-            class="error"
-          >
+          <div *ngIf="control.get('size')?.invalid && control.get('size')?.touched" class="error">
             <span *ngIf="control.get('size')?.errors?.['required']">
               size is required
             </span>
           </div>
         </div>
       </div>
-      <button
-        type="button"
-        class="btn btn-primary mt-2"
-        (click)="addSizeInput()"
-      >
+      <button id="addSizeButton" type="button" class="btn btn-primary mt-2" (click)="addSizeInput()">
         + Add Size
       </button>
     </div>
 
     <div formArrayName="productColors">
-      <div
-        *ngFor="let color of productColors.controls; let i = index"
-        [formGroupName]="i"
-        class="card p-2"
-      >
-        <i
-          class="col-auto bi bi-trash3 delete-icon"
-          *ngIf="productColors.length > 1"
-          (click)="removeVariant(i)"
-        ></i>
+      <div *ngFor="let color of productColors.controls; let i = index" [formGroupName]="i" class="card p-2">
+        <i class="col-auto bi bi-trash3 delete-icon" *ngIf="productColors.length > 1" (click)="removeVariant(i)"></i>
         <div class="row">
           <h3>Product Color {{ i + 1 }}</h3>
-          <label class="col-4"
-            >Name:
+          <label class="col-4">Name:
 
-            <input formControlName="name" />
+            <input formControlName="name" id="colorSectionProductName" />
           </label>
           <label class="col-4">
             Description:
-            <textarea formControlName="description"></textarea>
+            <textarea formControlName="description" id="colorSectionProductDesc"></textarea>
           </label>
-          <label class="col-4"
-            >Color:
-            <p-dropdown
-              class="d-block w-100"
-              [options]="colors"
-              formControlName="color"
-              placeholder="Select color "
-              [showClear]="true"
-              [filter]="true"
-            >
+          <label class="col-4">Color:
+            <p-dropdown class="d-block w-100" [options]="colors" formControlName="color" placeholder="Select color "
+              [showClear]="true" [filter]="true">
               <ng-template pTemplate="selectedItem" let-item>
                 <div class="d-flex align-items-center gap-2">
-                  <div
-                    class="inner-circle"
-                    [ngStyle]="{ background: item }"
-                    *ngIf="item"
-                  ></div>
+                  <div class="inner-circle" [ngStyle]="{ background: item }" *ngIf="item"></div>
                   <div>{{ item }}</div>
                 </div>
               </ng-template>
               <ng-template let-item pTemplate="item">
                 <div class="d-flex align-items-center gap-2">
-                  <div
-                    class="inner-circle"
-                    [ngStyle]="{ background: item }"
-                  ></div>
+                  <div class="inner-circle" [ngStyle]="{ background: item }"></div>
                   <div>{{ item }}</div>
                 </div>
               </ng-template>
             </p-dropdown>
-            <div
-              *ngIf="color.get('color')?.invalid && color.get('color')?.touched"
-              class="error"
-            >
-              <span *ngIf="color.get('color')?.errors?.['required']"
-                >Color is required</span
-              >
+            <div *ngIf="color.get('color')?.invalid && color.get('color')?.touched" class="error">
+              <span *ngIf="color.get('color')?.errors?.['required']">Color is required</span>
             </div>
           </label>
           <label class="col-4 mt-auto">
             Is Main:
 
-            <input
-              class="w-auto"
-              type="checkbox"
-              formControlName="isMain"
-              (click)="onIsMainTogle(i)"
-            />
-            <div
-              *ngIf="
+            <input id="isMainProductOne" class="w-auto" type="checkbox" formControlName="isMain"
+              (click)="onIsMainTogle(i)" />
+            <div *ngIf="
                 color.get('isMain')?.invalid && color.get('isMain')?.touched
-              "
-              class="error"
-            >
-              <span *ngIf="color.get('isMain')?.errors?.['required']"
-                >isMain is required</span
-              >
+              " class="error">
+              <span *ngIf="color.get('isMain')?.errors?.['required']">isMain is required</span>
             </div>
           </label>
           <div *ngFor="let item of sizesArray.value" class="d-flex">
@@ -317,175 +195,101 @@
             <!-- <span class="col-auto">{{ onSizeToggle(item.size, i) }}</span> -->
           </div>
           <div formArrayName="sizes">
-            <div
-              *ngFor="let size of getSizes(i).controls; let j = index"
-              [formGroupName]="j"
-              class=" "
-            >
+            <div *ngFor="let size of getSizes(i).controls; let j = index" [formGroupName]="j" class=" ">
               <div class="row">
                 <h3 class="m-0 col-auto align-self-center">
                   {{ size.value.size }}
                 </h3>
                 <label class="col-3 p-0">
                   Stock:
-                  <input formControlName="stock" type="number" />
-                  <div
-                    *ngIf="
+                  <input formControlName="stock" type="number" id="productColorOneStock"/>
+                  <div *ngIf="
                       size.get('stock')?.invalid && size.get('stock')?.touched
-                    "
-                    class="error"
-                  >
-                    <span *ngIf="size.get('stock')?.errors?.['required']"
-                      >stock is required</span
-                    >
-                    <span *ngIf="size.get('stock')?.errors?.['pattern']"
-                      >stock must be a positive number</span
-                    >
+                    " class="error">
+                    <span *ngIf="size.get('stock')?.errors?.['required']">stock is required</span>
+                    <span *ngIf="size.get('stock')?.errors?.['pattern']">stock must be a positive number</span>
                   </div>
                 </label>
                 <label class="col-3">
                   SKU:
-                  <input formControlName="sku" />
-                  <div
-                    *ngIf="size.get('sku')?.invalid && size.get('sku')?.touched"
-                    class="error"
-                  >
-                    <span *ngIf="size.get('sku')?.errors?.['required']"
-                      >sku is required</span
-                    >
+                  <input formControlName="sku" id="productColorOneSku"/>
+                  <div *ngIf="size.get('sku')?.invalid && size.get('sku')?.touched" class="error">
+                    <span *ngIf="size.get('sku')?.errors?.['required']">sku is required</span>
                   </div>
                 </label>
                 <label class="col-3 p-0">
                   Price:
-                  <input formControlName="price" type="number" />
-                  <div
-                    *ngIf="
+                  <input formControlName="price" type="number" id="productColorOnePrice"/>
+                  <div *ngIf="
                       size.get('price')?.invalid && size.get('price')?.touched
-                    "
-                    class="error"
-                  >
-                    <span *ngIf="size.get('price')?.errors?.['required']"
-                      >price is required</span
-                    >
-                    <span *ngIf="size.get('price')?.errors?.['pattern']"
-                      >price must be a positive number</span
-                    >
+                    " class="error">
+                    <span *ngIf="size.get('price')?.errors?.['required']">price is required</span>
+                    <span *ngIf="size.get('price')?.errors?.['pattern']">price must be a positive number</span>
                   </div>
                 </label>
-                <button
-                  type="button"
-                  class="btn btn-primary w-auto col-auto"
-                  (click)="addSizePromotion(i, j)"
-                >
+                <button type="button" class="btn btn-primary w-auto col-auto" (click)="addSizePromotion(i, j)">
                   Add Promotion
                 </button>
-                <button
-                  *ngIf="sizeTypeValue !== 'One Size'"
-                  type="button"
-                  class="btn btn-danger col-auto"
-                  (click)="removeSize(i, j)"
-                >
+                <button id="oneSizeButton" *ngIf="sizeTypeValue !== 'One Size'" type="button"
+                  class="btn btn-danger col-auto" (click)="removeSize(i, j)">
                   X
                 </button>
               </div>
 
               <div formArrayName="promotions">
-                <div
-                  *ngFor="
+                <div *ngFor="
                     let promotion of getPromotionsForSize(i, j)?.controls;
                     let k = index
-                  "
-                  [formGroupName]="k"
-                  class="card p-2 mt-2"
-                >
-                  <i
-                    class="col-auto bi bi-trash3 delete-icon"
-                    (click)="removePromotionsForSize(i, j, k)"
-                  ></i>
+                  " [formGroupName]="k" class="card p-2 mt-2">
+                  <i class="col-auto bi bi-trash3 delete-icon" (click)="removePromotionsForSize(i, j, k)"></i>
                   <div class="row">
-                    <label class="col-4"
-                      >Promotion Description:
+                    <label class="col-4">Promotion Description:
                       <input formControlName="description" />
-                      <div
-                        *ngIf="
+                      <div *ngIf="
                           promotion.get('description')?.invalid &&
                           promotion.get('description')?.touched
-                        "
-                        class="error"
-                      >
-                        <span
-                          *ngIf="promotion.get('description')?.errors?.['required']"
-                          >description is required</span
-                        >
+                        " class="error">
+                        <span *ngIf="promotion.get('description')?.errors?.['required']">description is required</span>
                       </div>
                     </label>
-                    <label class="col-4"
-                      >Discount Type:
-                      <p-selectButton
-                        [options]="['Percentage', 'Value']"
-                        [multiple]="false"
-                        formControlName="discountType"
-                      ></p-selectButton>
+                    <label class="col-4">Discount Type:
+                      <p-selectButton [options]="['Percentage', 'Value']" [multiple]="false"
+                        formControlName="discountType"></p-selectButton>
                       <!-- <input formControlName="discountType" /> -->
-                      <div
-                        *ngIf="
+                      <div *ngIf="
                           promotion.get('discountType')?.invalid &&
                           promotion.get('discountType')?.touched
-                        "
-                        class="error"
-                      >
-                        <span
-                          *ngIf="promotion.get('discountType')?.errors?.['required']"
-                          >Discount Type is required</span
-                        >
+                        " class="error">
+                        <span *ngIf="promotion.get('discountType')?.errors?.['required']">Discount Type is
+                          required</span>
                       </div>
                     </label>
-                    <label class="col-4"
-                      >Discount Value:
+                    <label class="col-4">Discount Value:
                       <input formControlName="discountValue" />
-                      <div
-                        *ngIf="
+                      <div *ngIf="
                           promotion.get('discountValue')?.invalid &&
                           promotion.get('discountValue')?.touched
-                        "
-                        class="error"
-                      >
-                        <span
-                          *ngIf="promotion.get('discountValue')?.errors?.['required']"
-                          >discountValue is required</span
-                        >
+                        " class="error">
+                        <span *ngIf="promotion.get('discountValue')?.errors?.['required']">discountValue is
+                          required</span>
                       </div>
                     </label>
-                    <label class="col-4"
-                      >Start Date:
+                    <label class="col-4">Start Date:
                       <input type="date" formControlName="startDate" />
-                      <div
-                        *ngIf="
+                      <div *ngIf="
                           promotion.get('startDate')?.invalid &&
                           promotion.get('startDate')?.touched
-                        "
-                        class="error"
-                      >
-                        <span
-                          *ngIf="promotion.get('startDate')?.errors?.['required']"
-                          >startDate is required</span
-                        >
+                        " class="error">
+                        <span *ngIf="promotion.get('startDate')?.errors?.['required']">startDate is required</span>
                       </div>
                     </label>
-                    <label class="col-4"
-                      >End Date:
+                    <label class="col-4">End Date:
                       <input type="date" formControlName="endDate" />
-                      <div
-                        *ngIf="
+                      <div *ngIf="
                           promotion.get('endDate')?.invalid &&
                           promotion.get('endDate')?.touched
-                        "
-                        class="error"
-                      >
-                        <span
-                          *ngIf="promotion.get('endDate')?.errors?.['required']"
-                          >endDate is required</span
-                        >
+                        " class="error">
+                        <span *ngIf="promotion.get('endDate')?.errors?.['required']">endDate is required</span>
                       </div>
                     </label>
                   </div>
@@ -496,15 +300,10 @@
 
           <div class="col-12">
             <label>Images:</label>
-            <p-fileUpload
-              #fileUpload
-              (onSelect)="onUploadImage($event, i)"
-              (onRemove)="onRemoveImage($event)"
-              name="demo[]"
-              [multiple]="true"
-              [auto]="true"
-              accept="image/*"
-            >
+            <p-fileUpload (onSelect)="onUploadImage($event, i)" (onRemove)="onRemoveImage($event)"
+              name="demo[]" [multiple]="true" [auto]="true" accept="image/*">
+
+
               <ng-template pTemplate="content">
                 <div
                   *ngFor="let file of getCurrentImages(i); let imgIndex = index"
@@ -528,128 +327,78 @@
         </div>
 
         <div formArrayName="promotions">
-          <div
-            class="card p-2 mt-2"
-            *ngFor="let promotion of getPromotions(i).controls; let j = index"
-            [formGroupName]="j"
-          >
-            <i
-              class="col-auto bi bi-trash3 delete-icon"
-              (click)="removePromotion(i, j)"
-            ></i>
+          <div class="card p-2 mt-2" *ngFor="let promotion of getPromotions(i).controls; let j = index"
+            [formGroupName]="j">
+            <i class="col-auto bi bi-trash3 delete-icon" (click)="removePromotion(i, j)"></i>
             <div class="row">
               <h3>Promotion {{ j + 1 }}</h3>
-              <label class="col-4"
-                >Promotion Description:
+              <label class="col-4">Promotion Description:
 
                 <input formControlName="description" />
-                <div
-                  *ngIf="
+                <div *ngIf="
                     promotion.get('description')?.invalid &&
                     promotion.get('description')?.touched
-                  "
-                  class="error"
-                >
-                  <span
-                    *ngIf="promotion.get('description')?.errors?.['required']"
-                    >description is required</span
-                  >
+                  " class="error">
+                  <span *ngIf="promotion.get('description')?.errors?.['required']">description is required</span>
                 </div>
               </label>
 
-              <label class="col-4"
-                >Discount Type:
-                <p-selectButton
-                  [options]="['Percentage', 'Value']"
-                  [multiple]="false"
-                  formControlName="discountType"
-                ></p-selectButton>
+              <label class="col-4">Discount Type:
+                <p-selectButton [options]="['Percentage', 'Value']" [multiple]="false"
+                  formControlName="discountType"></p-selectButton>
                 <!-- <input formControlName="discountType" /> -->
-                <div
-                  *ngIf="
+                <div *ngIf="
                     promotion.get('discountType')?.invalid &&
                     promotion.get('discountType')?.touched
-                  "
-                  class="error"
-                >
-                  <span
-                    *ngIf="promotion.get('discountType')?.errors?.['required']"
-                    >discount Type is required</span
-                  >
+                  " class="error">
+                  <span *ngIf="promotion.get('discountType')?.errors?.['required']">discount Type is required</span>
                 </div>
               </label>
 
-              <label class="col-4"
-                >Discount Value:
+              <label class="col-4">Discount Value:
 
                 <input formControlName="discountValue" />
-                <div
-                  *ngIf="
+                <div *ngIf="
                     promotion.get('discountValue')?.invalid &&
                     promotion.get('discountValue')?.touched
-                  "
-                  class="error"
-                >
-                  <span
-                    *ngIf="promotion.get('discountValue')?.errors?.['required']"
-                    >discount Value is required</span
-                  >
+                  " class="error">
+                  <span *ngIf="promotion.get('discountValue')?.errors?.['required']">discount Value is required</span>
                 </div>
               </label>
 
-              <label class="col-4"
-                >Start Date:
+              <label class="col-4">Start Date:
 
                 <input type="date" formControlName="startDate" />
-                <div
-                  *ngIf="
+                <div *ngIf="
                     promotion.get('startDate')?.invalid &&
                     promotion.get('startDate')?.touched
-                  "
-                  class="error"
-                >
-                  <span *ngIf="promotion.get('startDate')?.errors?.['required']"
-                    >start date is required</span
-                  >
+                  " class="error">
+                  <span *ngIf="promotion.get('startDate')?.errors?.['required']">start date is required</span>
                 </div>
               </label>
 
-              <label class="col-4"
-                >End Date:
+              <label class="col-4">End Date:
 
                 <input type="date" formControlName="endDate" />
-                <div
-                  *ngIf="
+                <div *ngIf="
                     promotion.get('endDate')?.invalid &&
                     promotion.get('endDate')?.touched
-                  "
-                  class="error"
-                >
-                  <span *ngIf="promotion.get('endDate')?.errors?.['required']"
-                    >end date is required</span
-                  >
+                  " class="error">
+                  <span *ngIf="promotion.get('endDate')?.errors?.['required']">end date is required</span>
                 </div>
               </label>
             </div>
           </div>
         </div>
         <div class="text-end">
-          <button
-            type="button"
-            class="btn btn-primary w-auto"
-            (click)="addPromotion(i)"
-          >
+          <button type="button" class="btn btn-primary w-auto" (click)="addPromotion(i)">
             Add Promotion
           </button>
         </div>
       </div>
     </div>
 
-    <button
-      type="button"
-      class="btn btn-primary w-auto"
-      (click)="addProductColors()"
-    >
+    <button type="button" class="btn btn-primary w-auto" (click)="addProductColors()">
       Add Color
     </button>
     <div>
@@ -657,12 +406,8 @@
 
       <div id="shippingSection" class="">
         <div *ngFor="let ship of shippingsList" class="mx-1 d-flex">
-          <input
-            type="checkbox"
-            [value]="ship"
-            (change)="onshippingsChange($event, ship)"
-            [checked]="isChecked('shippings', ship.name)"
-          />
+          <input type="checkbox" [value]="ship" (change)="onshippingsChange($event, ship)"
+            [checked]="isChecked('shippings', ship.name)" />
           {{ ship.name }}
           <!-- {{ ship.city }}, {{ ship.name }}, {{ ship.cost }}, {{ ship.time }} -->
           <!-- <i
@@ -670,25 +415,16 @@
             (click)="deleteShipping(ship.shippingId)"
           ></i> -->
         </div>
-        <button
-          *ngIf="shippingsList.length === 0"
-          id="addShippingButton"
-          type="button"
-          class="btn btn-primary w-auto"
-          routerLink="/shippingForm"
-        >
+        <button *ngIf="shippingsList.length === 0" id="addShippingButton" type="button" class="btn btn-primary w-auto"
+          routerLink="/shippingForm">
           Add shippings
         </button>
-        <div
-          *ngIf="
+        <div *ngIf="
             productForm.get('shippings')?.invalid &&
             productForm.get('shippings')?.touched
-          "
-          class="error"
-        >
-          <span *ngIf="productForm.get('shippings')?.errors?.['required']"
-            >At least one shipping method must be selected</span
-          >
+          " class="error">
+          <span *ngIf="productForm.get('shippings')?.errors?.['required']">At least one shipping method must be
+            selected</span>
         </div>
       </div>
 
@@ -706,104 +442,51 @@
     </button>
   </div>
 </form>
-<p-dialog
-  id="categoryDialog"
-  header="Add Category"
-  [modal]="true"
-  [(visible)]="dialog.categoryDialog"
-  [style]="{ width: '25rem' }"
-  [closable]="false"
->
+<p-dialog id="categoryDialog" header="Add Category" [modal]="true" [(visible)]="dialog.categoryDialog"
+  [style]="{ width: '25rem' }" [closable]="false">
   <ng-template pTemplate="header">
     <div class="d-flex justify-content-between w-100">
       <h3>Add Category</h3>
-      <button
-        id="closeCategoryDialog"
-        class="p-dialog-header-icon p-link m-0"
-        (click)="dialog.categoryDialog = false"
-      >
+      <button id="closeCategoryDialog" class="p-dialog-header-icon p-link m-0" (click)="dialog.categoryDialog = false">
         <i class="pi pi-times"></i>
       </button>
     </div>
   </ng-template>
   <form #categoryForm="ngForm" (ngSubmit)="addCategory(categoryForm)">
     <label>Catergory Name</label>
-    <input
-      id="enterCategoryNameField"
-      placeholder=" enter category name"
-      name="name"
-      ngModel
-      pattern=".*[a-zA-Z]+.*"
-      required
-    />
-    <button
-      type="submit"
-      class="btn btn-primary"
-      [disabled]="categoryForm.invalid"
-      id="categoryDialogAddButton"
-    >
+    <input id="enterCategoryNameField" placeholder=" enter category name" name="name" ngModel pattern=".*[a-zA-Z]+.*"
+      required />
+    <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid" id="categoryDialogAddButton">
       Add
     </button>
   </form>
 </p-dialog>
 
-<p-dialog
-  id="tagDialog"
-  [modal]="true"
-  [(visible)]="dialog.tagDialog"
-  [style]="{ width: '25rem' }"
-  [closable]="false"
->
+<p-dialog id="tagDialog" [modal]="true" [(visible)]="dialog.tagDialog" [style]="{ width: '25rem' }" [closable]="false">
   <ng-template pTemplate="header">
     <div class="d-flex justify-content-between w-100">
       <h3>Add Tag</h3>
-      <button
-        id="closeTagDialog"
-        class="p-dialog-header-icon p-link m-0"
-        (click)="dialog.tagDialog = false"
-      >
+      <button id="closeTagDialog" class="p-dialog-header-icon p-link m-0" (click)="dialog.tagDialog = false">
         <i class="pi pi-times"></i>
       </button>
     </div>
   </ng-template>
   <form #tagForm="ngForm" (ngSubmit)="addTag(tagForm)">
     <label>Tag Name</label>
-    <input
-      id="enterTagNameField"
-      placeholder=" enter tag name"
-      pattern=".*[a-zA-Z]+.*"
-      name="name"
-      ngModel
-      required
-    />
+    <input id="enterTagNameField" placeholder=" enter tag name" pattern=".*[a-zA-Z]+.*" name="name" ngModel required />
 
-    <button
-      type="submit"
-      class="btn btn-primary"
-      id="tagDialogAddButton"
-      [disabled]="tagForm.invalid"
-    >
+    <button type="submit" class="btn btn-primary" id="tagDialogAddButton" [disabled]="tagForm.invalid">
       Add
     </button>
   </form>
 </p-dialog>
 
-<p-dialog
-  id="shippingDialog"
-  header="Add shippings"
-  [modal]="true"
-  [(visible)]="dialog.shippingsDialog"
-  [style]="{ width: '25rem' }"
-  [closable]="false"
->
+<p-dialog id="shippingDialog" header="Add shippings" [modal]="true" [(visible)]="dialog.shippingsDialog"
+  [style]="{ width: '25rem' }" [closable]="false">
   <ng-template pTemplate="header">
     <div class="d-flex justify-content-between w-100">
       <h3>Add shippings</h3>
-      <button
-        id="closeShippingDialog"
-        class="p-dialog-header-icon p-link m-0"
-        (click)="dialog.shippingsDialog = false"
-      >
+      <button id="closeShippingDialog" class="p-dialog-header-icon p-link m-0" (click)="dialog.shippingsDialog = false">
         <i class="pi pi-times"></i>
       </button>
     </div>
@@ -818,12 +501,7 @@
     <label>Delivery Time:</label>
     <input id="deliveryTimeInputField" name="time" ngModel required />
 
-    <button
-      id="shippingDialogAddButton"
-      type="submit"
-      class="btn btn-primary"
-      [disabled]="shippingForm.invalid"
-    >
+    <button id="shippingDialogAddButton" type="submit" class="btn btn-primary" [disabled]="shippingForm.invalid">
       Add
     </button>
   </form>

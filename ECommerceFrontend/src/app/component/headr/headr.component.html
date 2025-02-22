@@ -1,0 +1,10 @@
+<nav class="menu scrolled pointer menu-icon">
+  <div
+    *ngFor="let tab of tabs"
+    class="d-flex"
+    [routerLink]="tab.route"
+    routerLinkActive="active"
+  >
+    {{ tab.name }}
+  </div>
+</nav>

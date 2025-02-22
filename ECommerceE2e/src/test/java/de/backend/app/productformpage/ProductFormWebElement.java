@@ -1,5 +1,6 @@
 package de.backend.app.productformpage;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import de.backend.app.utility.SeleniumUtility;
@@ -50,6 +51,15 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("categorySection");
     }
 
+    public WebElement getCategoryTrash(String elementValue){
+        WebElement element = findElementByXpath("//input[@value='"+elementValue+"']");
+        return element.findElement(By.xpath("//i[contains(@class, 'bi-trash3-fill')]"));
+    }
+
+//    public WebElement getCategoryTrash(String elementValue){
+//        return findElementByXpath("//div[contains(text(), 'Web')]");
+//    }
+
     public WebElement getDivContainsTagCheckBox() {
         return findElementById("tagSection");
     }
@@ -97,10 +107,6 @@ public class ProductFormWebElement extends SeleniumUtility {
     public WebElement getProductDescriptionField(){
         return findElementById("productDescriptionField");
     }
-
-//    public WebElement getOneSizeChoice(){
-//        return findElementByXpath("/html/body/app-root/div/app-product-form/form/div/div[3]/p-selectbutton/div/div[3]");
-//    }
 
     public WebElement getProductColorOneNameField(){
         return findElementById("colorSectionProductName");
@@ -166,14 +172,37 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("addProductButton");
     }
 
-    public WebElement getMLSTab(){
-        return findElementByCssSelector("div[aria-labelledby='M-L-S']");
-    }
+
     public WebElement getNumberTab(){
         return findElementByCssSelector("div[aria-labelledby='Number']");
     }
     public WebElement getOneSizeTab(){
         return findElementByCssSelector("div[aria-labelledby='One Size']");
+    }
+    public WebElement getMLSTab(){
+        return findElementByCssSelector("div[aria-labelledby='M-L-S']");
+    }
+
+    public WebElement getSizeXS(){
+        return findElementByCssSelector("div[aria-labelledby='XS']");
+    }
+    public WebElement getSizeS(){
+        return findElementByCssSelector("div[aria-labelledby='S']");
+    }
+    public WebElement getSizeM(){
+        return findElementByCssSelector("div[aria-labelledby='M']");
+    }
+    public WebElement getSizeL(){
+        return findElementByCssSelector("div[aria-labelledby='L']");
+    }
+    public WebElement getSizeXL(){
+        return findElementByCssSelector("div[aria-labelledby='Xl']");
+    }
+    public WebElement getSizeXXL(){
+        return findElementByCssSelector("div[aria-labelledby='XXL']");
+    }
+    public WebElement getSizeXXXL(){
+        return findElementByCssSelector("div[aria-labelledby='XXXL']");
     }
 
     public WebElement getSizeInputField(int order){

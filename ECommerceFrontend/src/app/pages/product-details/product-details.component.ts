@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from 'src/app/service/cart.service';
 import { ProductService } from 'src/app/service/product.service';
 import { Location } from '@angular/common';
+import { ReviewService } from 'src/app/service/review.service';
 
 @Component({
   selector: 'app-product-details',
@@ -23,6 +24,7 @@ export class ProductDetailsComponent {
     private productService: ProductService,
     private cartService: CartService,
     private router: Router,
+    private rewiew: ReviewService,
     private location: Location
   ) {}
   images = [
@@ -124,7 +126,6 @@ export class ProductDetailsComponent {
   getAllCartItem() {
     this.cartService.getAllCartItem().subscribe({
       next: (response) => {
-        console.log(response?.productVariants);
         this.cartList = response?.productVariants;
       },
     });
@@ -154,5 +155,20 @@ export class ProductDetailsComponent {
   }
   isInCart(colorId: string): boolean {
     return this.cartList?.some((item: any) => item?.colorId === colorId);
+  }
+  //add review
+  submitReview(data: any) {
+    const reviewData = {
+      productId: this.productItem.productId,
+      userId: window.localStorage.getItem('userId'),
+      review: data?.value?.review,
+      rating: data?.value?.rating,
+    };
+
+    this.rewiew.addAndUpdateReview(reviewData).subscribe({
+      next: () => {
+        data.reset();
+      },
+    });
   }
 }
