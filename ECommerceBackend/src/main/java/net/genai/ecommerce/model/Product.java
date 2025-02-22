@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 @Entity
 @Table(name = "products")
 public class Product extends BaseEntity {
@@ -39,6 +41,7 @@ public class Product extends BaseEntity {
 
 	private double averageRating;
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "product", fetch = FetchType.LAZY)
+	@JsonManagedReference
 	private List<Review> reviews = new ArrayList<>();
 	@OneToMany
 	@JoinColumn()

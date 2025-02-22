@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 @Entity
 @Table(name = "user_reviews")
 public class Review {
@@ -12,6 +14,7 @@ public class Review {
 	private UUID reviewId;
 	@ManyToOne
 	@JoinColumn(name = "product_id", nullable = false)
+	@JsonBackReference
 	private Product product;
 	@ManyToOne
 	@JoinColumn(name = "user_id", nullable = false)
