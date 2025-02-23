@@ -100,6 +100,9 @@ public class ProductService {
 		if (newProduct.getWeight() > 0) {
 			product.setWeight(newProduct.getWeight());
 		}
+		if (newProduct.getSizeType() != null) {
+			product.setSizeType(newProduct.getSizeType());
+		}
 		if (newProduct.getDimensions() != null) {
 			product.setDimensions(newProduct.getDimensions());
 		}
@@ -110,6 +113,15 @@ public class ProductService {
 				categorySet.add(filterCategory);
 			}
 			product.setCategories(categorySet);
+		}
+		if (newProduct.getSelectedSizes() != null) {
+			product.getSelectedSizes().clear();
+			product.getSelectedSizes().addAll(newProduct.getSelectedSizes());
+		}
+
+		if (newProduct.getShippings() != null) {
+			product.getShippings().clear();
+			product.getShippings().addAll(newProduct.getShippings());
 		}
 		product.setUpdatedAt(LocalDateTime.now());
 

@@ -614,11 +614,12 @@ export class ProductFormComponent {
   }
 
   updateProduct() {
-    // const formData = new FormData();
-    // formData.append('product', JSON.stringify(this.productForm.value));
-    // Array.from(this.selectedFiles).forEach((file) => {
-    //   formData.append('images', file);
-    // });
+    const formData = new FormData();
+    formData.append('product', JSON.stringify(this.productForm.value));
+    Array.from(this.selectedFiles).forEach((file) => {
+      formData.append('images', file);
+    });
+    // this.productService.updateProduct(formData).subscribe({
 
     this.productService.updateProduct(this.productForm.value).subscribe({
       next: (response) => {
