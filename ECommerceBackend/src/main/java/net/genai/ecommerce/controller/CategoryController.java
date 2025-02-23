@@ -8,7 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import net.genai.ecommerce.dto.CategoryDto;
 import net.genai.ecommerce.model.Category;
@@ -28,8 +30,10 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @PostMapping("/addcategory")
-    public ResponseEntity<?> addCategory(@RequestBody Category category) {
-        categoryService.saveCategory(category);
+    public ResponseEntity<?> addCategory(
+            @RequestParam("name") String name,
+            @RequestParam(value = "image", required = false) MultipartFile image) {
+        Category category = categoryService.addCategory(name, image);
         return ResponseEntity.ok(category);
     }
 
@@ -41,6 +45,7 @@ public class CategoryController {
             CategoryDto categoryDto = new CategoryDto();
             categoryDto.setCategoryId(category.getCategoryId());
             categoryDto.setName(category.getName());
+            categoryDto.setImageUrl(category.getImageUrl());
             categoryDtos.add(categoryDto);
         }
         return ResponseEntity.ok(categoryDtos);
@@ -48,7 +53,7 @@ public class CategoryController {
 
     @PostMapping("/delete/category")
     public ResponseEntity<?> deleteCategory(@RequestBody Category category) {
-    	System.out.println(category.toString());
+        System.out.println(category.toString());
         Optional<Category> deleteCategory = categoryService.deleteCategory(category.getCategoryId());
         if (deleteCategory.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)

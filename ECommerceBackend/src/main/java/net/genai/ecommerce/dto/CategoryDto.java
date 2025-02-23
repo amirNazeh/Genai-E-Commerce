@@ -5,6 +5,7 @@ import java.util.UUID;
 public class CategoryDto {
     private UUID categoryId;
     String name;
+    String imageUrl;
 
     public String getName() {
         return name;
@@ -20,6 +21,14 @@ public class CategoryDto {
 
     public void setCategoryId(UUID categoryId) {
         this.categoryId = categoryId;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
 }

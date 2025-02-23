@@ -14,6 +14,8 @@ public class Category extends BaseEntity {
 
 	@Column(nullable = false, unique = true)
 	private String name;
+	@Column(nullable = true)
+	private String imageUrl;
 
 	public UUID getCategoryId() {
 		return categoryId;
@@ -34,6 +36,14 @@ public class Category extends BaseEntity {
 	@Override
 	public String toString() {
 		return "Category [categoryId=" + categoryId + ", name=" + name + "]";
+	}
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
 	}
 
 }
