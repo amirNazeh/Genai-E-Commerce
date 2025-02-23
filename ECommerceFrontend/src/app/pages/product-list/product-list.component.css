@@ -1,0 +1,10 @@
+.card {
+  background-color: var(--white-coler) !important;
+  box-shadow: 0px 5px 8px 0px #0a376e1a;
+  border: none;
+
+  background: white;
+}
+img {
+  aspect-ratio: 1/1;
+}

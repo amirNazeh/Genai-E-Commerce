@@ -111,8 +111,13 @@
 
             <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
               <p-rating [cancel]="false" ngModel name="rating"></p-rating>
-              <input placeholder="comment" ngModel name="review" />
-              <button class="btn btn-primary" type="submit">Send</button>
+              <input
+                class="w-100"
+                placeholder="comment"
+                ngModel
+                name="review"
+              />
+              <button class="btn btn-primary mt-2" type="submit">Send</button>
             </form>
           </div>
         </p-accordionTab>

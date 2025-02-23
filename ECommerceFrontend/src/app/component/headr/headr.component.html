@@ -1,10 +1,21 @@
-<nav class="menu scrolled pointer menu-icon">
-  <div
-    *ngFor="let tab of tabs"
-    class="d-flex"
-    [routerLink]="tab.route"
-    routerLinkActive="active"
-  >
-    {{ tab.name }}
-  </div>
+<nav class="menu">
+  <i #menu_icon class="bi bi-list d-block d-sm-none menu-icon"></i>
+
+  <ul class="tabs d-sm-flex" #header>
+    <div class="d-block d-sm-none close-icon" #close_icon>
+      <i class="bi bi-x-circle fs-3"></i>
+    </div>
+
+    <li *ngFor="let tab of tabs">
+      <a
+        class="tab-item"
+        [routerLink]="tab.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        #tab_item
+      >
+        {{ tab.name }}
+      </a>
+    </li>
+  </ul>
 </nav>
