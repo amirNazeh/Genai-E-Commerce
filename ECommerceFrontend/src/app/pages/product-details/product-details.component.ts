@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from 'src/app/service/cart.service';
 import { ProductService } from 'src/app/service/product.service';
 import { Location } from '@angular/common';
 import { ReviewService } from 'src/app/service/review.service';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-product-details',
@@ -15,9 +16,11 @@ export class ProductDetailsComponent {
   selectedColor: any;
   productId: string | null = null;
   colorId: any;
-  productItem: any;
+  productItem: any = '';
   colorItem: any;
   cartList: any;
+  userId = window.localStorage.getItem('userId');
+  @ViewChild('reviewForm') reviewForm!: NgForm;
 
   constructor(
     private route: ActivatedRoute,
@@ -27,45 +30,7 @@ export class ProductDetailsComponent {
     private rewiew: ReviewService,
     private location: Location
   ) {}
-  images = [
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcAsz2YVzSmSJhQaQ0GVV-GpVX4kYlutL-lg&s',
 
-    'https://m.media-amazon.com/images/I/31TnppygRvL._AC_.jpg',
-
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQub9DPVYNSjBqFk9Upl_RKk9DeLohSKmgqaw&s',
-
-    'https://qafelh.com/storage/2022/10/Dingtalk_20231104111621-large.webp',
-
-    'https://m.media-amazon.com/images/I/41u9QYSoA-L._AC_.jpg',
-
-    'https://qafelh.com/storage/2022/10/Dingtalk_20231104111621-large.webp',
-
-    'https://m.media-amazon.com/images/I/31TnppygRvL._AC_.jpg',
-  ];
-  colors = [
-    'red',
-    'blue',
-    'green',
-    'yellow',
-    'orange',
-    'purple',
-    'pink',
-    'cyan',
-    'teal',
-    'magenta',
-    'lime',
-    'brown',
-    'black',
-    'white',
-    'gray',
-    'gold',
-    'silver',
-    'maroon',
-    'navy',
-    'olive',
-  ];
-
-  sizes = [30, 35, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50];
   responsiveOptions = [
     {
       breakpoint: '1024px',
@@ -99,6 +64,7 @@ export class ProductDetailsComponent {
       next: (response) => {
         console.log(response);
         this.productItem = response;
+
         this.getProductColor();
       },
       error: (error) => {
@@ -108,7 +74,7 @@ export class ProductDetailsComponent {
   }
 
   getProductColor() {
-    this.selectedSize = 0;
+    this.selectedSize = this.selectedSize || 0;
     this.colorItem = this.productItem.productColors.find(
       (variant: any) => variant?.colorId === this.colorId
     );
@@ -156,18 +122,29 @@ export class ProductDetailsComponent {
   isInCart(colorId: string): boolean {
     return this.cartList?.some((item: any) => item?.colorId === colorId);
   }
-  //add review
+  setReview() {
+    const userReview = this.productItem.reviews.find(
+      (review: any) => review.user.userId === this.userId
+    );
+
+    if (userReview && this.reviewForm) {
+      this.reviewForm.setValue({
+        review: userReview.review,
+        rating: userReview.rating,
+      });
+    }
+  }
   submitReview(data: any) {
     const reviewData = {
       productId: this.productItem.productId,
-      userId: window.localStorage.getItem('userId'),
-      review: data?.value?.review,
-      rating: data?.value?.rating,
+      userId: this.userId,
+      review: data.value.review,
+      rating: data.value.rating,
     };
-
     this.rewiew.addAndUpdateReview(reviewData).subscribe({
       next: () => {
         data.reset();
+        this.getProduct(this.productId);
       },
     });
   }

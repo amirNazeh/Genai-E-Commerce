@@ -7,7 +7,7 @@
         <th>Image</th>
         <th>Name</th>
         <th>Price</th>
-        <th>Remove</th>
+        <th>Control</th>
       </tr>
     </thead>
     <tbody>
@@ -24,12 +24,13 @@
         <td>{{ product.name }}</td>
         <td>{{ product.sizes[0].price }}</td>
         <td>
-          <i
-            class="bi bi-trash"
+          <button
+            type="button"
+            class="btn btn-danger"
             (click)="removeFromCart(product.variantId)"
-            style="cursor: pointer"
-            title="Remove from cart"
-          ></i>
+          >
+            <i class="bi bi-trash-fill"></i> Remove
+          </button>
         </td>
       </tr>
     </tbody>

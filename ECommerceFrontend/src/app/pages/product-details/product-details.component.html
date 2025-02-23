@@ -88,13 +88,31 @@
 
       <p-accordion>
         <p-accordionTab header="Rewiews">
-          <div *ngFor="let review of productItem.reviews"></div>
+          <div
+            *ngFor="let review of productItem.reviews"
+            class="d-flex justify-content-between"
+          >
+            <div>
+              <p-rating
+                [ngModel]="review.rating"
+                [readonly]="true"
+                [cancel]="false"
+              />
+              <h6>{{ review?.review }}</h6>
+            </div>
+            <i
+              class="bi bi-pencil-square"
+              *ngIf="review?.user?.userId === userId"
+              (click)="setReview()"
+            ></i>
+          </div>
           <div class="card p-3">
             <h6>Add Review</h6>
+
             <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
-              <p-rating [cancel]="false" ngModel name="rating" />
+              <p-rating [cancel]="false" ngModel name="rating"></p-rating>
               <input placeholder="comment" ngModel name="review" />
-              <button class="btn btn-primary" type="submit">Sent</button>
+              <button class="btn btn-primary" type="submit">Send</button>
             </form>
           </div>
         </p-accordionTab>

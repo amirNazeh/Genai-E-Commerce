@@ -568,6 +568,22 @@ export class ProductFormComponent {
                   ) || []
                 ),
               });
+            } else if (key === 'shippings') {
+              return this.fb.group({
+                shippingId: [item.shippingId],
+                name: [item.name, Validators.required],
+
+                governorates: this.fb.array(
+                  item.governorates?.map((gov: any) =>
+                    this.fb.group({
+                      governorateId: [gov.governorateId],
+                      name: [gov.name, Validators.required],
+                      cost: [gov.cost, Validators.required],
+                      time: [gov.time, Validators.required],
+                    })
+                  ) || []
+                ),
+              });
             }
             return this.fb.group(item);
           })
@@ -597,11 +613,16 @@ export class ProductFormComponent {
     });
   }
 
-  updateProduct(data: any) {
-    this.productService.updateProduct(data).subscribe({
+  updateProduct() {
+    // const formData = new FormData();
+    // formData.append('product', JSON.stringify(this.productForm.value));
+    // Array.from(this.selectedFiles).forEach((file) => {
+    //   formData.append('images', file);
+    // });
+
+    this.productService.updateProduct(this.productForm.value).subscribe({
       next: (response) => {
         console.log(response);
-        this.productForm.reset();
       },
     });
   }
@@ -612,7 +633,7 @@ export class ProductFormComponent {
       return;
     } else if (this.productForm.valid) {
       if (this.id) {
-        this.updateProduct(this.productForm.value);
+        this.updateProduct();
       } else {
         this.addProduct();
       }
