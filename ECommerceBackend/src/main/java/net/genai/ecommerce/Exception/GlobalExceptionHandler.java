@@ -116,6 +116,17 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorMessage, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @ExceptionHandler(CategoryDeletionException.class)
+    public ResponseEntity<?> handleCategoryDeletionException(CategoryDeletionException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.BAD_REQUEST.value());
+        body.put("errorMessage", " Cannot delete category. It is associated with existing products.");
+        body.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(GenericJDBCException.class)
     public ResponseEntity<?> handleGenericJDBCException(GenericJDBCException ex) {
         Map<String, Object> body = new HashMap<>();
