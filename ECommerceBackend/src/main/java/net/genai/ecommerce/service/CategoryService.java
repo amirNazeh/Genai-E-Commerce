@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -47,15 +48,14 @@ public class CategoryService {
 		return categoryRepository.save(category);
 	}
 
-	// public void saveCategory(Category category) {
-	// if (categoryRepository.existsByName(category.getName())) {
-	// throw new CategoryDuplicationException();
-	// }
-	// category.setCreatedAt(LocalDateTime.now());
-	// category.setUpdatedAt(LocalDateTime.now());
-	// categoryRepository.save(category);
-
-	// }
+	public void saveCategory(Category category) {
+		if (categoryRepository.existsByName(category.getName())) {
+		throw new CategoryDuplicationException();
+		}
+		category.setCreatedAt(LocalDateTime.now());
+		category.setUpdatedAt(LocalDateTime.now());
+		categoryRepository.save(category);
+	}
 
 	public List<Category> getCategories() {
 		List<Category> categories = categoryRepository.findAll();

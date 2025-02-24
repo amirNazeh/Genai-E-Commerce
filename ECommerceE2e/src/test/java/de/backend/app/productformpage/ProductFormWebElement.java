@@ -183,6 +183,10 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementByCssSelector("div[aria-labelledby='M-L-S']");
     }
 
+    public List<WebElement> getSizes(){
+        return findElementsByXpath("//div[@class='size-selector ng-star-inserted']");
+    }
+
     public WebElement getSizeXS(){
         return findElementByCssSelector("div[aria-labelledby='XS']");
     }
