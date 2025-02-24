@@ -465,6 +465,12 @@ public class ProductFormComp extends ProductFormWebElement {
         mls.click();
     }
 
+    public void selectSize(int size){
+        CheckIfNotNull(getSizes().get(size), getSizes().get(size) + "size");
+        getSizes().get(size).click();
+    }
+
+
     public void selectSizeXS(){
         WebElement xs = getSizeXS();
         CheckIfNotNull(xs, "xs");
