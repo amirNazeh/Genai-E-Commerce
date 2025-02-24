@@ -29,11 +29,17 @@ public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 
-    @PostMapping("/addcategory")
-    public ResponseEntity<?> addCategory(
+    @PostMapping("/addcategory2")
+    public ResponseEntity<?> addCategory2(
             @RequestParam("name") String name,
             @RequestParam(value = "image", required = false) MultipartFile image) {
         Category category = categoryService.addCategory(name, image);
+        return ResponseEntity.ok(category);
+    }
+
+    @PostMapping("/addcategory")
+    public ResponseEntity<?> addCategory(@RequestBody Category category) {
+        categoryService.saveCategory(category);    
         return ResponseEntity.ok(category);
     }
 
