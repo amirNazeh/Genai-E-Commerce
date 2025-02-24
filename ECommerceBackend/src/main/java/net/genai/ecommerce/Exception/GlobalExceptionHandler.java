@@ -62,6 +62,17 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(SkuDuplicationException.class)
+    public ResponseEntity<?> handleSkuDuplicationException(SkuDuplicationException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.BAD_REQUEST.value());
+        body.put("errorMessage", "Sku Duplicated");
+        body.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(CategoryDuplicationException.class)
     public ResponseEntity<?> handleCategoryDuplicationException(CategoryDuplicationException ex) {
         Map<String, Object> body = new HashMap<>();

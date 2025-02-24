@@ -162,4 +162,13 @@ public class Product extends BaseEntity {
 	public void setReviews(List<Review> reviews) {
 		this.reviews = reviews;
 	}
+
+	@Override
+	public String toString() {
+		return "Product [productId=" + productId + ", name=" + name + ", description=" + description + ", weight="
+				+ weight + ", dimensions=" + dimensions + ", categories=" + categories + ", tags=" + tags
+				+ ", productColors=" + productColors + ", averageRating=" + averageRating + ", reviews=" + reviews
+				+ ", shippings=" + shippings + ", selectedSizes=" + selectedSizes + ", sizeType=" + sizeType + "]";
+	}
+
 }
