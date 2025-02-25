@@ -14,4 +14,6 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
 
     boolean existsByCategories_CategoryId(UUID categoryId);
 
+    boolean existsByTags_TagId(UUID tagId);
+
 }

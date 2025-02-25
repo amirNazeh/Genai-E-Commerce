@@ -7,14 +7,19 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import net.genai.ecommerce.Exception.CategoryDeletionException;
+import net.genai.ecommerce.Exception.TagDeletionException;
 import net.genai.ecommerce.Exception.TagDuplicationException;
 import net.genai.ecommerce.model.Tag;
+import net.genai.ecommerce.repository.ProductRepository;
 import net.genai.ecommerce.repository.TagRepository;
 
 @Service
 public class TagService {
 	@Autowired
 	private TagRepository tagRepository;
+	@Autowired
+	private ProductRepository productRepository;
 
 	public void saveTag(Tag tag) {
 		if (tagRepository.existsByName(tag.getName())) {
@@ -34,6 +39,11 @@ public class TagService {
 		Optional<Tag> optionalTag = tagRepository.findById(id);
 		if (optionalTag.isEmpty()) {
 			return optionalTag;
+		}
+		boolean isRelatedWithAnotherProduct = productRepository.existsByTags_TagId(id);
+
+		if (isRelatedWithAnotherProduct) {
+			throw new TagDeletionException();
 		}
 		tagRepository.deleteById(id);
 		return optionalTag;
