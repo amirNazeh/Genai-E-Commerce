@@ -102,4 +102,11 @@ public class ProductColor extends BaseEntity {
 		this.promotions = promotions;
 	}
 
+	@Override
+	public String toString() {
+		return "ProductColor [colorId=" + colorId + ", name=" + name + ", description=" + description + ", color="
+				+ color + ", isMain=" + isMain + ", promotions=" + promotions + ", images=" + images + ", sizes="
+				+ sizes + "]";
+	}
+
 }

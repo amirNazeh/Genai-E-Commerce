@@ -19,14 +19,17 @@ import org.springframework.web.multipart.MultipartFile;
 
 import net.genai.ecommerce.Exception.CategoryNotFoundException;
 import net.genai.ecommerce.Exception.ProductNotFoundException;
+import net.genai.ecommerce.Exception.SkuDuplicationException;
 import net.genai.ecommerce.Exception.TagNotFoundException;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.model.Image;
 import net.genai.ecommerce.model.Product;
 import net.genai.ecommerce.model.ProductColor;
+import net.genai.ecommerce.model.Size;
 import net.genai.ecommerce.model.Tag;
 import net.genai.ecommerce.repository.CategoryRepository;
 import net.genai.ecommerce.repository.ProductRepository;
+import net.genai.ecommerce.repository.SizeRepository;
 import net.genai.ecommerce.repository.TagRepository;
 
 @Service
@@ -40,6 +43,8 @@ public class ProductService {
 	private CategoryRepository categoryRepository;
 	@Autowired
 	private TagRepository tagRepository;
+	@Autowired
+	private SizeRepository sizeRepository;
 
 	@Autowired
 	private ProductColorService productVariantService;
@@ -57,13 +62,20 @@ public class ProductService {
 					.orElseThrow(() -> new TagNotFoundException(tag.getTagId()));
 			tagSet.add(filterTag);
 		}
+		for (ProductColor color : product.getProductColors()) {
+			for (Size size : color.getSizes()) {
+				if (sizeRepository.existsBySku(size.getSku())) {
+					throw new SkuDuplicationException();
+				}
+			}
+		}
+
 		product.setReviews(new ArrayList<>());
 
 		product.setCreatedAt(LocalDateTime.now());
 		product.setUpdatedAt(LocalDateTime.now());
 		product.setTags(tagSet);
 		product.setCategories(categorySet);
-
 		return productRepository.save(product);
 	}
 

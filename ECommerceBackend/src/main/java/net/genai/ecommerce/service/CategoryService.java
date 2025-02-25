@@ -13,12 +13,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import net.genai.ecommerce.Exception.CategoryDeletionException;
 import net.genai.ecommerce.Exception.CategoryDuplicationException;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.repository.CategoryRepository;
+import net.genai.ecommerce.repository.ProductRepository;
 
 @Service
 public class CategoryService {
+	@Autowired
+	private ProductRepository productRepository;
 	@Autowired
 	private CategoryRepository categoryRepository;
 	private static final String UPLOAD_DIR = "images/category/";
@@ -50,7 +54,7 @@ public class CategoryService {
 
 	public void saveCategory(Category category) {
 		if (categoryRepository.existsByName(category.getName())) {
-		throw new CategoryDuplicationException();
+			throw new CategoryDuplicationException();
 		}
 		category.setCreatedAt(LocalDateTime.now());
 		category.setUpdatedAt(LocalDateTime.now());
@@ -66,6 +70,11 @@ public class CategoryService {
 		Optional<Category> optionalCategory = categoryRepository.findById(id);
 		if (optionalCategory.isEmpty()) {
 			return optionalCategory;
+		}
+		boolean isRelatedWithAnotherProduct = productRepository.existsByCategories_CategoryId(id);
+
+		if (isRelatedWithAnotherProduct) {
+			throw new CategoryDeletionException();
 		}
 		categoryRepository.deleteById(id);
 		return optionalCategory;
