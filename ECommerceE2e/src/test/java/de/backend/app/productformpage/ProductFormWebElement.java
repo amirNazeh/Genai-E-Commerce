@@ -64,6 +64,11 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("tagSection");
     }
 
+    public WebElement getDivContainsTagCheckBox(String elementValue) {
+        WebElement element = findElementByXpath("//input[@value='"+elementValue+"']");
+        return element.findElement(By.xpath("//i[contains(@class, 'bi-trash3-fill')]"));
+    }
+
 
     public WebElement getClosedButtonInDialog() {
         return findElementById("closeCategoryDialog");
@@ -183,30 +188,26 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementByCssSelector("div[aria-labelledby='M-L-S']");
     }
 
-    public List<WebElement> getSizes(){
-        return findElementsByXpath("//div[@class='size-selector ng-star-inserted']");
-    }
-
     public WebElement getSizeXS(){
-        return findElementByCssSelector("div[aria-labelledby='XS']");
+        return findElementByXpath("//div[text()=' XS ']");
     }
     public WebElement getSizeS(){
-        return findElementByCssSelector("div[aria-labelledby='S']");
+        return findElementByXpath("//div[text()=' S ']");
     }
     public WebElement getSizeM(){
-        return findElementByCssSelector("div[aria-labelledby='M']");
+        return findElementByXpath("//div[text()=' M ']");
     }
     public WebElement getSizeL(){
-        return findElementByCssSelector("div[aria-labelledby='L']");
+        return findElementByXpath("//div[text()=' L ']");
     }
     public WebElement getSizeXL(){
-        return findElementByCssSelector("div[aria-labelledby='Xl']");
+        return findElementByXpath("//div[text()=' Xl ']");
     }
     public WebElement getSizeXXL(){
-        return findElementByCssSelector("div[aria-labelledby='XXL']");
+        return findElementByXpath("//div[text()=' XXL ']");
     }
     public WebElement getSizeXXXL(){
-        return findElementByCssSelector("div[aria-labelledby='XXXL']");
+        return findElementByXpath("//div[text()=' XXXL ']");
     }
 
     public WebElement getSizeInputField(int order){
