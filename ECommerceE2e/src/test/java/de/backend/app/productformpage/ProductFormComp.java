@@ -171,6 +171,12 @@ public class ProductFormComp extends ProductFormWebElement {
         catName.click();
     }
 
+    public void clickOnTrashTagIcon(String tagName) {
+        WebElement tName = getDivContainsTagCheckBox(tagName);
+        CheckIfNotNull(tName, "Trash icon");
+        tName.click();
+    }
+
     public void clickOnTrashTagIcon(int index) {
         WebElement div = getDivContainsTagCheckBox();
         List<WebElement> trashIcon = div.findElements(By.cssSelector(".bi-trash3-fill"));
@@ -464,12 +470,6 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(mls, "MLS");
         mls.click();
     }
-
-    public void selectSize(int size){
-        CheckIfNotNull(getSizes().get(size), getSizes().get(size) + "size");
-        getSizes().get(size).click();
-    }
-
 
     public void selectSizeXS(){
         WebElement xs = getSizeXS();

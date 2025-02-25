@@ -8,7 +8,6 @@ import org.testng.annotations.Test;
 
 public class ProductFormTests extends ProductFormComp {
 
-    String CATEGORY_NAME = "PC";
     String TAG_NAME = "Lenovo";
 
     @BeforeMethod
@@ -16,10 +15,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-//	@AfterMethod(alwaysRun = true)
-//	public void tearDown(ITestResult result) {
-//		closeDriver(result);
-//	}
+	@AfterMethod(alwaysRun = true)
+	public void tearDown(ITestResult result) {
+		closeDriver(result);
+	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
@@ -95,19 +94,16 @@ public class ProductFormTests extends ProductFormComp {
         checkTheCategoryIsExist(validCatName);
     }
 
-    // TODO: ..........................................................................
     @Test(priority = 7)
     public void checkCancelDeletingCategory(){
         String categoryName = "Cat "+RandomMethods.generateRandomNumber(101);
         checkAddValidCategoryName(categoryName);
-//        enterCategoryName(categoryName);
         checkCategoryIsExist();
-//        clickOnTrashIcon(0);
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnCancelButton();
 //        checkDeleteCategoryDialogIsClosed();
-        checkTheCategoryIsExist(CATEGORY_NAME);
+        checkTheCategoryIsExist(categoryName);
     }
 
     @Test(priority = 8)
@@ -115,13 +111,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "Cat "+RandomMethods.generateRandomNumber(101);
         checkAddValidCategoryName(categoryName);
         checkCategoryIsExist();
-//        clickOnTrashIcon(0); // Delete item index = 0
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnApproveButton();
 //        checkDeleteCategoryDialogIsClosed();
         waitForAFixedPeriod(2);
-//        checkTheCategoryIsDeleted(categoryName);
+        checkTheCategoryIsDeleted(categoryName);
     }
     
 
@@ -194,25 +189,25 @@ public class ProductFormTests extends ProductFormComp {
 
     @Test(priority = 14)
     public void checkCancelDeletingTag(){
-        waitForAFixedPeriod(1);
-        checkTagIsExist();
-        clickOnTrashTagIcon(0);
+        String validTagName = "Tag "+RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(validTagName);
+        clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnCancelButton();
 //        checkDeleteTagDialogIsClosed();
-        checkTheTagIsExist(TAG_NAME);
+        checkTheTagIsExist(validTagName);
     }
 
     @Test(priority = 15)
     public void checkDeleteTag() {
-        waitForAFixedPeriod(1);
-        checkTagIsExist();
-        clickOnTrashTagIcon(0); // Delete item index = 0
+        String validTagName = "Tag "+RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(validTagName);
+        clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnApproveButton();
 //        checkDeleteTagDialogIsClosed();
-        waitForAFixedPeriod(3);
-        checkTheTagIsDeleted(TAG_NAME);
+        waitForAFixedPeriod(2);
+        checkTheTagIsDeleted(validTagName);
     }
 
     @Test(priority = 16)
@@ -287,22 +282,19 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-//        checkAddValidCategoryName(categoryName);
-//        selectTheAddedCategory(categoryName);
+        checkAddValidCategoryName(categoryName);
+        selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
-        selectSize(0);//S
-        selectSize(1);
-        selectSize(2);
-//        selectSizeXS();
-//        selectSizeS();
-//        selectSizeM();
-//        selectSizeL();
-//        selectSizeXL();
-//        selectSizeXXL();
-//        selectSizeXXXL();
+        selectSizeXS();
+        selectSizeS();
+        selectSizeM();
+        selectSizeL();
+        selectSizeXL();
+        selectSizeXXL();
+        selectSizeXXXL();
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
         fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
         selectProductColorOneColor();
@@ -334,69 +326,5 @@ public class ProductFormTests extends ProductFormComp {
         selectShippingCompany();
         addNewProduct();
     }
-/*
-    // TEST ADD SHIPPING BUTTON.
-    @Test(priority = 16)
-    public void checkShippingCloseDialogButton() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        checkCloseShippingButtonIsExist();
-        clickCloseShippingButton();
-        checkShippingDialogIsClosed();
-    }
 
-    @Test(priority = 17)
-    public void checkAddShippingData() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        enterShippingData(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
-        clickAddShippingButtonInsideDialog();
-        checkShippingDialogIsClosed();
-        waitForAFixedPeriod(2);
-        checkThatShippingAddedSuccessfully(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
-    }
-
-    @Test(priority = 18)
-    public void checkAddInValidShippingCompanyName() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        enterShippingData("1123",SHIPPING_DATA[1],SHIPPING_DATA[2]);
-        checkAddShippingButtonIsDisabled();
-        clickCloseShippingButton();
-        checkShippingDialogIsClosed();
-    }
-
-    @Test(priority = 19)
-    public void checkAddInValidShippingCost() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        enterShippingData(SHIPPING_DATA[0],"fifty EGP",SHIPPING_DATA[2]);
-        checkAddShippingButtonIsDisabled();
-        clickCloseShippingButton();
-        checkShippingDialogIsClosed();
-    }
-
-    @Test(priority = 20)
-    public void checkAddEmptyShippingData() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        enterShippingData("","20","");
-        checkAddShippingButtonIsDisabled();
-        clickCloseShippingButton();
-        checkShippingDialogIsClosed();
-    }
-
-    @Test(priority = 21)
-    public void checkAddShippingDataAddedPreviously() throws InterruptedException {
-        clickAddShippingButton();
-        checkShippingDialogOpened();
-        enterShippingData(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
-        checkAddShippingButtonIsEnabled();
-        checkNoDuplicationOccurredInShipping(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
-        clickAddShippingButtonInsideDialog();
-        checkShippingDialogIsClosed();
-        waitForAFixedPeriod(2);
-        checkThatShippingAddedSuccessfully(SHIPPING_DATA[0],SHIPPING_DATA[1],SHIPPING_DATA[2]);
-    }
- */
 }
