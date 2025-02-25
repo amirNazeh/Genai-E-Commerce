@@ -51,6 +51,10 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("categorySection");
     }
 
+    public WebElement getTargetCategory(String elementValue){
+        return findElementByXpath("//input[@value='"+elementValue+"']");
+    }
+
     public WebElement getCategoryTrash(String elementValue){
         WebElement element = findElementByXpath("//input[@value='"+elementValue+"']");
         return element.findElement(By.xpath("//i[contains(@class, 'bi-trash3-fill')]"));
@@ -165,10 +169,6 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementByCssSelector("span[data-pc-section='choosebutton']");
     }
 
-    public WebElement getDivContainsShippingCheckBox() {
-        return findElementById("shippingSection");
-    }
-
     public WebElement getShippingCompanyCheckbox(String shippingValue){
         return findElementByXpath("//*[@id=\"shippingSection\"]/div[1]/input");
     }
@@ -223,53 +223,16 @@ public class ProductFormWebElement extends SeleniumUtility {
     public WebElement getAddSizeButton(){
         return findElementById("addSizeButton");
     }
-    /*
-        public WebElement getAddShippingButtonElement() {
-        return findElementById("addShippingButton");
+
+    public WebElement getErrorDialog(){
+        return findElementByXpath("//div[@class='swal2-popup swal2-modal swal2-icon-error swal2-show']");
     }
 
-    public WebElement getAddShippingDialogElement() {
-        return findElementById("shippingDialog");
+    public WebElement getDivContainsShippingCheckBox() {
+        return findElementById("shippingSection");
     }
 
+    public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
-    public List<WebElement> getShippingFormElements(){
-        List<WebElement> elements = new ArrayList<WebElement>();
-        elements.add(findElementById("companyNameInputField"));
-        elements.add(findElementById("costInputField"));
-        elements.add(findElementById("deliveryTimeInputField"));
-        return elements;
-    }
-
-    public WebElement getShippingCompanyNameInputElement() {
-        return findElementById("companyNameInputField");
-    }
-    public WebElement getShippingCostInputElement() {
-        return findElementById("costInputField");
-    }
-    public WebElement getShippingDeliveryTimeInputElement() {
-        return findElementById("deliveryTimeInputField");
-    }
-
-    public WebElement getAddShippingButton() {
-        return findElementById("shippingDialogAddButton");
-    }
-
-
-    public WebElement getClosedButtonInShippingDialog() {
-        return findElementById("closeShippingDialog");
-    }
-
-    public List<WebElement> getCategoryTrashIcons() {
-        return findElementsByClassName("bi-trash3-fill");
-    }
-
-    public List<WebElement> getTagTrashIcons() {
-        return findElementsByClassName("bi-trash3-fill");
-    }
-
-    public WebElement getTextInDialog() {
-        return findElementById("swal2-title");
-    }
-*/
+    public WebElement getAdditionMessage(){ return findElementByXpath("//div[contains(text(),'Product added successfully')]");}
 }

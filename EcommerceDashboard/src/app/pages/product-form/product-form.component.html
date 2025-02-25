@@ -423,7 +423,7 @@
             productForm.get('shippings')?.invalid &&
             productForm.get('shippings')?.touched
           " class="error">
-          <span *ngIf="productForm.get('shippings')?.errors?.['required']">At least one shipping method must be
+          <span id="shippingMessage" *ngIf="productForm.get('shippings')?.errors?.['required']">At least one shipping method must be
             selected</span>
         </div>
       </div>
