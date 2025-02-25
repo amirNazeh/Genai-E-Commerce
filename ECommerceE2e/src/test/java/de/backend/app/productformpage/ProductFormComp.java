@@ -668,4 +668,9 @@ public class ProductFormComp extends ProductFormWebElement {
         WebElement shipping = getShippingMessage();
         CheckIfNotNull(shipping, "shipping message");
     }
+
+    public void checkThatProductIsAddedSuccessfully(){
+        WebElement productMessage = getAdditionMessage();
+        CheckIfNotNull(productMessage, "Addition Message");
+    }
 }

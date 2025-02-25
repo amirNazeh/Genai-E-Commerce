@@ -235,6 +235,8 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
     }
 
     @Test(priority = 17)
@@ -275,6 +277,8 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
     }
 
     @Test(priority = 18)
@@ -328,6 +332,8 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
     }
 
     @Test(priority = 19)

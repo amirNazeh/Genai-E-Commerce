@@ -233,4 +233,6 @@ public class ProductFormWebElement extends SeleniumUtility {
     }
 
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
+
+    public WebElement getAdditionMessage(){ return findElementByXpath("//div[contains(text(),'Product added successfully')]");}
 }
