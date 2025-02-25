@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import net.genai.ecommerce.Exception.CategoryNotFoundException;
+import net.genai.ecommerce.Exception.InvalidTimeRangeException;
 import net.genai.ecommerce.Exception.ProductNotFoundException;
 import net.genai.ecommerce.Exception.SkuDuplicationException;
 import net.genai.ecommerce.Exception.TagNotFoundException;
@@ -25,6 +26,7 @@ import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.model.Image;
 import net.genai.ecommerce.model.Product;
 import net.genai.ecommerce.model.ProductColor;
+import net.genai.ecommerce.model.Promotion;
 import net.genai.ecommerce.model.Size;
 import net.genai.ecommerce.model.Tag;
 import net.genai.ecommerce.repository.CategoryRepository;
@@ -74,6 +76,13 @@ public class ProductService {
 					Optional<Size> existingSize = sizeRepository.findBySku(size.getSku());
 					if (existingSize.isPresent() && !existingSize.get().getSizeId().equals(size.getSizeId())) {
 						throw new SkuDuplicationException();
+					}
+				}
+			}
+			if (color.getPromotions() != null) {
+				for (Promotion promotion : color.getPromotions()) {
+					if (promotion.getEndDate().isBefore(promotion.getStartDate())) {
+						throw new InvalidTimeRangeException();
 					}
 				}
 			}

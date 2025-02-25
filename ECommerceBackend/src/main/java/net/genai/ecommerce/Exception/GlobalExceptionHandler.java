@@ -138,6 +138,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(InvalidTimeRangeException.class)
+    public ResponseEntity<?> handleInvalidTimeRangeException(InvalidTimeRangeException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.BAD_REQUEST.value());
+        body.put("errorMessage", "End date cannot be before start date.");
+        body.put("message", ex.getMessage());
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(GenericJDBCException.class)
     public ResponseEntity<?> handleGenericJDBCException(GenericJDBCException ex) {
         Map<String, Object> body = new HashMap<>();
