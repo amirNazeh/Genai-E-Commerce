@@ -79,4 +79,11 @@ public class Size {
     public void setSku(String sku) {
         this.sku = sku;
     }
+
+    @Override
+    public String toString() {
+        return "Size [sizeId=" + sizeId + ", size=" + size + ", stock=" + stock + ", sku=" + sku + ", price=" + price
+                + ", promotions=" + promotions + "]";
+    }
+
 }

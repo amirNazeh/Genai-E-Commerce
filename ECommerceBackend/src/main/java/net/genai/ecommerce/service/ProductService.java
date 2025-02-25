@@ -51,6 +51,7 @@ public class ProductService {
 
 	public Product saveProduct(Product product) {
 		Set<Category> categorySet = new HashSet<>();
+		System.out.println(product);
 		Set<Tag> tagSet = new HashSet<>();
 		for (Category category : product.getCategories()) {
 			Category filterCategory = categoryRepository.findByName(category.getName())
@@ -62,10 +63,18 @@ public class ProductService {
 					.orElseThrow(() -> new TagNotFoundException(tag.getTagId()));
 			tagSet.add(filterTag);
 		}
+		boolean isNewProduct = product.getProductId() == null;
 		for (ProductColor color : product.getProductColors()) {
 			for (Size size : color.getSizes()) {
-				if (sizeRepository.existsBySku(size.getSku())) {
-					throw new SkuDuplicationException();
+				if (isNewProduct) {
+					if (sizeRepository.existsBySku(size.getSku())) {
+						throw new SkuDuplicationException();
+					}
+				} else {
+					Optional<Size> existingSize = sizeRepository.findBySku(size.getSku());
+					if (existingSize.isPresent() && !existingSize.get().getSizeId().equals(size.getSizeId())) {
+						throw new SkuDuplicationException();
+					}
 				}
 			}
 		}
