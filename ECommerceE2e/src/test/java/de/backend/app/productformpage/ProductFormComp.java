@@ -236,21 +236,27 @@ public class ProductFormComp extends ProductFormWebElement {
 
 
     public void checkTheCategoryIsDeleted(String categoryName) {
-        boolean isFound = false;
-        WebElement div = getDivContainsCheckBox();
-        List<WebElement> checkbox = div.findElements(By.tagName("div"));
-        for (WebElement element : checkbox) {
-            String value = element.findElement(By.tagName("input")).getAttribute("value");
-            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + div.getTagName());
-            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||---------------------");
-            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + value);
-            if (value.equals(categoryName)) {
-                isFound = true;
-                break;
-            }
-        }
+        boolean isFound = true;
+        WebElement div = getTargetCategory(categoryName);
+        if (div == null) isFound = false;
         CheckIfItemIsNotExist(isFound, "Checkbox");
     }
+//    public void checkTheCategoryIsDeleted(String categoryName) {
+//        boolean isFound = false;
+//        WebElement div = getDivContainsCheckBox();
+//        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+//        for (WebElement element : checkbox) {
+//            String value = element.findElement(By.tagName("input")).getAttribute("value");
+//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + div.getTagName());
+//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||---------------------");
+//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + value);
+//            if (value.equals(categoryName)) {
+//                isFound = true;
+//                break;
+//            }
+//        }
+//        CheckIfItemIsNotExist(isFound, "Checkbox");
+//    }
 
     public void checkTheTagIsExist(String tagName) {
         boolean isFound = false;
@@ -640,8 +646,26 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(addProductButton, "Add Button");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(addProductButton);
-//        addProductButton.click();
         actions.click(addProductButton).perform();
     }
 
+    public void checkErrorDialogAppears(){
+        WebElement dialog = getErrorDialog();
+        CheckIfNotNull(dialog, "Error Dialog");
+    }
+
+    public void checkShippingSectionHasCompany(){
+        boolean isFound = false;
+        WebElement div = getDivContainsShippingCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        if (!checkbox.isEmpty()){
+            isFound = true;
+        }
+        CheckIfItemIsExist(isFound, "Shipping company ");
+    }
+
+    public void checkShippingMessageAppears(){
+        WebElement shipping = getShippingMessage();
+        CheckIfNotNull(shipping, "shipping message");
+    }
 }
