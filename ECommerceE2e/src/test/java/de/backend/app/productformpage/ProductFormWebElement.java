@@ -55,15 +55,6 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementByXpath("//input[@value='"+elementValue+"']");
     }
 
-    public WebElement getCategoryTrash(String elementValue){
-        WebElement element = findElementByXpath("//input[@value='"+elementValue+"']");
-        return element.findElement(By.xpath("//i[contains(@class, 'bi-trash3-fill')]"));
-    }
-
-//    public WebElement getCategoryTrash(String elementValue){
-//        return findElementByXpath("//div[contains(text(), 'Web')]");
-//    }
-
     public WebElement getDivContainsTagCheckBox() {
         return findElementById("tagSection");
     }
@@ -98,7 +89,7 @@ public class ProductFormWebElement extends SeleniumUtility {
     }
 
     public WebElement getDeleteDialog() {
-        return findElementByCssSelector("div[role='dialog']");
+        return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");
     }
 
     public WebElement getProductNameField(){
@@ -169,7 +160,7 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementByCssSelector("span[data-pc-section='choosebutton']");
     }
 
-    public WebElement getShippingCompanyCheckbox(String shippingValue){
+    public WebElement getShippingCompanyCheckbox(){
         return findElementByXpath("//*[@id=\"shippingSection\"]/div[1]/input");
     }
 
@@ -234,5 +225,5 @@ public class ProductFormWebElement extends SeleniumUtility {
 
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
-    public WebElement getAdditionMessage(){ return findElementByXpath("//div[contains(text(),'Product added successfully')]");}
+    public WebElement getAdditionMessage(){ return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");}
 }

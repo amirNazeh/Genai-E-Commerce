@@ -15,10 +15,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-//	@AfterMethod(alwaysRun = true)
-//	public void tearDown(ITestResult result) {
-//		closeDriver(result);
-//	}
+	@AfterMethod(alwaysRun = true)
+	public void tearDown(ITestResult result) {
+		closeDriver(result);
+	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
@@ -102,7 +102,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteCategoryDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsExist(categoryName);
     }
 
@@ -114,8 +114,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteCategoryDialogIsClosed();
-        waitForAFixedPeriod(2);
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsDeleted(categoryName);
     }
     
@@ -194,7 +193,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheTagIsExist(validTagName);
     }
 
@@ -205,7 +204,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         waitForAFixedPeriod(2);
         checkTheTagIsDeleted(validTagName);
     }
@@ -279,6 +278,7 @@ public class ProductFormTests extends ProductFormComp {
         addNewProduct();
         waitForAFixedPeriod(2);
         checkThatProductIsAddedSuccessfully();
+        waitForAFixedPeriod(2);
     }
 
     @Test(priority = 18)

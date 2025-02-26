@@ -2,9 +2,14 @@ package de.backend.app.productformpage;
 
 import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class ProductFormComp extends ProductFormWebElement {
@@ -165,16 +170,35 @@ public class ProductFormComp extends ProductFormWebElement {
         targetElement.click();
         CheckIfNotNull(targetElement, "Trash icon");
     }
+
     public void clickOnTrashIcon(String categoryName) {
-        WebElement catName = getCategoryTrash(categoryName);
-        CheckIfNotNull(catName, "Trash icon");
-        catName.click();
+        boolean isFound = false;
+        WebElement div = getDivContainsCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        for (WebElement element : checkbox) {
+            String value = element.findElement(By.tagName("input")).getAttribute("value");
+            if (value.equals(categoryName)) {
+                isFound = true;
+                element.findElement(By.tagName("i")).click();
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, categoryName+"");
     }
 
-    public void clickOnTrashTagIcon(String tagName) {
-        WebElement tName = getDivContainsTagCheckBox(tagName);
-        CheckIfNotNull(tName, "Trash icon");
-        tName.click();
+    public void clickOnTrashTagIcon(String tag) {
+        boolean isFound = false;
+        WebElement div = getDivContainsTagCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        for (WebElement element : checkbox) {
+            String value = element.findElement(By.tagName("input")).getAttribute("value");
+            if (value.equals(tag)) {
+                isFound = true;
+                element.findElement(By.tagName("i")).click();
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, tag);
     }
 
     public void clickOnTrashTagIcon(int index) {
@@ -235,28 +259,25 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
 
-    public void checkTheCategoryIsDeleted(String categoryName) {
-        boolean isFound = true;
-        WebElement div = getTargetCategory(categoryName);
-        if (div == null) isFound = false;
-        CheckIfItemIsNotExist(isFound, "Checkbox");
-    }
 //    public void checkTheCategoryIsDeleted(String categoryName) {
 //        boolean isFound = false;
-//        WebElement div = getDivContainsCheckBox();
-//        List<WebElement> checkbox = div.findElements(By.tagName("div"));
-//        for (WebElement element : checkbox) {
-//            String value = element.findElement(By.tagName("input")).getAttribute("value");
-//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + div.getTagName());
-//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||---------------------");
-//            System.out.println("||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||" + value);
-//            if (value.equals(categoryName)) {
-//                isFound = true;
-//                break;
-//            }
-//        }
-//        CheckIfItemIsNotExist(isFound, "Checkbox");
+//        WebElement div = getTargetCategory(categoryName);
+//        if (div != null) isFound = true;
+//        CheckIfItemIsNotExist(isFound, "category");
 //    }
+    public void checkTheCategoryIsDeleted(String categoryName) {
+        boolean isFound = false;
+        WebElement div = getDivContainsCheckBox();
+        List<WebElement> checkbox = div.findElements(By.tagName("div"));
+        for (WebElement element : checkbox) {
+            String value = element.findElement(By.tagName("input")).getAttribute("value");
+            if (value.equals(categoryName)) {
+                isFound = true;
+                break;
+            }
+        }
+        CheckIfItemIsNotExist(isFound, categoryName+"");
+    }
 
     public void checkTheTagIsExist(String tagName) {
         boolean isFound = false;
@@ -272,7 +293,7 @@ public class ProductFormComp extends ProductFormWebElement {
                 break;
             }
         }
-        CheckIfItemIsExist(isFound, "Checkbox");
+        CheckIfItemIsExist(isFound, tagName);
     }
 
 
@@ -313,97 +334,9 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(getDialogAppears, "dialog");
     }
 
-/*
-    public void clickAddShippingButton() throws InterruptedException {
-        WebElement addShippingButton = getAddShippingButtonElement();
-        CheckIfNotNull(addShippingButton, "Add Shipping Button");
-        Actions actions = new Actions(getDriver());
-        actions.scrollToElement(addShippingButton);
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOf(addShippingButton));
-        actions.click(addShippingButton).perform();
-
+    public void checkDeleteDialogIsClosed() {
+        waitForElementNotVisible(getDriver(), 10,"swal2-html-container");
     }
-
-    public void checkShippingDialogOpened() {
-        WebElement openDialog = getAddShippingDialogElement();
-        CheckIfNotNull(openDialog, "Open Shipping Dialog");
-    }
-
-
-    public void enterShippingData(String companyName, String cost, String deliveryTime) {
-        List<WebElement> fillShippingData = getShippingFormElements();
-        fillShippingData.get(0).sendKeys(companyName);
-        fillShippingData.get(1).sendKeys(cost);
-        fillShippingData.get(2).sendKeys(deliveryTime);
-    }
-
-    public void enterShippingCompanyName(String companyName) {
-        WebElement addTagName = getShippingCompanyNameInputElement();
-        CheckIfNotNull(addTagName, "Add Tag Button");
-        addTagName.sendKeys("tagName");
-    }
-
-    public void clickAddShippingButtonInsideDialog() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfNotNull(addShippingButton, "Add Shipping Button");
-        if (addShippingButton.isEnabled()) {
-            addShippingButton.click();
-        }
-    }
-
-    public void checkNoDuplicationOccurredInShipping(String companyName, String cost, String deliveryTime) {
-        boolean duplicationIsExist = false;
-        WebElement div = getDivContainsShippingCheckBox();
-        try {
-            div.findElement(By.xpath("//div[contains(text(), ' " + companyName + "," + cost + "," + deliveryTime + " ')]"));
-            duplicationIsExist = true;
-            CheckIfDuplicationIsExist(duplicationIsExist, "shipping");
-        } catch (NoSuchElementException e) {
-            logger.info("There is no duplication");
-        }
-    }
-
-    public void checkAddShippingButtonIsDisabled() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfAddButtonIsDisabled(addShippingButton, "Add Shipping Button");
-    }
-
-    public void checkAddShippingButtonIsEnabled() {
-        WebElement addShippingButton = getAddShippingButton();
-        CheckIfAddButtonIsEnabled(addShippingButton, "Add Shipping Button");
-    }
-
-    public void checkCloseShippingButtonIsExist() {
-        WebElement closeShippingDialogButton = getClosedButtonInShippingDialog();
-        CheckIfNotNull(closeShippingDialogButton, "Close Shipping Button");
-    }
-
-    public void clickCloseShippingButton() {
-        WebElement closeDialogButton = getClosedButtonInShippingDialog();
-        closeDialogButton.click();
-    }
-
-    public void checkShippingDialogIsClosed() {
-        WebElement shippingDialogElement = getAddShippingDialogElement();
-        waitForAFixedPeriod(3);
-        CheckIfNotNull(shippingDialogElement, "Shipping Dialog Element");
-        CheckIfDialogDismissed(shippingDialogElement, "Shipping Dialog Element");
-    }
-
-    public void checkDeleteCategoryDialogIsClosed() {
-        WebElement deleteCategoryDialog = getDeleteDialog();
-        CheckIfNotNull(deleteCategoryDialog, "Category Dialog Element");
-        waitForAFixedPeriod(3);
-        CheckIfDialogDismissed(deleteCategoryDialog, "Category Dialog Element");
-    }
-
-    public void checkDeleteTagDialogIsClosed () {
-        WebElement getDialogClosed = getDeleteDialog();
-        CheckIfNotNull(getDialogClosed, "dialog");
-        CheckIfDialogDismissed(getDialogClosed, "dialog");
-    }
- */
 
     public void fillProductNameField(String productName){
         WebElement getProductName = getProductNameField();
@@ -632,7 +565,7 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
     public void selectShippingCompany(){
-        WebElement shipping = getShippingCompanyCheckbox("JET Express");
+        WebElement shipping = getShippingCompanyCheckbox();
         CheckIfNotNull(shipping, "shipping checkbox");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(shipping);
