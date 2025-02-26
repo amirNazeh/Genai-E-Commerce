@@ -542,9 +542,8 @@ public class ProductFormComp extends ProductFormWebElement {
 
         // Upload an image
          fileInput.sendKeys(imagePath);
-
-
     }
+
     public void chooseImageForProductColorOne(String[] imageArray){
         WebElement image = getImageFromLocalDevice();
         CheckIfNotNull(image, "image button");
@@ -605,5 +604,25 @@ public class ProductFormComp extends ProductFormWebElement {
     public void checkThatProductIsAddedSuccessfully(){
         WebElement productMessage = getAdditionMessage();
         CheckIfNotNull(productMessage, "Addition Message");
+    }
+
+    public void clickOnAddSizePromotionButton(){
+        WebElement promotion = getSizePromotionButton();
+        CheckIfNotNull(promotion, "Size Promotion");
+        promotion.click();
+    }
+
+    public void clickOnAddColorPromotionButton(){
+        WebElement promotion = getColorPromotionButton();
+        CheckIfNotNull(promotion, "Color Promotion");
+        promotion.click();
+    }
+
+    public void checkThatNewSizePromotionSectionIsAdded(){
+
+    }
+
+    public void checkThatNewColorPromotionSectionIsAdded(){
+
     }
 }

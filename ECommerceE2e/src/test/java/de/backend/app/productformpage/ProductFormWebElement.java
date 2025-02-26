@@ -226,4 +226,12 @@ public class ProductFormWebElement extends SeleniumUtility {
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
     public WebElement getAdditionMessage(){ return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");}
+
+    public WebElement getSizePromotionButton(){
+        return findElementById("addSizePromotion");
+    }
+    public WebElement getColorPromotionButton(){
+        return findElementById("addColorPromotion");
+    }
+
 }

@@ -15,10 +15,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-	@AfterMethod(alwaysRun = true)
-	public void tearDown(ITestResult result) {
-		closeDriver(result);
-	}
+//	@AfterMethod(alwaysRun = true)
+//	public void tearDown(ITestResult result) {
+//		closeDriver(result);
+//	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
@@ -389,5 +389,21 @@ public class ProductFormTests extends ProductFormComp {
         addNewProduct();
         waitForAFixedPeriod(2);
         checkShippingMessageAppears();
+    }
+
+    @Test(priority = 21)
+    public void checkSizePromotionSectionHasRemoveSectionIcon(){
+        clickOnAddSizePromotionButton();
+        checkThatNewSizePromotionSectionIsAdded();
+//        clickOnRemoveSizePromotionSectionIcon();
+//        checkThatSizePromotionSectionIsRemoved();
+    }
+
+    @Test(priority = 22)
+    public void checkColorPromotionSectionHasRemoveSectionIcon(){
+        clickOnAddColorPromotionButton();
+        checkThatNewColorPromotionSectionIsAdded();
+//        clickOnRemoveColorPromotionSectionIcon();
+//        checkThatColorPromotionSectionIsRemoved();
     }
 }
