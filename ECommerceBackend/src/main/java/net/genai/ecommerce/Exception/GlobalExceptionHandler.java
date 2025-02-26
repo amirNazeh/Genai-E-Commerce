@@ -148,6 +148,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(CannotUpdateSkuException.class)
+    public ResponseEntity<?> handleCannotUpdateSkuException(CannotUpdateSkuException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("errorCode", HttpStatus.BAD_REQUEST.value());
+        body.put("errorMessage", "You Can't Change Sku");
+        body.put("message", ex.getMessage());
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(GenericJDBCException.class)
     public ResponseEntity<?> handleGenericJDBCException(GenericJDBCException ex) {
         Map<String, Object> body = new HashMap<>();

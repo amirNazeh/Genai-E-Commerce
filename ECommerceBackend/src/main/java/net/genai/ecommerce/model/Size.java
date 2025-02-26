@@ -28,7 +28,7 @@ public class Size {
     private String sku;
     @Column(nullable = false)
     private BigDecimal price;
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn
     private List<Promotion> promotions;
 

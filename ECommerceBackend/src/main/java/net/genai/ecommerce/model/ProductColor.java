@@ -28,13 +28,13 @@ public class ProductColor extends BaseEntity {
 	@Column(nullable = false)
 	private Boolean isMain;
 
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(cascade = CascadeType.ALL)
 	@JoinColumn
 	private List<Promotion> promotions;
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(cascade = CascadeType.ALL)
 	@JoinColumn
 	private List<Image> images;
-	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(cascade = CascadeType.ALL)
 	@JoinColumn
 	private List<Size> sizes;
 
