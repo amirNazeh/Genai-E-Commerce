@@ -31,6 +31,7 @@ export class ProductFormComponent {
   shippingsList: any[] = [];
 
   images: any[] = [];
+  isImages: boolean = true;
   dialog = {
     categoryDialog: false,
     tagDialog: false,
@@ -71,6 +72,8 @@ export class ProductFormComponent {
     'navy',
     'olive',
   ];
+
+  today: string = new Date().toISOString().split('T')[0];
   constructor(
     private fb: FormBuilder,
     private categoryService: CategoryService,
@@ -222,6 +225,7 @@ export class ProductFormComponent {
   }
 
   onUploadImage(event: any, i: number) {
+    this.isImages = true;
     var j = 0;
 
     // Get selected color from the form array
@@ -403,6 +407,47 @@ export class ProductFormComponent {
     const size = this.getSizes(colorIndex).at(sizeIndex);
     return size.get('promotions') as FormArray;
   }
+  updateMinEndDateForSize(
+    colorIndex: number,
+    sizeIndex: number,
+    promotionIndex: number
+  ) {
+    const promotionsSizeArray = this.getPromotionsForSize(
+      colorIndex,
+      sizeIndex
+    );
+    const startDate = promotionsSizeArray
+      .at(promotionIndex)
+      .get('startDate')?.value;
+
+    if (startDate) {
+      const nextDay = new Date(startDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      promotionsSizeArray.at(promotionIndex).get('endDate')?.setValue('');
+    }
+  }
+
+  getMinEndDateForSize(
+    colorIndex: number,
+    sizeIndex: number,
+    promotionIndex: number
+  ): string {
+    const promotionsSizeArray = this.getPromotionsForSize(
+      colorIndex,
+      sizeIndex
+    );
+    const startDate = promotionsSizeArray
+      .at(promotionIndex)
+      .get('startDate')?.value;
+
+    if (startDate) {
+      const nextDay = new Date(startDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      return nextDay.toISOString().split('T')[0];
+    }
+    return this.today;
+  }
+
   removePromotionsForSize(
     colorIndex: number,
     sizeIndex: number,
@@ -432,6 +477,23 @@ export class ProductFormComponent {
   getPromotions(variantIndex: number): FormArray {
     const productVariant = this.productColors.at(variantIndex) as FormGroup;
     return productVariant.get('promotions') as FormArray;
+  }
+  updateMinEndDate(i: number, j: number) {
+    const startDate = this.getPromotions(i).at(j).get('startDate')?.value;
+    if (startDate) {
+      const nextDay = new Date(startDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      this.getPromotions(i).at(j).get('endDate')?.setValue(''); // إعادة ضبط endDate
+    }
+  }
+  getMinEndDate(i: number, j: number): string {
+    const startDate = this.getPromotions(i).at(j).get('startDate')?.value;
+    if (startDate) {
+      const nextDay = new Date(startDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      return nextDay.toISOString().split('T')[0];
+    }
+    return this.today;
   }
 
   onCategoryChange(event: any) {
@@ -628,7 +690,10 @@ export class ProductFormComponent {
     });
   }
   onSubmit() {
-    console.log(this.productForm.value);
+    console.log(this.images);
+    if (this.images.length < 0 && !this.id) {
+      this.isImages = false;
+    }
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
