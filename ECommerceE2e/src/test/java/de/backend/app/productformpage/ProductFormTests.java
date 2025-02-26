@@ -102,7 +102,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteCategoryDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsExist(categoryName);
     }
 
@@ -114,8 +114,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteCategoryDialogIsClosed();
-        waitForAFixedPeriod(2);
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsDeleted(categoryName);
     }
     
@@ -194,7 +193,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheTagIsExist(validTagName);
     }
 
@@ -205,7 +204,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         waitForAFixedPeriod(2);
         checkTheTagIsDeleted(validTagName);
     }
@@ -279,6 +278,7 @@ public class ProductFormTests extends ProductFormComp {
         addNewProduct();
         waitForAFixedPeriod(2);
         checkThatProductIsAddedSuccessfully();
+        waitForAFixedPeriod(2);
     }
 
     @Test(priority = 18)
@@ -389,5 +389,53 @@ public class ProductFormTests extends ProductFormComp {
         addNewProduct();
         waitForAFixedPeriod(2);
         checkShippingMessageAppears();
+    }
+
+    @Test(priority = 21)
+    public void checkSizePromotionSectionHasRemoveSectionIcon(){
+        clickOnAddSizePromotionButton();
+        checkThatNewSizePromotionSectionIsAdded();
+        clickOnRemoveSizePromotionSectionIcon(0);
+//        checkThatSizePromotionSectionIsRemoved();
+    }
+
+    @Test(priority = 22)
+    public void checkColorPromotionSectionHasRemoveSectionIcon(){
+        clickOnAddColorPromotionButton();
+        checkThatNewColorPromotionSectionIsAdded();
+        clickOnRemoveColorPromotionSectionIcon(0);
+//        checkThatColorPromotionSectionIsRemoved();
+    }
+
+    @Test(priority = 23)
+    public void addProductWithOneSizeSelectionAndHasPromotion(){
+//        fillProductNameField(RandomMethods.generateRandomText(5)+"Product");
+//        fillProductWeightField(""+RandomMethods.generateRandomNumber(101));
+//        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+//        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+//        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+//        checkAddValidCategoryName(categoryName);
+//        selectTheAddedCategory(categoryName);
+//        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+//        checkAddValidTagName(tagName);
+//        selectTheAddedTag(tagName);
+//        selectOneSizeTab();
+//        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+//        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+//        selectProductColorOneColor();
+//        selectProductColorOneIsMainCheckbox();
+//        fillProductColorOneStockField();
+//        fillProductColorOneSKUField();
+//        fillProductColorOnePriceField();
+        clickOnAddSizePromotionButton();
+        checkThatNewSizePromotionSectionIsAdded();
+        
+//        chooseImageForProductColorOne(getImagesPaths());
+//        waitForAFixedPeriod(2);
+//        checkShippingSectionHasCompany();
+//        selectShippingCompany();
+//        addNewProduct();
+//        waitForAFixedPeriod(2);
+//        checkThatProductIsAddedSuccessfully();
     }
 }
