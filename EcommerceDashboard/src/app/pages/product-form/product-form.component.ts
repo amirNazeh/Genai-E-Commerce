@@ -393,16 +393,44 @@ export class ProductFormComponent {
   addSizePromotion(colorIndex: number, sizeIndex: number) {
     const sizes = this.getSizes(colorIndex);
     const promotions = sizes.at(sizeIndex).get('promotions') as FormArray;
-    promotions.push(
-      this.fb.group({
-        description: ['', Validators.required],
-        discountType: ['Percentage', Validators.required],
-        discountValue: ['', Validators.required],
-        startDate: ['', Validators.required],
-        endDate: ['', Validators.required],
-      })
-    );
+    const priceControl = sizes.at(sizeIndex).get('price');
+
+    const promotionGroup = this.fb.group({
+      description: ['', Validators.required],
+      discountType: ['Percentage', Validators.required],
+      discountValue: [
+        '',
+        [Validators.required, Validators.min(1), Validators.max(99)],
+      ],
+      startDate: ['', Validators.required],
+      endDate: ['', Validators.required],
+    });
+
+    promotionGroup
+      .get('discountType')
+      ?.valueChanges.subscribe((discountType) => {
+        const discountValueControl = promotionGroup.get('discountValue');
+        if (discountType === 'Percentage') {
+          discountValueControl?.setValidators([
+            Validators.required,
+            Validators.min(1),
+            Validators.max(99),
+          ]);
+        } else {
+          discountValueControl?.setValidators([
+            Validators.required,
+            Validators.min(1),
+            priceControl
+              ? Validators.max(priceControl.value)
+              : Validators.nullValidator,
+          ]);
+        }
+        discountValueControl?.updateValueAndValidity();
+      });
+
+    promotions.push(promotionGroup);
   }
+
   getPromotionsForSize(colorIndex: number, sizeIndex: number): FormArray {
     const size = this.getSizes(colorIndex).at(sizeIndex);
     return size.get('promotions') as FormArray;
@@ -462,16 +490,42 @@ export class ProductFormComponent {
   }
 
   addPromotion(variantIndex: number) {
-    console.log(variantIndex);
-    this.getPromotions(variantIndex).push(
-      this.fb.group({
-        description: ['', Validators.required],
-        discountType: ['Percentage', Validators.required],
-        discountValue: ['', Validators.required],
-        startDate: ['', Validators.required],
-        endDate: ['', Validators.required],
-      })
-    );
+    const promotions = this.getPromotions(variantIndex);
+
+    const promotionGroup = this.fb.group({
+      description: ['', Validators.required],
+      discountType: ['Percentage', Validators.required],
+      discountValue: [
+        '',
+        [Validators.required, Validators.min(1), Validators.max(99)],
+      ],
+      startDate: ['', Validators.required],
+      endDate: ['', Validators.required],
+    });
+
+    const discountValueControl = promotionGroup.get('discountValue');
+
+    const updateValidators = (discountType: string) => {
+      console.log(discountType);
+      if (discountType === 'Percentage') {
+        discountValueControl?.setValidators([
+          Validators.required,
+          Validators.min(1),
+          Validators.max(99),
+        ]);
+      } else {
+        discountValueControl?.setValidators([Validators.required]); // فقط required بدون min/max
+      }
+      discountValueControl?.updateValueAndValidity();
+    };
+
+    promotionGroup
+      .get('discountType')
+      ?.valueChanges.subscribe((discountType: any) => {
+        updateValidators(discountType);
+      });
+
+    promotions.push(promotionGroup);
   }
 
   getPromotions(variantIndex: number): FormArray {
@@ -665,8 +719,6 @@ export class ProductFormComponent {
       formData.append('images', file);
     });
 
-    console.log(formData);
-
     this.productService.addProduct(formData).subscribe({
       next: (response) => {
         console.log(response);
@@ -676,12 +728,11 @@ export class ProductFormComponent {
   }
 
   updateProduct() {
-    const formData = new FormData();
-    formData.append('product', JSON.stringify(this.productForm.value));
-    Array.from(this.selectedFiles).forEach((file) => {
-      formData.append('images', file);
-    });
-    // this.productService.updateProduct(formData).subscribe({
+    // const formData = new FormData();
+    // formData.append('product', JSON.stringify(this.productForm.value));
+    // Array.from(this.selectedFiles).forEach((file) => {
+    //   formData.append('images', file);
+    // });
 
     this.productService.updateProduct(this.productForm.value).subscribe({
       next: (response) => {
@@ -690,8 +741,7 @@ export class ProductFormComponent {
     });
   }
   onSubmit() {
-    console.log(this.images);
-    if (this.images.length < 0 && !this.id) {
+    if (this.selectedFiles.length === 0 && !this.id) {
       this.isImages = false;
     }
     if (this.productForm.invalid) {
@@ -700,7 +750,7 @@ export class ProductFormComponent {
     } else if (this.productForm.valid) {
       if (this.id) {
         this.updateProduct();
-      } else {
+      } else if (this.selectedFiles.length > 0) {
         this.addProduct();
       }
     } else {

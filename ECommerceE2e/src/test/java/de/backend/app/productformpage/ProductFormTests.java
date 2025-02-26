@@ -15,10 +15,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-	@AfterMethod(alwaysRun = true)
-	public void tearDown(ITestResult result) {
-		closeDriver(result);
-	}
+//	@AfterMethod(alwaysRun = true)
+//	public void tearDown(ITestResult result) {
+//		closeDriver(result);
+//	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
@@ -102,7 +102,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteCategoryDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsExist(categoryName);
     }
 
@@ -114,8 +114,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashIcon(categoryName);
         checkDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteCategoryDialogIsClosed();
-        waitForAFixedPeriod(2);
+        checkDeleteDialogIsClosed();
         checkTheCategoryIsDeleted(categoryName);
     }
     
@@ -194,7 +193,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnCancelButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         checkTheTagIsExist(validTagName);
     }
 
@@ -205,7 +204,7 @@ public class ProductFormTests extends ProductFormComp {
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
         clickOnApproveButton();
-//        checkDeleteTagDialogIsClosed();
+        checkDeleteDialogIsClosed();
         waitForAFixedPeriod(2);
         checkTheTagIsDeleted(validTagName);
     }
@@ -232,8 +231,11 @@ public class ProductFormTests extends ProductFormComp {
         fillProductColorOnePriceField();
         chooseImageForProductColorOne(getImagesPaths());
         waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
     }
 
     @Test(priority = 17)
@@ -271,8 +273,12 @@ public class ProductFormTests extends ProductFormComp {
         closeSizeNumber(3);
         chooseImageForProductColorOne(getImagesPaths());
         waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
+        waitForAFixedPeriod(2);
     }
 
     @Test(priority = 18)
@@ -323,8 +329,81 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
         chooseImageForProductColorOne(getImagesPaths());
         waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
     }
 
+    @Test(priority = 19)
+    public void checkAddProductWithOneSizeCaseWithoutImage(){
+        fillProductNameField(RandomMethods.generateRandomText(5)+"Product");
+        fillProductWeightField(""+RandomMethods.generateRandomNumber(101));
+        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+        checkAddValidCategoryName(categoryName);
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+        selectOneSizeTab();
+        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+        fillProductColorOneStockField();
+        fillProductColorOneSKUField();
+        fillProductColorOnePriceField();
+        checkShippingSectionHasCompany();
+        selectShippingCompany();
+        addNewProduct();
+        waitForAFixedPeriod(2);
+        checkErrorDialogAppears();
+    }
+
+    @Test(priority = 20)
+    public void checkAddProductWithOneSizeCaseWithoutSelectingShipping(){
+        fillProductNameField(RandomMethods.generateRandomText(5)+"Product");
+        fillProductWeightField(""+RandomMethods.generateRandomNumber(101));
+        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+        checkAddValidCategoryName(categoryName);
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+        selectOneSizeTab();
+        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+        fillProductColorOneStockField();
+        fillProductColorOneSKUField();
+        fillProductColorOnePriceField();
+        waitForAFixedPeriod(2);
+        chooseImageForProductColorOne(getImagesPaths());
+        checkShippingSectionHasCompany();
+        addNewProduct();
+        waitForAFixedPeriod(2);
+        checkShippingMessageAppears();
+    }
+
+    @Test(priority = 21)
+    public void checkSizePromotionSectionHasRemoveSectionIcon(){
+        clickOnAddSizePromotionButton();
+        checkThatNewSizePromotionSectionIsAdded();
+//        clickOnRemoveSizePromotionSectionIcon();
+//        checkThatSizePromotionSectionIsRemoved();
+    }
+
+    @Test(priority = 22)
+    public void checkColorPromotionSectionHasRemoveSectionIcon(){
+        clickOnAddColorPromotionButton();
+        checkThatNewColorPromotionSectionIsAdded();
+//        clickOnRemoveColorPromotionSectionIcon();
+//        checkThatColorPromotionSectionIsRemoved();
+    }
 }

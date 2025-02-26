@@ -45,7 +45,7 @@ public class ProductController {
         try {
             product = objectMapper.readValue(productJson, Product.class);
             Product savedProduct = productService.saveProduct(product);
-            System.out.println(savedProduct);
+            // System.out.println(savedProduct);
             productService.storeImages(savedProduct, images);
 
             return ResponseEntity.ok(product);
