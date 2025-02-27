@@ -609,20 +609,44 @@ public class ProductFormComp extends ProductFormWebElement {
     public void clickOnAddSizePromotionButton(){
         WebElement promotion = getSizePromotionButton();
         CheckIfNotNull(promotion, "Size Promotion");
-        promotion.click();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(promotion);
+        actions.click(promotion).perform();
     }
 
     public void clickOnAddColorPromotionButton(){
         WebElement promotion = getColorPromotionButton();
         CheckIfNotNull(promotion, "Color Promotion");
-        promotion.click();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(promotion);
+        actions.click(promotion).perform();
     }
 
     public void checkThatNewSizePromotionSectionIsAdded(){
-
+        List<WebElement> sizePromotionSection = getSizePromotionSection();
+        CheckIfNotNullForLists(sizePromotionSection, sizePromotionSection+"");
     }
 
     public void checkThatNewColorPromotionSectionIsAdded(){
+        List<WebElement> colorPromotionSection = getColorPromotionSection();
+        CheckIfNotNullForLists(colorPromotionSection, colorPromotionSection+"");
+    }
 
+    public void clickOnRemoveSizePromotionSectionIcon(int index){
+        List<WebElement> removeIcons = getRemoveSizePromotionSection();
+        CheckIfNotNullForLists(removeIcons, removeIcons+"");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(removeIcons.get(index));
+        actions.click(removeIcons.get(index)).perform();
+    }
+
+    public void clickOnRemoveColorPromotionSectionIcon(int index){
+        List<WebElement> removeIcons = getRemoveColorPromotionSection();
+        CheckIfNotNullForLists(removeIcons, removeIcons+"");
+        removeIcons.get(index).click();
+    }
+
+    public void checkThatSizePromotionSectionIsRemoved(){
+        waitForElementNotVisible(getDriver(),5,"sizePromotion");
     }
 }

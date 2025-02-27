@@ -234,4 +234,21 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("addColorPromotion");
     }
 
+    public List<WebElement> getSizePromotionSection(){
+        return findElementsByID("sizePromotion");
+    }
+    public List<WebElement> getColorPromotionSection(){
+        WebElement colorPromotion = findElementById("colorPromotion");
+        return colorPromotion.findElements(By.xpath("//div[@class='card p-2 mt-2 ng-untouched ng-pristine ng-invalid ng-star-inserted']"));
+    }
+
+    public List<WebElement> getRemoveSizePromotionSection(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.tagName("i"));
+    }
+
+    public List<WebElement> getRemoveColorPromotionSection(){
+        WebElement colorPromotion = findElementById("colorPromotion");
+        return colorPromotion.findElements(By.tagName("i"));
+    }
 }
