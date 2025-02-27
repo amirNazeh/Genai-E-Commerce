@@ -53,7 +53,6 @@ public class ProductService {
 
 	public Product saveProduct(Product product) {
 		Set<Category> categorySet = new HashSet<>();
-		System.out.println(product);
 		Set<Tag> tagSet = new HashSet<>();
 		for (Category category : product.getCategories()) {
 			Category filterCategory = categoryRepository.findByName(category.getName())
@@ -136,6 +135,7 @@ public class ProductService {
 		if (newProduct.getDimensions() != null) {
 			product.setDimensions(newProduct.getDimensions());
 		}
+
 		if (newProduct.getCategories() != null) {
 			for (Category category : product.getCategories()) {
 				Category filterCategory = categoryRepository.findById(category.getCategoryId())
@@ -144,6 +144,7 @@ public class ProductService {
 			}
 			product.setCategories(categorySet);
 		}
+
 		if (newProduct.getSelectedSizes() != null) {
 			product.getSelectedSizes().clear();
 			product.getSelectedSizes().addAll(newProduct.getSelectedSizes());
@@ -153,10 +154,10 @@ public class ProductService {
 			product.getShippings().clear();
 			product.getShippings().addAll(newProduct.getShippings());
 		}
+
 		product.setUpdatedAt(LocalDateTime.now());
 
 		productVariantService.updateProductVariants(product, newProduct.getProductColors());
-
 		productRepository.save(product);
 
 		return product;

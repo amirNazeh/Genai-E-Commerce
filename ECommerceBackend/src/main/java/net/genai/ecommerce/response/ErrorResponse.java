@@ -1,18 +1,32 @@
 package net.genai.ecommerce.response;
 
 public class ErrorResponse {
-    private String error;
+    private String message;
+    private String errorCode;
 
-    public ErrorResponse(String error) {
-        this.error = error;
+    public ErrorResponse(String message, String errorCode) {
+        this.message = message;
+        this.errorCode = errorCode;
     }
 
-    public String getError() {
-        return error;
+    public ErrorResponse(String message) {
+        this.message = message;
     }
 
-    public void seterror(String error) {
-        this.error = error;
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
     }
 
 }

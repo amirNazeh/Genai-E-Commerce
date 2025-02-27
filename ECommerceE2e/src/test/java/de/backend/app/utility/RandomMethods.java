@@ -1,5 +1,7 @@
 package de.backend.app.utility;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Random;
 
 public class RandomMethods {
@@ -25,5 +27,18 @@ public class RandomMethods {
         int num2 = random.nextInt(100);
         int num3 = random.nextInt(100);
         return num1+"*"+num2+"*"+num3;
+    }
+
+    public static String getStartDate() {
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return today.format(formatter);
+    }
+
+    public static String getEndDate(int numberOfDays) {
+        LocalDate today = LocalDate.now();
+        LocalDate futureDate = today.plusDays(numberOfDays);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return futureDate.format(formatter);
     }
 }
