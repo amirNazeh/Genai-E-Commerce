@@ -24,7 +24,7 @@ services:
     restart: always
 
   dashboard:
-    build: ./ECommerceDashoard
+    build: ./ECommerceDashboard
     container_name: ecommerce-dashboard
     ports:
       - "4300:80"  # Dashboard accessible on port 4300
