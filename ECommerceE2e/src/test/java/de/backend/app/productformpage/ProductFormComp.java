@@ -606,8 +606,8 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(productMessage, "Addition Message");
     }
 
-    public void clickOnAddSizePromotionButton(){
-        WebElement promotion = getSizePromotionButton();
+    public void clickOnAddSizePromotionButton(int index){
+        WebElement promotion = getSizePromotionButton().get(index);
         CheckIfNotNull(promotion, "Size Promotion");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(promotion);
@@ -643,10 +643,56 @@ public class ProductFormComp extends ProductFormWebElement {
     public void clickOnRemoveColorPromotionSectionIcon(int index){
         List<WebElement> removeIcons = getRemoveColorPromotionSection();
         CheckIfNotNullForLists(removeIcons, removeIcons+"");
-        removeIcons.get(index).click();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(removeIcons.get(index));
+        actions.click(removeIcons.get(index)).perform();
     }
 
-    public void checkThatSizePromotionSectionIsRemoved(){
-        waitForElementNotVisible(getDriver(),5,"sizePromotion");
+//    public void checkThatSizePromotionSectionIsRemoved(){
+//        waitForElementNotVisible(getDriver(),5,"sizePromotion");
+//    }
+
+    public void fillSizePromotionDescription(String description, int index){
+        WebElement element = getSizePromotionDescription().get(index);
+        CheckIfNotNull(element, "description");
+        element.sendKeys(description);
     }
+    public void selectPromotionPercentage(int index){
+        WebElement element = getPromotionPercentageChoice().get(index);
+        CheckIfNotNull(element, "percentage choice");
+        String isChecked = element.getAttribute("aria-checked");
+        if (isChecked.equals("false")){
+            Actions actions = new Actions(getDriver());
+            actions.scrollToElement(element);
+            actions.click(element).perform();
+        }
+
+    }
+    public void selectPromotionValue(int index){
+        WebElement element = getPromotionValueChoice().get(index);
+        CheckIfNotNull(element, "value choice");
+        String isChecked = element.getAttribute("aria-checked");
+        if (isChecked.equals("false")){
+            Actions actions = new Actions(getDriver());
+            actions.scrollToElement(element);
+            actions.click(element).perform();
+        }
+    }
+
+    public void fillSizePromotionDiscountValue(String discountValue, int index){
+        WebElement element = getSizePromotionDiscountValue().get(index);
+        CheckIfNotNull(element, "Discount Value");
+        element.sendKeys(discountValue);
+    }
+    public void fillSizePromotionStartDate(String startDate, int index){
+        WebElement element = getSizePromotionStartDate().get(index);
+        CheckIfNotNull(element, "start date");
+        element.sendKeys(startDate);
+    }
+    public void fillSizePromotionEndDate(String endDate, int index ){
+        WebElement element = getSizePromotionEndDate().get(index);
+        CheckIfNotNull(element, "end date");
+        element.sendKeys(endDate);
+    }
+
 }

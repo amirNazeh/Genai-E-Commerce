@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import de.backend.app.utility.SeleniumUtility;
+import org.testng.IMethodInstance;
 
 import java.util.List;
 
@@ -225,10 +226,11 @@ public class ProductFormWebElement extends SeleniumUtility {
 
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
+    // TODO: Modify XPATH -----------------------
     public WebElement getAdditionMessage(){ return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");}
 
-    public WebElement getSizePromotionButton(){
-        return findElementById("addSizePromotion");
+    public List<WebElement> getSizePromotionButton(){
+        return findElementsByID("addSizePromotion");
     }
     public WebElement getColorPromotionButton(){
         return findElementById("addColorPromotion");
@@ -251,4 +253,35 @@ public class ProductFormWebElement extends SeleniumUtility {
         WebElement colorPromotion = findElementById("colorPromotion");
         return colorPromotion.findElements(By.tagName("i"));
     }
+
+    public List<WebElement> getSizePromotionDescription(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.id("sizePromotionDescription"));
+    }
+
+    public List<WebElement> getSizePromotionDiscountValue(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.id("sizePromotionDiscountValue"));
+    }
+
+    public List<WebElement> getSizePromotionStartDate(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.id("sizePromotionStartDate"));
+    }
+    
+    public List<WebElement> getSizePromotionEndDate(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.id("sizePromotionEndDate"));
+    }
+
+    public List<WebElement> getPromotionPercentageChoice(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Percentage']"));
+    }
+
+    public List<WebElement> getPromotionValueChoice(){
+        WebElement productSizeSection = findElementById("productSizeSection");
+        return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Value']"));
+    }
+
 }
