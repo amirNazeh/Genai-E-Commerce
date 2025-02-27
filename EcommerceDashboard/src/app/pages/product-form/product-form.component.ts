@@ -15,7 +15,7 @@ import { ShippingService } from 'src/app/service/shipping.service';
 import { connect, distinctUntilChanged } from 'rxjs';
 import { FileUpload } from 'primeng/fileupload';
 import { ImageService } from 'src/app/service/image.service';
-
+import { saveChangeDialog } from 'src/app/shared/dialog';
 @Component({
   selector: 'app-product-form',
   templateUrl: './product-form.component.html',
@@ -733,11 +733,14 @@ export class ProductFormComponent {
     // Array.from(this.selectedFiles).forEach((file) => {
     //   formData.append('images', file);
     // });
-
-    this.productService.updateProduct(this.productForm.value).subscribe({
-      next: (response) => {
-        console.log(response);
-      },
+    saveChangeDialog().then((result: any) => {
+      if (result.isConfirmed) {
+        this.productService.updateProduct(this.productForm.value).subscribe({
+          next: (response) => {
+            console.log(response);
+          },
+        });
+      }
     });
   }
   onSubmit() {

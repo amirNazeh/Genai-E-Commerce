@@ -16,12 +16,13 @@ export class CategoryService {
   addCategories(data: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/addcategory`, data);
   }
+  addCategoryWithImage(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/addcategory2`, data);
+  }
 
   deleteCategories(id: string): Observable<any> {
-
     return this.http.post(`${this.apiUrl}/delete/category`, {
-       categoryId: id ,
+      categoryId: id,
     });
-
   }
 }

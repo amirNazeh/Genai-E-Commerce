@@ -23,6 +23,7 @@ export class SidebarComponent {
       route: '/product-Table',
     },
     { label: 'Add Product', icon: 'pi pi-plus', route: '/product-From' },
+    { label: 'Categories', icon: 'bi bi-card-checklist', route: '/categories' },
     { label: 'Shippings', icon: 'pi pi-truck', route: '/shipping' },
   ];
 }

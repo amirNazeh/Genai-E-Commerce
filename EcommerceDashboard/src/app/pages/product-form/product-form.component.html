@@ -91,10 +91,7 @@
             (change)="onCategoryChange($event)"
           />
           {{ item.name }}
-          <i
-            class="bi bi-trash3-fill"
-            (click)="deleteCategory(item.categoryId)"
-          ></i>
+
         </div>
         <div
           *ngIf="
@@ -112,7 +109,8 @@
         type="button"
         class="btn btn-primary w-auto"
         id="addCategoryButton"
-        (click)="dialog.categoryDialog = true"
+        *ngIf="shippingsList.length === 0"
+        routerLink="/categories"
       >
         Add Category
       </button>
@@ -416,6 +414,7 @@
                     (click)="removePromotionsForSize(i, j, k)"
                   ></i>
                   <div class="row">
+                    <h3>Promotion {{ j + 1 }}</h3>
                     <label class="col-4"
                       >Promotion Description:
                       <input

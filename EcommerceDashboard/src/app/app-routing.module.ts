@@ -4,6 +4,7 @@ import { ProductFormComponent } from './pages/product-form/product-form.componen
 import { ProductTableComponent } from './pages/product-table/product-table.component';
 import { ShippingComponent } from './pages/shipping/shipping.component';
 import { ShippingFormComponent } from './pages/shipping/shipping-form/shipping-form.component';
+import { CategoryComponent } from './pages/category/category.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'product-Table', pathMatch: 'full' },
@@ -11,6 +12,7 @@ const routes: Routes = [
   { path: 'product-From', component: ProductFormComponent },
 
   { path: 'product-Table', component: ProductTableComponent },
+  { path: 'categories', component: CategoryComponent },
   { path: 'shipping', component: ShippingComponent },
   { path: 'shippingForm', component: ShippingFormComponent },
   { path: 'shippingForm/:id', component: ShippingFormComponent },
