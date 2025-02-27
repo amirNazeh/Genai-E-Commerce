@@ -13,7 +13,7 @@
   <h1 class="text-center mt-5" *ngIf="shippingsList?.length === 0">
     No shippings Yet
   </h1>
-  <div class="d-flex gap-4">
+  <div class="d-flex flex-wrap gap-4">
     <div class="card mt-4" *ngFor="let shipping of shippingsList">
       <h4 class="m-3">{{ shipping.name }}</h4>
       <div class="d-flex gap-2">

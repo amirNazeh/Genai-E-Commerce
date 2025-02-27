@@ -53,6 +53,7 @@ export class CategoryComponent {
         form.reset();
         this.selectedFile = '';
         this.selectedImage = '';
+        this.getCategory();
       },
       error: () => {
         this.dialog.categoryDialog = false;
