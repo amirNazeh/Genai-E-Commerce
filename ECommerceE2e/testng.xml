@@ -4,6 +4,7 @@
 		<classes>
 			<class name="de.backend.app.productTablePage.ProductTableTests" />
 			<class name="de.backend.app.productformpage.ProductFormTests" />
+			<class name="de.backend.api.CategoryApiTests" />
 		</classes>
 	</test>
 </suite>
