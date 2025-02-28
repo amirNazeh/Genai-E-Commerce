@@ -13,14 +13,6 @@ import java.util.Map;
 
 public class ProductFormTests extends ProductFormComp {
 
-    private final int XS = 0;
-    private final int S = 1;
-    private final int M = 2;
-    private final int L = 3;
-    private final int XL = 4;
-    private final int XXL = 5;
-    private final int XXXL = 6;
-
     @BeforeMethod
     public void setUp() {
         setUpTheDriver("product-From");
