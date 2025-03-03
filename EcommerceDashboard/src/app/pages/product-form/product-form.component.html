@@ -91,7 +91,6 @@
             (change)="onCategoryChange($event)"
           />
           {{ item.name }}
-
         </div>
         <div
           *ngIf="
@@ -349,7 +348,11 @@
                 </label>
                 <label class="col-3">
                   SKU:
-                  <input formControlName="sku" id="productColorOneSku" />
+                  <input
+
+                    formControlName="sku"
+                    id="productColorOneSku"
+                  />
                   <div
                     *ngIf="size.get('sku')?.invalid && size.get('sku')?.touched"
                     class="error"

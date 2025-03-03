@@ -364,7 +364,7 @@ export class ProductFormComponent {
             '',
             [Validators.required, Validators.pattern(/^\d+(\.\d+)?$/)],
           ],
-          sku: ['', Validators.required],
+          sku: [{ value: '', disabled: false }, Validators.required],
           price: [
             '',
             [Validators.required, Validators.pattern(/^\d+(\.\d+)?$/)],
@@ -389,6 +389,11 @@ export class ProductFormComponent {
         (group) => group.value.size === size
       ) !== -1
     );
+  }
+  isNewSize(size: any): boolean {
+    console.log(size);
+    console.log(size.get('sizeId')?.value);
+    return !size.get('sizeId')?.value;
   }
   addSizePromotion(colorIndex: number, sizeIndex: number) {
     const sizes = this.getSizes(colorIndex);
@@ -641,7 +646,10 @@ export class ProductFormComponent {
                           Validators.pattern(/^\d+(\.\d+)?$/),
                         ],
                       ],
-                      sku: [size.sku, Validators.required],
+                      sku: [
+                        { value: size.sku, disabled: true },
+                        Validators.required,
+                      ],
                       price: [
                         size.price,
                         [
@@ -649,6 +657,7 @@ export class ProductFormComponent {
                           Validators.pattern(/^\d+(\.\d+)?$/),
                         ],
                       ],
+                      sizeId: [size.sizeId],
                       promotions: this.fb.array(
                         size.promotions?.map((promo: any) =>
                           this.fb.group({
@@ -729,21 +738,24 @@ export class ProductFormComponent {
 
   updateProduct() {
     // const formData = new FormData();
-    // formData.append('product', JSON.stringify(this.productForm.value));
+    // formData.append('product', JSON.stringify(this.productForm.getRawValue()));
     // Array.from(this.selectedFiles).forEach((file) => {
     //   formData.append('images', file);
     // });
     saveChangeDialog().then((result: any) => {
       if (result.isConfirmed) {
-        this.productService.updateProduct(this.productForm.value).subscribe({
-          next: (response) => {
-            console.log(response);
-          },
-        });
+        this.productService
+          .updateProduct(this.productForm.getRawValue())
+          .subscribe({
+            next: (response) => {
+              console.log(response);
+            },
+          });
       }
     });
   }
   onSubmit() {
+    console.log(this.productForm.getRawValue());
     if (this.selectedFiles.length === 0 && !this.id) {
       this.isImages = false;
     }
