@@ -528,22 +528,6 @@ public class ProductFormComp extends ProductFormWebElement {
         actions.click(closeSize).perform();
     }
 
-    public void chooseImageForProductColorOne(String imagePath){
-        WebElement image = getImageFromLocalDevice();
-        CheckIfNotNull(image, "image button");
-        Actions actions = new Actions(getDriver());
-        actions.scrollToElement(image);
-
-        actions.click(image).perform();
-
-        waitForAFixedPeriod(2);
-        // Locate the hidden file input
-        WebElement fileInput = getDriver().findElement(By.cssSelector("input[type='file']"));
-
-        // Upload an image
-         fileInput.sendKeys(imagePath);
-    }
-
     public void chooseImageForProductColorOne(String[] imageArray){
         WebElement image = getImageFromLocalDevice();
         CheckIfNotNull(image, "image button");

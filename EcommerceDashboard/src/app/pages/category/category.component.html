@@ -14,7 +14,7 @@
     No categories Yet
   </h1>
   <div class="d-flex flex-wrap gap-4">
-    <div class="card mt-4" *ngFor="let category of categoryList">
+    <div id="newCategory" class="card mt-4" *ngFor="let category of categoryList">
       <div class="d-flex m-4">
         <img [src]="getFullImageUrl(category.imageUrl)" />
         <h4 class="m-3">{{ category.name }}</h4>
