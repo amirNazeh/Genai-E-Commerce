@@ -1,5 +1,6 @@
 package de.backend.app.productformpage;
 
+import de.backend.app.productcategorypage.ProductCategoryTests;
 import de.backend.app.utility.RandomMethods;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -8,6 +9,8 @@ import org.testng.annotations.Test;
 
 
 public class ProductFormTests extends ProductFormComp {
+
+    private final String CATEGORY_URL = "http://localhost:4200/categories";
 
     @BeforeMethod
     public void setUp() {
@@ -26,100 +29,8 @@ public class ProductFormTests extends ProductFormComp {
         System.out.println("The drive is running");
     }
 
-    // TEST ADD CATEGORY BUTTON.
-    @Test(priority = 2)
-    public void checkCategoryCloseDialogButton() {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        checkClosedButtonIsExist();
-        clickCloseButton();
-        checkDialogIsClosed();
-    }
-
-    @Test(priority = 3)
-    public void checkAddEmptyCategoryName() {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        enterCategoryName("");
-        checkAddButtonIsExist();
-        clickAddButtonIsDisabled();
-        clickCloseButton();
-        checkDialogIsClosed();
-    }
-
-    @Test(priority = 4)
-    public void checkAddInValidCategoryName() {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        enterCategoryName("" + RandomMethods.generateRandomNumber(101));
-        checkAddButtonIsExist();
-        clickAddButtonIsDisabled();
-        clickCloseButton();
-        checkDialogIsClosed();
-    }
-
-    @Test(priority = 5)
-    public void checkAddValidCategoryName() {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        String validCatName = "Cat " + RandomMethods.generateRandomNumber(3);
-        enterCategoryName(validCatName);
-        checkAddButtonIsExist();
-        clickAddButton();
-        checkDialogIsClosed();
-        checkThatCategoryAddedSuccessfully(validCatName);
-    }
-
-    public void checkAddValidCategoryName(String categoryName) {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        enterCategoryName(categoryName);
-        checkAddButtonIsExist();
-        clickAddButton();
-        checkDialogIsClosed();
-        checkThatCategoryAddedSuccessfully(categoryName);
-    }
-
-    @Test(priority = 6)
-    public void checkAddCategoryNameAddedPreviously() {
-        clickAddCategoryButton();
-        checkCategoryDialogOpened();
-        String validCatName = "Cat " + RandomMethods.generateRandomNumber(101);
-        enterCategoryName(validCatName);
-        checkAddButtonIsExist();
-        checkNoDuplicationOccurred(validCatName);
-        clickAddButton();
-        checkDialogIsClosed();
-        checkTheCategoryIsExist(validCatName);
-    }
-
-    @Test(priority = 7)
-    public void checkCancelDeletingCategory() {
-        String categoryName = "Cat " + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
-        checkCategoryIsExist();
-        clickOnTrashIcon(categoryName);
-        checkDialogIsAppear();
-        clickOnCancelButton();
-        checkDeleteDialogIsClosed();
-        checkTheCategoryIsExist(categoryName);
-    }
-
-    @Test(priority = 8)
-    public void checkDeleteCategory() {
-        String categoryName = "Cat " + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
-        checkCategoryIsExist();
-        clickOnTrashIcon(categoryName);
-        checkDialogIsAppear();
-        clickOnApproveButton();
-        checkDeleteDialogIsClosed();
-        checkTheCategoryIsDeleted(categoryName);
-    }
-
-
     // TEST ADD TAG BUTTON.
-    @Test(priority = 9)
+    @Test(priority = 2)
     public void checkTagCloseDialogButton() {
         clickAddTag();
         checkTagDialogOpened();
@@ -128,7 +39,7 @@ public class ProductFormTests extends ProductFormComp {
         checkTagDialogIsClosed();
     }
 
-    @Test(priority = 10)
+    @Test(priority = 3)
     public void checkAddEmptyTagName() {
         clickAddTag();
         checkTagDialogOpened();
@@ -139,22 +50,22 @@ public class ProductFormTests extends ProductFormComp {
         checkTagDialogIsClosed();
     }
 
-    @Test(priority = 11)
+    @Test(priority = 4)
     public void checkAddInValidTagName() {
         clickAddTag();
         checkTagDialogOpened();
-        enterTagName("" + RandomMethods.generateRandomNumber(101));
+        enterTagName("" + RandomMethods.generateRandomNumber(1001));
         checkAddTagButtonIsExist();
         clickAddTagButtonIsDisabled();
         clickCloseTagButton();
         checkTagDialogIsClosed();
     }
 
-    @Test(priority = 12)
+    @Test(priority = 5)
     public void checkAddValidTagName() {
         clickAddTag();
         checkTagDialogOpened();
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(101);
+        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
         enterTagName(validTagName);
         checkAddTagButtonIsExist();
         clickAddButtonInsideDialog();
@@ -172,11 +83,11 @@ public class ProductFormTests extends ProductFormComp {
         checkThatTagAddedSuccessfully(tagName);
     }
 
-    @Test(priority = 13)
+    @Test(priority = 6)
     public void checkAddTagNameAddedPreviously() {
         clickAddTag();
         checkTagDialogOpened();
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(101);
+        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
         enterTagName(validTagName);
         checkAddTagButtonIsExist();
         checkNoTagDuplicationOccurred(validTagName);
@@ -185,9 +96,9 @@ public class ProductFormTests extends ProductFormComp {
         checkThatTagAddedSuccessfully(validTagName);
     }
 
-    @Test(priority = 14)
+    @Test(priority = 7)
     public void checkCancelDeletingTag() {
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(101);
+        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
         checkAddValidTagName(validTagName);
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
@@ -196,9 +107,9 @@ public class ProductFormTests extends ProductFormComp {
         checkTheTagIsExist(validTagName);
     }
 
-    @Test(priority = 15)
+    @Test(priority = 8)
     public void checkDeleteTag() {
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(101);
+        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
         checkAddValidTagName(validTagName);
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
@@ -208,14 +119,21 @@ public class ProductFormTests extends ProductFormComp {
         checkTheTagIsDeleted(validTagName);
     }
 
-    @Test(priority = 16)
+    @Test(priority = 9)
     public void checkAddProductButtonWithOneSizeCase() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
+
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -237,14 +155,20 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 17)
+    @Test(priority = 10)
     public void checkAddProductButtonWithNumberCase() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -280,14 +204,21 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-    @Test(priority = 18)
+    @Test(priority = 11)
     public void checkAddProductButtonWithMLSCase() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
+
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -335,14 +266,20 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 19)
+    @Test(priority = 12)
     public void checkAddProductWithOneSizeCaseWithoutImage() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -362,14 +299,20 @@ public class ProductFormTests extends ProductFormComp {
         checkErrorDialogAppears();
     }
 
-    @Test(priority = 20)
+    @Test(priority = 13)
     public void checkAddProductWithOneSizeCaseWithoutSelectingShipping() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -390,7 +333,7 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingMessageAppears();
     }
 
-    @Test(priority = 21)
+    @Test(priority = 14)
     public void checkSizePromotionSectionHasRemoveSectionIcon() {
         clickOnAddSizePromotionButton(0);
         checkThatNewSizePromotionSectionIsAdded();
@@ -398,7 +341,7 @@ public class ProductFormTests extends ProductFormComp {
 //        checkThatSizePromotionSectionIsRemoved();
     }
 
-    @Test(priority = 22)
+    @Test(priority = 15)
     public void checkColorPromotionSectionHasRemoveSectionIcon() {
         clickOnAddColorPromotionButton();
         checkThatNewColorPromotionSectionIsAdded();
@@ -422,14 +365,20 @@ public class ProductFormTests extends ProductFormComp {
         fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
     }
 
-    @Test(priority = 23)
+    @Test(priority = 16)
     public void addProductWithOneSizeCaseAndHasSizePromotion() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -456,14 +405,20 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 24)
+    @Test(priority = 17)
     public void addProductWithNumberCaseAndHasSizePromotion() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -504,14 +459,20 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-    @Test(priority = 25)
+    @Test(priority = 18)
     public void addProductWithMLSCaseAndHasSizePromotion() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        ProductCategoryTests categoryTests = new ProductCategoryTests();
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
         fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-        checkAddValidCategoryName(categoryName);
         selectTheAddedCategory(categoryName);
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
@@ -550,38 +511,38 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    // Add Color Promotion
-    @Test(priority = 26)
-    public void addProductWithOneSizeCaseAndHasColorPromotion() {
-//        fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
-//        fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
-//        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
-//        fillProductDescriptionField(RandomMethods.generateRandomText(8));
-//        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
-//        checkAddValidCategoryName(categoryName);
-//        selectTheAddedCategory(categoryName);
-//        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-//        checkAddValidTagName(tagName);
-//        selectTheAddedTag(tagName);
-//        selectOneSizeTab();
-//        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
-//        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
-//        selectProductColorOneColor();
-//        selectProductColorOneIsMainCheckbox();
-//        fillProductColorOneStockField();
-//        fillProductColorOneSKUField();
-//        fillProductColorOnePriceField();
-//
-//        int oneSize = 1;
-//        addSizePromotionData(oneSize, 1);
-//        addSizePromotionData(oneSize, 2);
-//
-//        chooseImageForProductColorOne(getImagesPaths());
-//        waitForAFixedPeriod(2);
-//        checkShippingSectionHasCompany();
-//        selectShippingCompany();
-//        addNewProduct();
-//        waitForAFixedPeriod(2);
-//        checkThatProductIsAddedSuccessfully();
-    }
+//    // Add Color Promotion
+//    @Test(priority = 19)
+//    public void addProductWithOneSizeCaseAndHasColorPromotion() {
+////        fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
+////        fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
+////        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+////        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+////        String categoryName = "cat" + RandomMethods.generateRandomNumber(101);
+////        checkAddValidCategoryName(categoryName);
+////        selectTheAddedCategory(categoryName);
+////        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+////        checkAddValidTagName(tagName);
+////        selectTheAddedTag(tagName);
+////        selectOneSizeTab();
+////        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+////        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+////        selectProductColorOneColor();
+////        selectProductColorOneIsMainCheckbox();
+////        fillProductColorOneStockField();
+////        fillProductColorOneSKUField();
+////        fillProductColorOnePriceField();
+////
+////        int oneSize = 1;
+////        addSizePromotionData(oneSize, 1);
+////        addSizePromotionData(oneSize, 2);
+////
+////        chooseImageForProductColorOne(getImagesPaths());
+////        waitForAFixedPeriod(2);
+////        checkShippingSectionHasCompany();
+////        selectShippingCompany();
+////        addNewProduct();
+////        waitForAFixedPeriod(2);
+////        checkThatProductIsAddedSuccessfully();
+//    }
 }

@@ -48,6 +48,15 @@ public class FindingElements extends WaitingMethods {
 
 
 
+	public WebElement findElementByClassName(String className) {
+		try {
+			return getDriver().findElement(By.className(className));
+		} catch (NoSuchElementException e) {
+			// System.out.println("This is the exception " + e);
+		}
+		return null;
+	}
+
 	public List<WebElement> findElementsByClassName(String classname) {
 		try {
 			return getDriver().findElements(By.className(classname));
