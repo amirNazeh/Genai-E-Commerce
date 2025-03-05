@@ -2,14 +2,9 @@ package de.backend.app.productformpage;
 
 import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 import java.util.List;
 
 public class ProductFormComp extends ProductFormWebElement {
@@ -603,7 +598,7 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(productMessage, "Addition Message");
     }
 
-    public void checkThatProductIsNotAddedSuccessfully(){
+    public void checkThatProductIsNotAdded(){
         WebElement productMessage = getAdditionMessage();
         CheckIfNull(productMessage, "Addition Message");
     }
