@@ -35,7 +35,7 @@ public class Category extends BaseEntity {
 
 	@Override
 	public String toString() {
-		return "Category [categoryId=" + categoryId + ", name=" + name + "]";
+		return "Category [categoryId=" + categoryId + ", name=" + name + ", imageUrl=" + imageUrl + "]";
 	}
 
 	public String getImageUrl() {
