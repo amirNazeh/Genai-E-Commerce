@@ -226,7 +226,6 @@ public class ProductFormWebElement extends SeleniumUtility {
 
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
-    // TODO: Modify XPATH -----------------------
     public WebElement getAdditionMessage(){ return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");}
 
     public List<WebElement> getSizePromotionButton(){
@@ -282,6 +281,10 @@ public class ProductFormWebElement extends SeleniumUtility {
     public List<WebElement> getPromotionValueChoice(){
         WebElement productSizeSection = findElementById("productSizeSection");
         return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Value']"));
+    }
+
+    public WebElement getImageErrorMessage(){
+        return findElementById("imageErrorMessage");
     }
 
 }

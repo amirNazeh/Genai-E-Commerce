@@ -87,11 +87,83 @@ public class ProductCategoryComp extends ProductCategoryWebElement {
     }
 
     public void clickOkButton(){
-        WebElement error = getErrorDialog();
-        WebElement okButton = error.findElement(By.tagName("button"));
+        WebElement okButton = getConfirmationButton();
         CheckIfNotNull(okButton, "ok button");
         okButton.click();
     }
 
+    public void checkThatCategoryAddedOnce(String validCatName){
+        int counter = 0;
+        List<WebElement> allCategories = getAllCategories();
+        for (WebElement cat : allCategories) {
+            String value = cat.findElement(By.tagName("h4")).getText();
+            if (value.equals(validCatName)) {
+                counter++;
+                if (counter > 1) CheckIfDuplicationIsExist(true, validCatName);
+            }
+        }
+    }
+
+    public void clickOnDeleteCategoryButton(String categoryName){
+        boolean isFound = false;
+        List<WebElement> allCategories = getAllCategories();
+        for (WebElement cat : allCategories) {
+            String value = cat.findElement(By.tagName("h4")).getText();
+            if (value.equals(categoryName)) {
+                isFound = true;
+                cat.findElement(By.tagName("button")).click();
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, categoryName);
+    }
+
+
+    public void checkDialogIsAppear() {
+        WebElement getDialogAppears = getDeleteCategoryDialog();
+        CheckIfNotNull(getDialogAppears, "dialog");
+    }
+
+    public void clickOnCancelButton() {
+        WebElement cancel = getCancelDeleteButton();
+        CheckIfNotNull(cancel, cancel+"");
+        cancel.click();
+    }
+
+    public void checkDeleteDialogIsClosed() {
+        waitForElementNotVisible(getDriver(), 10,"swal2-html-container");
+    }
+
+    public void checkTheCategoryIsExist(String validCatName) {
+        boolean isFound = false;
+        List<WebElement> allCategories = getAllCategories();
+        for (WebElement cat : allCategories) {
+            String value = cat.findElement(By.tagName("h4")).getText();
+            if (value.equals(validCatName)) {
+                isFound = true;
+                break;
+            }
+        }
+        CheckIfItemIsExist(isFound, "category");
+    }
+
+    public void clickOnApproveButton() {
+        WebElement approve = getApproveDeletingButton();
+        CheckIfNotNull(approve, approve+"");
+        approve.click();
+    }
+
+    public void checkTheCategoryIsDeleted(String validCatName){
+        boolean isFound = false;
+        List<WebElement> allCategories = getAllCategories();
+        for (WebElement cat : allCategories) {
+            String value = cat.findElement(By.tagName("h4")).getText();
+            if (value.equals(validCatName)) {
+                isFound = true;
+                break;
+            }
+        }
+        CheckIfItemIsNotExist(isFound, validCatName);
+    }
 
 }

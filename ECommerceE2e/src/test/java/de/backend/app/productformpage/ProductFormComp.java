@@ -2,14 +2,9 @@ package de.backend.app.productformpage;
 
 import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 import java.util.List;
 
 public class ProductFormComp extends ProductFormWebElement {
@@ -501,11 +496,24 @@ public class ProductFormComp extends ProductFormWebElement {
         price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
     }
 
+    public void fillProductColorOnePriceField(double d, int itemPrice) {
+        WebElement price = getProductOneColorPrice();
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+itemPrice);
+    }
+
     public void fillProductColorOnePriceField(int order) {
         WebElement price = getProductOneColorPrice(order);
         CheckIfNotNull(price, "Price element");
         price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
     }
+
+    public void fillProductColorOnePriceField(int order, int itemPrice) {
+        WebElement price = getProductOneColorPrice(order);
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+itemPrice);
+    }
+
 
     // for sizing by number
     public void fillSizeNumberField(int order){
@@ -588,6 +596,11 @@ public class ProductFormComp extends ProductFormWebElement {
     public void checkThatProductIsAddedSuccessfully(){
         WebElement productMessage = getAdditionMessage();
         CheckIfNotNull(productMessage, "Addition Message");
+    }
+
+    public void checkThatProductIsNotAdded(){
+        WebElement productMessage = getAdditionMessage();
+        CheckIfNull(productMessage, "Addition Message");
     }
 
     public void clickOnAddSizePromotionButton(int index){
@@ -677,6 +690,11 @@ public class ProductFormComp extends ProductFormWebElement {
         WebElement element = getSizePromotionEndDate().get(index);
         CheckIfNotNull(element, "end date");
         element.sendKeys(endDate);
+    }
+
+    public void displayImageErrorMessage(){
+        WebElement element = getImageErrorMessage();
+        CheckIfNotNull(element, "image error message");
     }
 
 }

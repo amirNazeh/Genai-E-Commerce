@@ -91,7 +91,6 @@
             (change)="onCategoryChange($event)"
           />
           {{ item.name }}
-
         </div>
         <div
           *ngIf="
@@ -349,7 +348,11 @@
                 </label>
                 <label class="col-3">
                   SKU:
-                  <input formControlName="sku" id="productColorOneSku" />
+                  <input
+
+                    formControlName="sku"
+                    id="productColorOneSku"
+                  />
                   <div
                     *ngIf="size.get('sku')?.invalid && size.get('sku')?.touched"
                     class="error"
@@ -567,7 +570,7 @@
                 </div>
               </ng-template>
             </p-fileUpload>
-            <span class="error" *ngIf="!isImages"> Image is required</span>
+            <span id="imageErrorMessage" class="error" *ngIf="!isImages"> Image is required</span>
           </div>
         </div>
 
