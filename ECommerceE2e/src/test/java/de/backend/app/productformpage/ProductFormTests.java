@@ -18,10 +18,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-	@AfterMethod(alwaysRun = true)
-	public void tearDown(ITestResult result) {
-		closeDriver(result);
-	}
+//	@AfterMethod(alwaysRun = true)
+//	public void tearDown(ITestResult result) {
+//		closeDriver(result);
+//	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
@@ -376,6 +376,19 @@ public class ProductFormTests extends ProductFormComp {
         fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
     }
 
+    private void addSizePromotionDataWithPercentageDiscountValue(int sizeNumber, int promotionNumber, int discountValue) {
+        int index = promotionNumber - 1;
+        int s = sizeNumber - 1;
+        int endDate = RandomMethods.generateRandomNumber(9) + 1;
+        clickOnAddSizePromotionButton(s);
+        checkThatNewSizePromotionSectionIsAdded();
+        fillSizePromotionDescription("SP" + promotionNumber + ": " + RandomMethods.generateRandomText(3), index);
+        selectPromotionPercentage(index);
+        fillSizePromotionDiscountValue("" + discountValue, index);
+        fillSizePromotionStartDate(RandomMethods.getStartDate(), index);
+        fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
+    }
+
     @Test(priority = 16)
     public void addProductWithOneSizeCaseAndHasSizePromotion() {
         // navigate to Category page to add new category
@@ -528,6 +541,154 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
         checkThatProductIsAddedSuccessfully();
     }
+
+    @Test(priority = 19)
+    public void addProductWithOneSizeCaseAndHasSizePromotionWithPercentageDiscountValue() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
+        fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
+        fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
+        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+
+        selectOneSizeTab();
+        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+        fillProductColorOneStockField();
+        fillProductColorOneSKUField();
+        fillProductColorOnePriceField();
+
+        int oneSize = 1;
+        addSizePromotionDataWithPercentageDiscountValue(oneSize, 1, RandomMethods.generateRandomNumber(99) + 1);
+        addSizePromotionDataWithPercentageDiscountValue(oneSize, 2, RandomMethods.generateRandomNumber(99) + 1);
+
+        chooseImageForProductColorOne(getImagesPaths());
+        waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
+        selectShippingCompany();
+        addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
+    }
+
+    @Test(priority = 20)
+    public void addProductWithNumberCaseAndHasSizePromotionWithPercentageDiscountValue() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
+        fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
+        fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
+        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+
+        selectNumberTab();
+        fillSizeNumberField(1);
+        clickAddSizeButton();
+        fillSizeNumberField(2);
+        clickAddSizeButton();
+        fillSizeNumberField(3);
+
+        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+
+        fillProductColorOneStockField(1);
+        fillProductColorOneSKUField(1);
+        fillProductColorOnePriceField(1);
+        addSizePromotionDataWithPercentageDiscountValue(1, 1, RandomMethods.generateRandomNumber(99) + 1);
+        addSizePromotionDataWithPercentageDiscountValue(1, 2, RandomMethods.generateRandomNumber(99) + 1);
+
+        fillProductColorOneStockField(2);
+        fillProductColorOneSKUField(2);
+        fillProductColorOnePriceField(2);
+        addSizePromotionDataWithPercentageDiscountValue(2, 3, RandomMethods.generateRandomNumber(99) + 1);
+        addSizePromotionDataWithPercentageDiscountValue(2, 4, RandomMethods.generateRandomNumber(99) + 1);
+
+
+        closeSizeNumber(3);
+        chooseImageForProductColorOne(getImagesPaths());
+        waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
+        selectShippingCompany();
+        addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
+        waitForAFixedPeriod(2);
+    }
+
+    @Test(priority = 21)
+    public void addProductWithMLSCaseAndHasSizePromotionWithPercentageDiscountValue() {
+        // navigate to Category page to add new category
+        getDriver().navigate().to(CATEGORY_URL);
+        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        categoryTests.checkAddValidCategory(categoryName);
+        getDriver().navigate().back();
+
+        // back to product form page
+        fillProductNameField(RandomMethods.generateRandomText(5) + "Product");
+        fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
+        fillProductDimensionsField(RandomMethods.generateRandomDimensions());
+        fillProductDescriptionField(RandomMethods.generateRandomText(8));
+        selectTheAddedCategory(categoryName);
+        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
+        checkAddValidTagName(tagName);
+        selectTheAddedTag(tagName);
+        selectMLSTab();
+        selectSizeXS();
+        selectSizeS();
+        selectSizeM();
+
+        fillProductColorOneNameField(RandomMethods.generateRandomText(5));
+        fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
+        selectProductColorOneColor();
+        selectProductColorOneIsMainCheckbox();
+        fillProductColorOneStockField(1);
+        fillProductColorOneSKUField(1);
+
+        fillProductColorOnePriceField(1);
+        addSizePromotionDataWithPercentageDiscountValue(1, 1, RandomMethods.generateRandomNumber(99) + 1);
+        addSizePromotionDataWithPercentageDiscountValue(1, 2, RandomMethods.generateRandomNumber(99) + 1);
+
+        fillProductColorOneStockField(2);
+        fillProductColorOneSKUField(2);
+        fillProductColorOnePriceField(2);
+        addSizePromotionDataWithPercentageDiscountValue(2, 3, RandomMethods.generateRandomNumber(99) + 1);
+
+        fillProductColorOneStockField(3);
+        fillProductColorOneSKUField(3);
+        fillProductColorOnePriceField(3);
+        addSizePromotionDataWithPercentageDiscountValue(3, 4, RandomMethods.generateRandomNumber(99) + 1);
+
+        waitForAFixedPeriod(2);
+        chooseImageForProductColorOne(getImagesPaths());
+        waitForAFixedPeriod(2);
+        checkShippingSectionHasCompany();
+        selectShippingCompany();
+        addNewProduct();
+        waitForAFixedPeriod(2);
+        checkThatProductIsAddedSuccessfully();
+    }
+
 
 //    // Add Color Promotion
 //    @Test(priority = 19)
