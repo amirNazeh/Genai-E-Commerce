@@ -11,6 +11,7 @@ import org.testng.annotations.Test;
 public class ProductFormTests extends ProductFormComp {
 
     private final String CATEGORY_URL = "http://localhost:4200/categories";
+    ProductCategoryTests categoryTests = new ProductCategoryTests();
 
     @BeforeMethod
     public void setUp() {
@@ -124,7 +125,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -160,7 +160,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -209,7 +208,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -262,7 +260,7 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
-        waitForAFixedPeriod(2);
+        waitForAFixedPeriod(1);
         checkThatProductIsAddedSuccessfully();
     }
 
@@ -271,7 +269,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -295,8 +292,8 @@ public class ProductFormTests extends ProductFormComp {
         checkShippingSectionHasCompany();
         selectShippingCompany();
         addNewProduct();
-        waitForAFixedPeriod(2);
-        checkErrorDialogAppears();
+        displayImageErrorMessage();
+        checkThatProductIsNotAddedSuccessfully();
     }
 
     @Test(priority = 13)
@@ -304,7 +301,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -331,6 +327,8 @@ public class ProductFormTests extends ProductFormComp {
         addNewProduct();
         waitForAFixedPeriod(2);
         checkShippingMessageAppears();
+        checkThatProductIsNotAddedSuccessfully();
+
     }
 
     @Test(priority = 14)
@@ -365,12 +363,24 @@ public class ProductFormTests extends ProductFormComp {
         fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
     }
 
+    private void addSizePromotionData(int sizeNumber, int promotionNumber, int discountValue) {
+        int index = promotionNumber - 1;
+        int s = sizeNumber - 1;
+        int endDate = RandomMethods.generateRandomNumber(9) + 1;
+        clickOnAddSizePromotionButton(s);
+        checkThatNewSizePromotionSectionIsAdded();
+        fillSizePromotionDescription("SP" + promotionNumber + ": " + RandomMethods.generateRandomText(3), index);
+        selectPromotionValue(index);
+        fillSizePromotionDiscountValue("" + discountValue, index);
+        fillSizePromotionStartDate(RandomMethods.getStartDate(), index);
+        fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
+    }
+
     @Test(priority = 16)
     public void addProductWithOneSizeCaseAndHasSizePromotion() {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -383,6 +393,7 @@ public class ProductFormTests extends ProductFormComp {
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
+
         selectOneSizeTab();
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
         fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
@@ -390,11 +401,12 @@ public class ProductFormTests extends ProductFormComp {
         selectProductColorOneIsMainCheckbox();
         fillProductColorOneStockField();
         fillProductColorOneSKUField();
-        fillProductColorOnePriceField();
+        int mainPrice = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(0.0, mainPrice);
 
-         int oneSize = 1;
-        addSizePromotionData(oneSize, 1);
-        addSizePromotionData(oneSize, 2);
+        int oneSize = 1;
+        addSizePromotionData(oneSize, 1, RandomMethods.generateRandomNumber(mainPrice));
+        addSizePromotionData(oneSize, 2, RandomMethods.generateRandomNumber(mainPrice));
 
         chooseImageForProductColorOne(getImagesPaths());
         waitForAFixedPeriod(2);
@@ -410,7 +422,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -423,6 +434,7 @@ public class ProductFormTests extends ProductFormComp {
         String tagName = "tag" + RandomMethods.generateRandomNumber(101);
         checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
+
         selectNumberTab();
         fillSizeNumberField(1);
         clickAddSizeButton();
@@ -437,15 +449,17 @@ public class ProductFormTests extends ProductFormComp {
 
         fillProductColorOneStockField(1);
         fillProductColorOneSKUField(1);
-        fillProductColorOnePriceField(1);
-        addSizePromotionData(1, 1);
-        addSizePromotionData(1, 2);
+        int mainPrice1 = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(1, mainPrice1);
+        addSizePromotionData(1, 1, RandomMethods.generateRandomNumber(mainPrice1));
+        addSizePromotionData(1, 2, RandomMethods.generateRandomNumber(mainPrice1));
 
         fillProductColorOneStockField(2);
         fillProductColorOneSKUField(2);
-        fillProductColorOnePriceField(2);
-        addSizePromotionData(2, 3);
-        addSizePromotionData(2, 4);
+        int mainPrice2 = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(2, mainPrice2);
+        addSizePromotionData(2, 3, RandomMethods.generateRandomNumber(mainPrice2));
+        addSizePromotionData(2, 4, RandomMethods.generateRandomNumber(mainPrice2));
 
 
         closeSizeNumber(3);
@@ -464,7 +478,6 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         getDriver().navigate().to(CATEGORY_URL);
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
-        ProductCategoryTests categoryTests = new ProductCategoryTests();
         categoryTests.checkAddValidCategory(categoryName);
         getDriver().navigate().back();
 
@@ -481,25 +494,30 @@ public class ProductFormTests extends ProductFormComp {
         selectSizeXS();
         selectSizeS();
         selectSizeM();
+
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
         fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
         selectProductColorOneColor();
         selectProductColorOneIsMainCheckbox();
         fillProductColorOneStockField(1);
         fillProductColorOneSKUField(1);
-        fillProductColorOnePriceField(1);
-        addSizePromotionData(1, 1);
-        addSizePromotionData(1, 2);
+
+        int mainPrice1 = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(1, mainPrice1);
+        addSizePromotionData(1, 1, RandomMethods.generateRandomNumber(mainPrice1));
+        addSizePromotionData(1, 2, RandomMethods.generateRandomNumber(mainPrice1));
 
         fillProductColorOneStockField(2);
         fillProductColorOneSKUField(2);
-        fillProductColorOnePriceField(2);
-        addSizePromotionData(2, 3);
+        int mainPrice2 = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(2, mainPrice2);
+        addSizePromotionData(2, 3, RandomMethods.generateRandomNumber(mainPrice2));
 
         fillProductColorOneStockField(3);
         fillProductColorOneSKUField(3);
-        fillProductColorOnePriceField(3);
-        addSizePromotionData(3, 4);
+        int mainPrice3 = RandomMethods.generateRandomNumber(1001);
+        fillProductColorOnePriceField(3, mainPrice3);
+        addSizePromotionData(3, 4, RandomMethods.generateRandomNumber(mainPrice3));
 
         waitForAFixedPeriod(2);
         chooseImageForProductColorOne(getImagesPaths());

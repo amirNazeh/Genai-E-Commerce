@@ -501,11 +501,24 @@ public class ProductFormComp extends ProductFormWebElement {
         price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
     }
 
+    public void fillProductColorOnePriceField(double d, int itemPrice) {
+        WebElement price = getProductOneColorPrice();
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+itemPrice);
+    }
+
     public void fillProductColorOnePriceField(int order) {
         WebElement price = getProductOneColorPrice(order);
         CheckIfNotNull(price, "Price element");
         price.sendKeys(""+RandomMethods.generateRandomNumber(1001));
     }
+
+    public void fillProductColorOnePriceField(int order, int itemPrice) {
+        WebElement price = getProductOneColorPrice(order);
+        CheckIfNotNull(price, "Price element");
+        price.sendKeys(""+itemPrice);
+    }
+
 
     // for sizing by number
     public void fillSizeNumberField(int order){
@@ -588,6 +601,11 @@ public class ProductFormComp extends ProductFormWebElement {
     public void checkThatProductIsAddedSuccessfully(){
         WebElement productMessage = getAdditionMessage();
         CheckIfNotNull(productMessage, "Addition Message");
+    }
+
+    public void checkThatProductIsNotAddedSuccessfully(){
+        WebElement productMessage = getAdditionMessage();
+        CheckIfNull(productMessage, "Addition Message");
     }
 
     public void clickOnAddSizePromotionButton(int index){
@@ -677,6 +695,11 @@ public class ProductFormComp extends ProductFormWebElement {
         WebElement element = getSizePromotionEndDate().get(index);
         CheckIfNotNull(element, "end date");
         element.sendKeys(endDate);
+    }
+
+    public void displayImageErrorMessage(){
+        WebElement element = getImageErrorMessage();
+        CheckIfNotNull(element, "image error message");
     }
 
 }
