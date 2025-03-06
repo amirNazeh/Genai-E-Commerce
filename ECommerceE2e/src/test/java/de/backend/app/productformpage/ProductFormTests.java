@@ -10,7 +10,7 @@ import org.testng.ITestResult;
 
 public class ProductFormTests extends ProductFormComp {
 
-    private final String CATEGORY_URL = "http://localhost:4200/categories";
+    private final String CATEGORY_URL = "http://localhost:4300/categories";
     ProductCategoryTests categoryTests = new ProductCategoryTests();
 
     @BeforeMethod
