@@ -4,14 +4,14 @@
   [modal]="false"
   [ngClass]="{ 'mini-sidebar': isMini }"
 >
-  <button pButton class="close-btn" (click)="toggleSidebar()">
+  <button id="sideBarToggleButton" pButton class="close-btn" (click)="toggleSidebar()">
     <i
       class="pi"
       [ngClass]="{ 'pi-angle-left': !isMini, 'pi-angle-right': isMini }"
     ></i>
   </button>
 
-  <ul class="menu">
+  <ul id="menuButtons" class="menu">
     <li
       *ngFor="let item of menuItems"
       [ngClass]="{ 'mini-item': isMini }"

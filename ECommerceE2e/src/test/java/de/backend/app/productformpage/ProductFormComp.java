@@ -452,10 +452,12 @@ public class ProductFormComp extends ProductFormWebElement {
         colorSectionDesc.sendKeys(desc);
     }
 
+    public void selectProductColorElement(){
+        WebElement color = getSelectColorElement();
+        CheckIfNotNull(color, "Color Element");
+        color.click();
+    }
     public void selectProductColorOneColor(){
-        WebElement colorList = getProductColorOneColorList();
-        CheckIfNotNull(colorList, "Color List");
-        colorList.click();
         WebElement color = getColorFromList();
         color.click();
     }
@@ -541,13 +543,9 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(image, "image button");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(image);
-
         actions.click(image).perform();
-
-        waitForAFixedPeriod(2);
         // Locate the hidden file input
         WebElement fileInput = getDriver().findElement(By.cssSelector("input[type='file']"));
-
         // Upload an image
         for (String s : imageArray) {
             fileInput.sendKeys(s);
@@ -589,6 +587,7 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
     public void checkShippingMessageAppears(){
+        waitForAFixedPeriod(2);
         WebElement shipping = getShippingMessage();
         CheckIfNotNull(shipping, "shipping message");
     }
@@ -599,6 +598,7 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
     public void checkThatProductIsNotAdded(){
+        waitForAFixedPeriod(2);
         WebElement productMessage = getAdditionMessage();
         CheckIfNull(productMessage, "Addition Message");
     }
@@ -654,6 +654,11 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(element, "description");
         element.sendKeys(description);
     }
+    public void fillColorPromotionDescription(String description, int index){
+        WebElement element = getColorPromotionDescription().get(index);
+        CheckIfNotNull(element, "description");
+        element.sendKeys(description);
+    }
     public void selectPromotionPercentage(int index){
         WebElement element = getPromotionPercentageChoice().get(index);
         CheckIfNotNull(element, "percentage choice");
@@ -663,7 +668,6 @@ public class ProductFormComp extends ProductFormWebElement {
             actions.scrollToElement(element);
             actions.click(element).perform();
         }
-
     }
     public void selectPromotionValue(int index){
         WebElement element = getPromotionValueChoice().get(index);
@@ -692,9 +696,67 @@ public class ProductFormComp extends ProductFormWebElement {
         element.sendKeys(endDate);
     }
 
+    public void selectColorPromotionPercentage(int index){
+        WebElement element = getColorPromotionPercentageChoice().get(index);
+        CheckIfNotNull(element, "percentage choice");
+        String isChecked = element.getAttribute("aria-checked");
+        if (isChecked.equals("false")){
+            Actions actions = new Actions(getDriver());
+            actions.scrollToElement(element);
+            actions.click(element).perform();
+        }
+    }
+    public void selectColorPromotionValue(int index){
+        WebElement element = getColorPromotionValueChoice().get(index);
+        CheckIfNotNull(element, "value choice");
+        String isChecked = element.getAttribute("aria-checked");
+        if (isChecked.equals("false")){
+            Actions actions = new Actions(getDriver());
+            actions.scrollToElement(element);
+            actions.click(element).perform();
+        }
+    }
+
     public void displayImageErrorMessage(){
         WebElement element = getImageErrorMessage();
         CheckIfNotNull(element, "image error message");
+    }
+
+    public void fillColorPromotionDiscountValue(String discountValue, int index){
+        WebElement element = getColorPromotionDiscountValue().get(index);
+        CheckIfNotNull(element, "Discount Value");
+        element.sendKeys(discountValue);
+    }
+    public void fillColorPromotionStartDate(String startDate, int index){
+        WebElement element = getColorPromotionStartDate().get(index);
+        CheckIfNotNull(element, "start date");
+        element.sendKeys(startDate);
+    }
+    public void fillColorPromotionEndDate(String endDate, int index ){
+        WebElement element = getColorPromotionEndDate().get(index);
+        CheckIfNotNull(element, "end date");
+        element.sendKeys(endDate);
+    }
+
+    public void openSideBar(){
+        WebElement sideBarToggleButton = getSideBarToggleButton();
+        CheckIfNotNull(sideBarToggleButton, sideBarToggleButton+"");
+        String arrow = sideBarToggleButton.findElement(By.tagName("i")).getAttribute("class");
+        if (arrow.equals("pi pi-angle-right")){
+            sideBarToggleButton.click();
+        }
+    }
+
+    public void clickOnCategoryButton(){
+        WebElement catButton = getCategoryPageMenuButton();
+        CheckIfNotNull(catButton, catButton+"");
+        catButton.click();
+    }
+
+    public void clickOnAddProductButton(){
+        WebElement AddButton = getAddProductPageMenuButton();
+        CheckIfNotNull(AddButton, AddButton+"");
+        AddButton.click();
     }
 
 }
