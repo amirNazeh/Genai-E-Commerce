@@ -19,11 +19,24 @@ export function deleteDialog(text?: any) {
   });
 }
 
-export function successDialog() {
+export function successDialog(message: string) {
   return Swal.fire({
+    toast: true,
+    position: 'top',
     icon: 'success',
-    title: 'Your work has been saved',
+    title: message,
+
+    timer: 2000,
     showConfirmButton: false,
-    timer: 1500,
+    timerProgressBar: true,
+
+    willOpen: () => {
+      const swalPopup = document.querySelector(
+        '.swal2-container'
+      ) as HTMLElement;
+      if (swalPopup) {
+        swalPopup.style.zIndex = '1000';
+      }
+    },
   });
 }

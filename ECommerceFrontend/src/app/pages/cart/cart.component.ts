@@ -13,22 +13,16 @@ export class CartComponent {
     this.getAllCartItem();
   }
   getAllCartItem() {
-    this.cartService.getAllCartItem().subscribe({
-      next: (response) => {
-        console.log(response);
-        console.log(response?.productVariants);
-        this.cartList = response?.productVariants;
-      },
+    this.cartService.cartCount$.subscribe((count) => {
+      console.log(count);
+      this.cartList = count;
     });
   }
   removeFromCart(id: string) {
     deleteDialog('You want to delete product from the cart').then((result) => {
       if (result.isConfirmed) {
         this.cartService.deleteCartItem(id).subscribe({
-          next: (respose) => {
-            console.log(respose);
-            this.getAllCartItem();
-          },
+          next: (respose) => {},
           error: (error) => {
             console.log(error);
           },

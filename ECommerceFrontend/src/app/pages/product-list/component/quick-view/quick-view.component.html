@@ -1,0 +1,99 @@
+<p-dialog
+  [(visible)]="isOpen"
+  [style]="{ width: '80vw' }"
+  (onHide)="closeDialog()"
+>
+  <div class="mx-3 mx-md-5" *ngIf="colorItem">
+    <div class="row">
+      <p-galleria
+        *ngIf="colorItem"
+        [value]="colorItem.images"
+        [responsiveOptions]="responsiveOptions"
+        [numVisible]="5"
+        class="col-12 col-md-7"
+      >
+        <ng-template pTemplate="item" let-item>
+          <img
+            [src]="'http://localhost:5010/' + item.imageUrl"
+            class="main-image"
+          />
+        </ng-template>
+
+        <ng-template pTemplate="thumbnail" let-item>
+          <div class="thumbnail-container">
+            <img
+              [src]="'http://localhost:5010/' + item.imageUrl"
+              class="thumbnail-img"
+            />
+          </div>
+        </ng-template>
+      </p-galleria>
+
+      <div class="col-12 col-md-5 px-3 mt-3 mt-md-0">
+        <h1 class="name">{{ colorItem?.name }}</h1>
+        <h5 class="description">
+          {{ product?.description }}
+        </h5>
+        <p-rating
+          [ngModel]="product.averageRating"
+          [readonly]="true"
+          [cancel]="false"
+        />
+        <div class="d-flex align-items-center my-2">
+          <h5 class="title">price:</h5>
+          <h5 class="mx-2">{{ colorItem.sizes[selectedSize].price }}EGP</h5>
+          <del>200EGP</del>
+        </div>
+        <div class="my-2">
+          <h5 class="title">Color:</h5>
+          <div class="d-flex flex-wrap">
+            <div
+              class="outer-circle"
+              *ngFor="let color of product?.productColors"
+              (click)="changeProductColor(color.colorId)"
+              [ngClass]="{ 'color-active': colorItem.color === color?.color }"
+            >
+              <div
+                class="inner-circle"
+                [ngStyle]="{ background: color?.color }"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <h5 class="title">Size:</h5>
+        <div class="d-flex flex-wrap my-3">
+          <div
+            class="size-card"
+            *ngFor="let size of colorItem.sizes; let i = index"
+            [ngClass]="{ 'size-card-selected': selectedSize === i }"
+            (click)="selectedSize = i"
+          >
+            {{ size.size }}
+          </div>
+        </div>
+        <div class="text-center mb-4">
+          <button
+            class="btn btn-primary"
+            (click)="
+              isInCart(colorItem?.colorId)
+                ? removeFromCart(colorItem?.colorId)
+                : addToCart(colorItem?.colorId)
+            "
+          >
+            <i
+              class="bi"
+              [ngClass]="
+                isInCart(colorItem.colorId)
+                  ? 'bi-bag-dash-fill'
+                  : 'bi-bag-plus-fill'
+              "
+            ></i>
+            {{
+              isInCart(colorItem.colorId) ? "Remove From Cart" : "Add To Cart"
+            }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>

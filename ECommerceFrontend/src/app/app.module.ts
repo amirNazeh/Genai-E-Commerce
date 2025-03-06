@@ -21,14 +21,28 @@ import { IntercptorService } from './service/intercptor.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { CartComponent } from './pages/cart/cart.component';
 import { HeadrComponent } from './component/headr/headr.component';
+import { FooterComponent } from './component/footer/footer.component';
+import { HeroComponent } from './pages/product-list/component/hero/hero.component';
+import { BadgeModule } from 'primeng/badge';
+import { DialogModule } from 'primeng/dialog';
+import { QuickViewComponent } from './pages/product-list/component/quick-view/quick-view.component';
 
 @NgModule({
-  declarations: [AppComponent, ProductDetailsComponent, ProductListComponent, CartComponent, HeadrComponent],
+  declarations: [
+    AppComponent,
+    ProductDetailsComponent,
+    ProductListComponent,
+    CartComponent,
+    HeadrComponent,
+    FooterComponent,
+    HeroComponent,
+    QuickViewComponent,
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     CommonModule,
-   
+    BadgeModule,
     CarouselModule,
     AccordionModule,
     HttpClientModule,
@@ -37,6 +51,7 @@ import { HeadrComponent } from './component/headr/headr.component';
     GalleriaModule,
     BrowserAnimationsModule,
     SweetAlert2Module.forRoot(),
+    DialogModule,
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: IntercptorService, multi: true },

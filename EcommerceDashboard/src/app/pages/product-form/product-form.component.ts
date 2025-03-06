@@ -713,6 +713,11 @@ export class ProductFormComponent {
             return this.fb.group(item);
           })
         );
+      } else if (key === 'sizeType') {
+        formControls[key] = this.fb.control({
+          value: data[key],
+          disabled: true,
+        });
       } else {
         formControls[key] = this.fb.control(data[key]);
       }

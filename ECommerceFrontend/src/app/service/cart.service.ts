@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from 'src/environment/enironment';
 
 @Injectable({
@@ -10,8 +10,12 @@ export class CartService {
   private apiUrl = environment.apiUrl;
   userId = window.localStorage.getItem('userId');
 
+  private cartItems = new BehaviorSubject<any>([]);
+  cartCount$ = this.cartItems.asObservable();
+
   constructor(private http: HttpClient) {
     !this.userId && this.creatUser();
+    this.getAllCartItem();
   }
 
   creatUser() {
@@ -28,23 +32,32 @@ export class CartService {
       },
     });
   }
-  getAllCartItem(): Observable<any> {
-    return this.http.get(
-      `${this.apiUrl}/getproductsfromcartitem/${this.userId}`
-    );
+  getAllCartItem() {
+    this.http
+      .get(`${this.apiUrl}/getproductsfromcartitem/${this.userId}`)
+      .subscribe({
+        next: (items: any) => {
+          this.cartItems.next(items.productVariants);
+        },
+        error: (err) => console.error('Error fetching cart items:', err),
+      });
   }
 
   addCartItem(id: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/addproducttocartitem`, {
-      productVariants: [id],
-      userId: this.userId,
-    });
+    return this.http
+      .post(`${this.apiUrl}/addproducttocartitem`, {
+        productVariants: [id],
+        userId: this.userId,
+      })
+      .pipe(tap(() => this.getAllCartItem()));
   }
 
   deleteCartItem(id: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/removeproduct`, {
-      productVariants: [id],
-      userId: this.userId,
-    });
+    return this.http
+      .post(`${this.apiUrl}/removeproduct`, {
+        productVariants: [id],
+        userId: this.userId,
+      })
+      .pipe(tap(() => this.getAllCartItem()));
   }
 }

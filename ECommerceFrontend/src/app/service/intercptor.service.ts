@@ -8,6 +8,7 @@ import {
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError, finalize, tap } from 'rxjs';
 import Swal from 'sweetalert2';
+import { successDialog } from '../shared/dialog';
 
 @Injectable({
   providedIn: 'root',
@@ -54,16 +55,7 @@ export class IntercptorService {
         if (event instanceof HttpResponse && request.method === 'POST') {
           const responseMessage = event.body?.ok || 'Operation successful!';
           setTimeout(() => {
-            Swal.fire({
-              toast: true,
-              position: 'top',
-              icon: 'success',
-              title: responseMessage,
-
-              timer: 2000,
-              showConfirmButton: false,
-              timerProgressBar: true,
-            });
+            successDialog(responseMessage);
           }, 100);
         }
       }),

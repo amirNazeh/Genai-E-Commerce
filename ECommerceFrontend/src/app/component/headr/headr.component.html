@@ -17,5 +17,19 @@
         {{ tab.name }}
       </a>
     </li>
+    <li>
+      <a
+        class="tab-item"
+        routerLink="/cart"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ><i
+          class="pi pi-shopping-cart fs-5 me-3"
+          pBadge
+          [value]="cartItemCount"
+        ></i
+        >Cart</a
+      >
+    </li>
   </ul>
 </nav>

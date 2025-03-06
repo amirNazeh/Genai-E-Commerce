@@ -1,34 +1,52 @@
+<app-hero />
 <div class="row m-0 p-3">
   <div
     *ngFor="let product of filteredProducts"
     class="col-md-3 col-sm-6 col-12"
   >
-    <ng-container
-      *ngFor="let color of product.productColors; let variantIndex = index"
-    >
-      <div
-        *ngIf="color.isMain"
-        class="card pointer mt-3"
-        [routerLink]="['/productDetails', product.productId, color.colorId]"
-      >
-        <img
-          [src]="'http://localhost:5010/' + color.images[0]?.imageUrl"
-          alt="product image"
-          class="product-image card-img-top"
-        />
+    <ng-container *ngFor="let color of product.productColors">
+      <div *ngIf="color.isMain" class="card pointer mt-3 product-card">
+        <div
+          [routerLink]="['/productDetails', product.productId, color.colorId]"
+        >
+          <h3 class="product-name card-title px-2">{{ product.name }}</h3>
+          <p class="m-0 px-2">{{ product.description }}</p>
 
-        <div class="card-body">
-          <h3 class="product-name card-title">{{ product.name }}</h3>
+          <img
+            [src]="'http://localhost:5010/' + color.images[0]?.imageUrl"
+            alt="product image"
+            class="product-image card-img-top"
+          />
 
-          <p class="m-0">{{ product.description }}</p>
+          <div class="card-body">
+            <h6 class="m-0">price: {{ color.sizes[0].price }} l.e</h6>
+          </div>
+        </div>
+        <div class="hover-container">
+          <i
+            class="pi pi-eye"
+            (click)="openQuickView(product, color.colorId)"
+          ></i>
 
-          <p class="m-0">price: {{ color.sizes[0].price }} l.e</p>
-
-          <p class="m-0">color: {{ color.color }}</p>
-
-          <p class="m-0">dimensions: {{ product.dimensions }}</p>
+          <i
+            [ngClass]="
+              isInCart(color.colorId) ? 'pi pi-cart-minus' : 'pi pi-cart-plus'
+            "
+            (click)="
+              isInCart(color?.colorId)
+                ? removeFromCart(color?.colorId)
+                : addToCart(color?.colorId)
+            "
+          ></i>
         </div>
       </div>
     </ng-container>
   </div>
 </div>
+
+<app-quick-view
+  [product]="selectedProduct"
+  [colorId]="selectedColorId"
+  [isOpen]="isQuickViewOpen"
+  (close)="closeQuickView()"
+/>

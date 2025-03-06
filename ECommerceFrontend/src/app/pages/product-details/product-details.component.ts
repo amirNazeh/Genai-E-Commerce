@@ -62,7 +62,6 @@ export class ProductDetailsComponent {
   getProduct(id: any) {
     this.productService.getProductById(id).subscribe({
       next: (response) => {
-        console.log(response);
         this.productItem = response;
 
         this.getProductColor();
@@ -90,17 +89,14 @@ export class ProductDetailsComponent {
     this.router.navigate(['productDetails', this.productId, newVariantId]);
   }
   getAllCartItem() {
-    this.cartService.getAllCartItem().subscribe({
-      next: (response) => {
-        this.cartList = response?.productVariants;
-      },
+    this.cartService.cartCount$.subscribe((count) => {
+      this.cartList = count;
     });
   }
   addToCart(id: string) {
     this.cartService.addCartItem(id).subscribe({
       next: (respose) => {
         console.log(respose);
-        this.getAllCartItem();
       },
       error: (error) => {
         console.log(error);
@@ -112,7 +108,6 @@ export class ProductDetailsComponent {
     this.cartService.deleteCartItem(id).subscribe({
       next: (respose) => {
         console.log(respose);
-        this.getAllCartItem();
       },
       error: (error) => {
         console.log(error);

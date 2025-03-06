@@ -5,6 +5,7 @@ import {
   ViewChild,
   ViewChildren,
 } from '@angular/core';
+import { CartService } from 'src/app/service/cart.service';
 
 @Component({
   selector: 'app-headr',
@@ -16,11 +17,13 @@ export class HeadrComponent {
   @ViewChild('close_icon') close!: ElementRef;
   @ViewChild('header') header!: ElementRef;
   @ViewChildren('tab_item') tabItem!: QueryList<ElementRef>;
-
-  tabs = [
-    { name: 'home', route: '/' },
-    { name: 'Cart', route: '/cart' },
-  ];
+  cartItemCount: any = 0;
+  constructor(private cartService: CartService) {
+    this.cartService.cartCount$.subscribe((count) => {
+      this.cartItemCount = count.length;
+    });
+  }
+  tabs = [{ name: 'home', route: '/' }];
   ngAfterViewInit() {
     this.tabItem.forEach((link: any) => {
       link.nativeElement.addEventListener('click', () => {
