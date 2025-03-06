@@ -1,6 +1,7 @@
 package de.backend.app.productcategorypage;
 
 import de.backend.app.utility.SeleniumUtility;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
@@ -35,7 +36,25 @@ public class ProductCategoryWebElement extends SeleniumUtility {
     }
 
     public WebElement getErrorDialog(){
-        return findElementByXpath("//div[@class='swal2-popup swal2-modal swal2-icon-error swal2-show']");
+        return findElementByClassName("swal2-popup");
     }
+
+    public WebElement getConfirmationButton(){
+        return findElementByClassName("swal2-confirm");
+    }
+
+    public WebElement getDeleteCategoryDialog() {
+        return findElementByClassName("swal2-show");
+    }
+
+    public WebElement getCancelDeleteButton(){
+        return findElementByClassName("swal2-cancel");
+    }
+
+    public WebElement getApproveDeletingButton(){
+        return findElementByClassName("swal2-confirm");
+    }
+
+
 
 }

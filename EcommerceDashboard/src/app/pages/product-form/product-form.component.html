@@ -570,7 +570,7 @@
                 </div>
               </ng-template>
             </p-fileUpload>
-            <span class="error" *ngIf="!isImages"> Image is required</span>
+            <span id="imageErrorMessage" class="error" *ngIf="!isImages"> Image is required</span>
           </div>
         </div>
 
@@ -589,7 +589,9 @@
               <label class="col-4"
                 >Promotion Description:
 
-                <input formControlName="description" />
+                <input 
+                id="colorPromotionDesc"
+                formControlName="description" />
                 <div
                   *ngIf="
                     promotion.get('description')?.invalid &&
@@ -629,7 +631,7 @@
               <label class="col-4"
                 >Discount Value:
 
-                <input formControlName="discountValue" />
+                <input id="colorPromotionDiscountValue" formControlName="discountValue" />
                 <div
                   *ngIf="
                     promotion.get('discountValue')?.invalid &&
@@ -663,6 +665,7 @@
                 >Start Date:
 
                 <input
+                id="colorPromotionStartDate"
                   type="date"
                   formControlName="startDate"
                   [min]="today"
@@ -685,6 +688,7 @@
                 >End Date:
 
                 <input
+                id="colorPromotionEndDate"
                   type="date"
                   formControlName="endDate"
                   [min]="getMinEndDate(i, j)"

@@ -1,6 +1,5 @@
 package de.backend.app.productcategorypage;
 
-import de.backend.app.productformpage.ProductFormComp;
 import de.backend.app.utility.RandomMethods;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
@@ -38,6 +37,17 @@ public class ProductCategoryTests extends ProductCategoryComp {
         clickAddButton();
         checkDialogIsClosed();
         checkThatCategoryAddedSuccessfully(validCatName);
+    }
+
+    public void checkAddValidCategory(String CatName) {
+        clickAddCategoryButton();
+        checkCategoryDialogOpened();
+        uploadCategoryImage(getImagePath());
+        enterCategoryName(CatName);
+        checkNoDuplicationOccurred(CatName);
+        clickAddButton();
+        checkDialogIsClosed();
+        checkThatCategoryAddedSuccessfully(CatName);
     }
 
     @Test(priority = 3)
@@ -91,34 +101,36 @@ public class ProductCategoryTests extends ProductCategoryComp {
         uploadCategoryImage(getImagePath());
         enterCategoryName(validCatName);
         clickAddButton();
-//        checkDialogIsClosed();
-//        checkErrorDialogAppears();
-//        clickOkButton();
-//        checkThatCategoryAddedOnce();
+        checkDialogIsClosed();
+        waitForAFixedPeriod(2);
+        checkErrorDialogAppears();
+        clickOkButton();
+        checkThatCategoryAddedOnce(validCatName);
     }
 
-//    @Test(priority = 7)
-//    public void checkCancelDeletingCategory() {
-//        String categoryName = "Cat " + RandomMethods.generateRandomNumber(101);
-//        checkAddValidCategoryName(categoryName);
-//        checkCategoryIsExist();
-//        clickOnTrashIcon(categoryName);
-//        checkDialogIsAppear();
-//        clickOnCancelButton();
-//        checkDeleteDialogIsClosed();
-//        checkTheCategoryIsExist(categoryName);
-//    }
-//
-//    @Test(priority = 8)
-//    public void checkDeleteCategory() {
-//        String categoryName = "Cat " + RandomMethods.generateRandomNumber(101);
-//        checkAddValidCategoryName(categoryName);
-//        checkCategoryIsExist();
-//        clickOnTrashIcon(categoryName);
-//        checkDialogIsAppear();
-//        clickOnApproveButton();
-//        checkDeleteDialogIsClosed();
-//        checkTheCategoryIsDeleted(categoryName);
-//    }
+    @Test(priority = 7)
+    public void checkCancelDeletingCategory() {
+        String categoryName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        checkAddValidCategory(categoryName);
+        waitForAFixedPeriod(2);
+        clickOnDeleteCategoryButton(categoryName);
+        checkDialogIsAppear();
+        clickOnCancelButton();
+        checkDeleteDialogIsClosed();
+        checkTheCategoryIsExist(categoryName);
+    }
+
+    @Test(priority = 8)
+    public void checkDeleteCategory() {
+        String categoryName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        checkAddValidCategory(categoryName);
+        waitForAFixedPeriod(2);
+        clickOnDeleteCategoryButton(categoryName);
+        waitForAFixedPeriod(1);
+        checkDialogIsAppear();
+        clickOnApproveButton();
+        checkDeleteDialogIsClosed();
+        checkTheCategoryIsDeleted(categoryName);
+    }
 
 }

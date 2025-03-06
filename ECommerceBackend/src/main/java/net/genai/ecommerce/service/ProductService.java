@@ -115,6 +115,7 @@ public class ProductService {
 
 	public Product updateProduct(Product newProduct) {
 		Set<Category> categorySet = new HashSet<>();
+		Set<Tag> tagSet = new HashSet<>();
 		Optional<Product> optionalproduct = productRepository.findById(newProduct.getProductId());
 		if (optionalproduct.isEmpty()) {
 			throw new ProductNotFoundException("Product with ID  " + newProduct.getProductId() + " not found.");
@@ -137,12 +138,21 @@ public class ProductService {
 		}
 
 		if (newProduct.getCategories() != null) {
-			for (Category category : product.getCategories()) {
-				Category filterCategory = categoryRepository.findById(category.getCategoryId())
+			// Category filterCategory = new Category();
+			for (Category category : newProduct.getCategories()) {
+				Category filterCategory = categoryRepository.findByName(category.getName())
 						.orElseThrow(() -> new IllegalArgumentException("Category not found"));
 				categorySet.add(filterCategory);
 			}
 			product.setCategories(categorySet);
+		}
+		if (newProduct.getTags() != null) {
+			for (Tag tag : newProduct.getTags()) {
+				Tag filterTag = tagRepository.findByName(tag.getName())
+						.orElseThrow(() -> new IllegalArgumentException("tag not found"));
+				tagSet.add(filterTag);
+			}
+			product.setTags(tagSet);
 		}
 
 		if (newProduct.getSelectedSizes() != null) {

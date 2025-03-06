@@ -117,12 +117,16 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("colorSectionProductDesc");
     }
 
+    public WebElement getSelectColorElement(){
+        return findElementById("pn_id_11");
+    }
+
     public WebElement getProductColorOneColorList(){
         return findElementById("pn_id_4");
     }
 
     public WebElement getColorFromList(){
-        return findElementById("pn_id_4_2");
+        return findElementById("pn_id_11_1");
     }
 
     public WebElement getProductColorOneIsMain(){
@@ -226,7 +230,6 @@ public class ProductFormWebElement extends SeleniumUtility {
 
     public WebElement getShippingMessage(){ return findElementByXpath("//span[@id='shippingMessage']");}
 
-    // TODO: Modify XPATH -----------------------
     public WebElement getAdditionMessage(){ return findElementByXpath("//div[@class='swal2-container swal2-center swal2-backdrop-show']");}
 
     public List<WebElement> getSizePromotionButton(){
@@ -239,6 +242,7 @@ public class ProductFormWebElement extends SeleniumUtility {
     public List<WebElement> getSizePromotionSection(){
         return findElementsByID("sizePromotion");
     }
+
     public List<WebElement> getColorPromotionSection(){
         WebElement colorPromotion = findElementById("colorPromotion");
         return colorPromotion.findElements(By.xpath("//div[@class='card p-2 mt-2 ng-untouched ng-pristine ng-invalid ng-star-inserted']"));
@@ -282,6 +286,53 @@ public class ProductFormWebElement extends SeleniumUtility {
     public List<WebElement> getPromotionValueChoice(){
         WebElement productSizeSection = findElementById("productSizeSection");
         return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Value']"));
+    }
+
+    public List<WebElement> getColorPromotionDescription(){
+        WebElement productColorSection = findElementById("colorPromotion");
+        return productColorSection.findElements(By.id("colorPromotionDesc"));
+    }
+
+    public List<WebElement> getColorPromotionDiscountValue(){
+        WebElement productSizeSection = findElementById("colorPromotion");
+        return productSizeSection.findElements(By.id("colorPromotionDiscountValue"));
+    }
+
+    public List<WebElement> getColorPromotionStartDate(){
+        WebElement productSizeSection = findElementById("colorPromotion");
+        return productSizeSection.findElements(By.id("colorPromotionStartDate"));
+    }
+
+    public List<WebElement> getColorPromotionEndDate(){
+        WebElement productSizeSection = findElementById("colorPromotion");
+        return productSizeSection.findElements(By.id("colorPromotionEndDate"));
+    }
+
+    public List<WebElement> getColorPromotionPercentageChoice(){
+        WebElement productSizeSection = findElementById("colorPromotion");
+        return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Percentage']"));
+    }
+
+    public List<WebElement> getColorPromotionValueChoice(){
+        WebElement productSizeSection = findElementById("colorPromotion");
+        return productSizeSection.findElements(By.xpath("//div[@aria-labelledby='Value']"));
+    }
+
+    public WebElement getImageErrorMessage(){
+        return findElementById("imageErrorMessage");
+    }
+
+
+    public WebElement getSideBarToggleButton(){
+        return findElementById("sideBarToggleButton");
+    }
+    
+    public WebElement getCategoryPageMenuButton(){
+        return findElementByXpath("//li[@ng-reflect-router-link='/categories']");
+    }
+
+    public WebElement getAddProductPageMenuButton(){
+        return findElementByXpath("//li[@ng-reflect-router-link='/product-From']");
     }
 
 }
