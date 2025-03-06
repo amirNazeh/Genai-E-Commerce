@@ -16,10 +16,10 @@ public class ProductFormTests extends ProductFormComp {
         setUpTheDriver("product-From");
     } //4200 instead of 4300
 
-//	@AfterMethod(alwaysRun = true)
-//	public void tearDown(ITestResult result) {
-//		closeDriver(result);
-//	}
+	@AfterMethod(alwaysRun = true)
+	public void tearDown(ITestResult result) {
+		closeDriver(result);
+	}
 
     @Test(priority = 1)
     public void checkProductFormPageLoaded() {
