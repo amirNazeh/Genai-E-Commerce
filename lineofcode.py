@@ -1,3 +1,4 @@
+project_name="E-Commerce"
 def get_git_changes(repo_path, author, since, file_extensions):
     os.chdir(repo_path)
     command = [
@@ -26,7 +27,8 @@ authors = [
     "abdullah_ezzat",
     "ali abdelsalam",
     "amirNazeh",
-    "ebrahim5599",    
+    "ebrahim5599", 
+    "3atofa"   
 ]
 
 author_files = {
@@ -34,6 +36,7 @@ author_files = {
     "ali abdelsalam": [".java"],
     "amirNazeh": [".ts", ".html", ".css"],
     "ebrahim5599": [".java"],
+    "3atofa" : [".ts", ".html", ".css"]
 }
 
 import subprocess
@@ -67,7 +70,7 @@ ws.merge_cells('B1:B2')
 ws.merge_cells('C1:E1')  # Adjust to span new column
 ws['A1'] = "Author"
 ws['B1'] = "Period"
-ws['C1'] = "E-Commerce"
+ws['C1'] = project_name
 ws['C2'] = "Added Lines"
 ws['D2'] = "Removed Lines"
 ws['E2'] = "Net New Lines"  # New header
@@ -105,4 +108,4 @@ for author in authors:
     ws[f'E{start_row+2}'] = net_month
     start_row += 3
 
-wb.save("git_changes_summary.xlsx")
+wb.save(project_name+"-New-line-of-code.xlsx")
