@@ -43,7 +43,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, Color, Alignment, Border, Side, PatternFill
 
 
-repo_path = 'C:/Users/anai19/Documents/Git Repository/E-Commerce'
+repo_path = os.getenv('WORKSPACE', '')
 wb = Workbook()
 ws = wb.active
 
@@ -59,7 +59,7 @@ ws.column_dimensions['A'].width = 20
 ws.column_dimensions['B'].width = 20
 ws.column_dimensions['C'].width = 20
 ws.column_dimensions['D'].width = 20
-ws.column_dimensions['E'].width = 20 
+ws.column_dimensions['E'].width = 20  
 
 # Modify headers for additional column
 ws.merge_cells('A1:A2')
