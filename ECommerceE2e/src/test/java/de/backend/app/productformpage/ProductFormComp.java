@@ -551,6 +551,8 @@ public class ProductFormComp extends ProductFormWebElement {
             fileInput.sendKeys(s);
         }
 
+        waitForAFixedPeriod(2);
+
     }
 
     public void selectShippingCompany(){
@@ -745,17 +747,18 @@ public class ProductFormComp extends ProductFormWebElement {
         if (arrow.equals("pi pi-angle-right")){
             sideBarToggleButton.click();
         }
+        waitForAFixedPeriod(1);
     }
 
     public void clickOnCategoryButton(){
         WebElement catButton = getCategoryPageMenuButton();
-        CheckIfNotNull(catButton, catButton+"");
+        CheckIfNotNull(catButton, "To 'Category' Page Button");
         catButton.click();
     }
 
     public void clickOnAddProductButton(){
         WebElement AddButton = getAddProductPageMenuButton();
-        CheckIfNotNull(AddButton, AddButton+"");
+        CheckIfNotNull(AddButton, "To 'Add Product +' Page Button");
         AddButton.click();
     }
 
