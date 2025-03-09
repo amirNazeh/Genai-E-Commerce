@@ -150,26 +150,35 @@ public class ShippingApiTest {
 
     @Test
     public void testUpdateShipping() {
-        UUID shippingId = UUID.fromString("550e8400-e29b-41d4-a716-446655440000");
+        UUID shippingId = UUID.fromString("22b199f2-8b88-48b2-beea-63181a2640af");
 
-        // Create a JSON string for the updated Shipping object
         String updatedShippingJson = """
                     {
-                        "shippingId": "550e8400-e29b-41d4-a716-446655440000",
-                        "name": "Updated DHL",
-                        "updatedAt": "2023-10-01T12:00:00"
+                        "shippingId": "%s",
+                        "name": "Fast Delivery",
+                        "governorates": [
+                            {
+                                "name": "Cairo",
+                                "cost": 50.00,
+                                "time": "2-3 days"
+                            },
+                            {
+                                "name": "Alexandria",
+                                "cost": 30.00,
+                                "time": "3-4 days"
+                            }
+                        ]
                     }
-                """;
+                """.formatted(shippingId);
 
-        // Send the PUT request and validate the response
         given()
                 .contentType(ContentType.JSON)
                 .body(updatedShippingJson)
                 .when()
                 .post("/updateshipping")
                 .then()
-                .statusCode(200) // Expect HTTP 200 OK
-                .body("name", equalTo("Updated DHL")) // Validate the updated name in the response
-                .body("shippingId", equalTo(shippingId.toString())); // Validate the shippingId in the response
+                .statusCode(200)
+                .body("name", equalTo("Fast Delivery"))
+                .body("shippingId", equalTo(shippingId.toString()));
     }
 }
