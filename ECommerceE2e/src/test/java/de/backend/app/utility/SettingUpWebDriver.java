@@ -49,7 +49,7 @@ public class SettingUpWebDriver extends ConfigLoader {
         
 		driver = new ChromeDriver(options);
 		driver.manage().window().maximize();
-		driver.navigate().to("http://localhost:4300/"+endPoint);
+		driver.navigate().to("http://localhost:4200/"+endPoint);
 
 		return driver;
 	}
