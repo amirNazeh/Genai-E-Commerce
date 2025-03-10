@@ -1,0 +1,11 @@
+<div class="tabs">
+  <div
+    class="tab-label"
+    *ngFor="let tab of data"
+    [class.active]="selectedTab === tab.fileName"
+    (click)="selectTab(tab.fileName)"
+  >
+    <i [class]="tab.icon"></i>
+    <div class="name">{{ tab.lable }}</div>
+  </div>
+</div>
