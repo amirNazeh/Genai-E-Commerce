@@ -827,16 +827,16 @@ public class ProductFormComp extends ProductFormWebElement {
 
     public void clickOnCategoryButton(){
         logger.info("clickOnCategoryButton");
-        WebElement catButton = getCategoryPageMenuButton();
-        CheckIfNotNull(catButton, "To 'Category' Page Button");
-        catButton.click();
+        List<WebElement> catButton = getMenuButtons();
+        CheckIfNotNull(catButton.get(2), "To 'Category' Page Button");
+        catButton.get(2).click();
     }
 
     public void clickOnAddProductButton(){
         logger.info("clickOnAddProductButton");
-        WebElement AddButton = getAddProductPageMenuButton();
-        CheckIfNotNull(AddButton, "To 'Add Product +' Page Button");
-        AddButton.click();
+        List<WebElement> AddButton = getMenuButtons();
+        CheckIfNotNull(AddButton.get(1), "To 'Add Product +' Page Button");
+        AddButton.get(1).click();
     }
 
 }
