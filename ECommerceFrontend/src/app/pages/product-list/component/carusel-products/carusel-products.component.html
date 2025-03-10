@@ -1,0 +1,16 @@
+<div class="carusel-product">
+  <div class="header">
+    <h3 class="title">Best Seller</h3>
+    <h6 class="see-all">See All<i class="bi bi-chevron-right"></i></h6>
+  </div>
+  <p-carousel
+    [value]="products"
+    [numVisible]="6"
+    [responsiveOptions]="responsiveOptions"
+    [numScroll]="1"
+    [showIndicators]="false"
+  >
+    <ng-template pTemplate="item" let-product class="mx-2">
+      <app-product-card [product]="product" /> </ng-template
+  ></p-carousel>
+</div>

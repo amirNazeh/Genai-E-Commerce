@@ -327,8 +327,19 @@ public class ProductFormWebElement extends SeleniumUtility {
         return findElementById("sideBarToggleButton");
     }
     
-    public WebElement getCategoryPageMenuButton(){
-        return findElementByXpath("//li[@ng-reflect-router-link='/categories']");
+//    public WebElement getCategoryPageMenuButton(){
+//        return findElementByXpath("//li[@ng-reflect-router-link='/categories']");
+//    }
+//
+//    public WebElement getAddProductPageMenuButton(){
+//        return findElementByXpath("//li[@ng-reflect-router-link='/product-From']");
+//    }
+
+//    public WebElement getMenuButtons(){
+//        return findElementById("menuButtons");
+//    }
+    public List<WebElement> getMenuButtons(){
+        return findElementById("menuButtons").findElements(By.tagName("span"));
     }
 
     public WebElement getAddProductPageMenuButton(){

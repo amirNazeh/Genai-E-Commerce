@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ede5f3;
+  padding: 16px;
+  border-top-right-radius: 8px;
+  border-top-left-radius: 8px;
+}
+.title,
+.see-all {
+  margin: 0;
+}
+::ng-deep .carusel-product .p-carousel {
+  background: white;
+
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 8px;
+}

@@ -1,0 +1,3 @@
+<div class="banner-container" [ngClass]="'count-' + images.length">
+  <img *ngFor="let image of images" [src]="image" alt="Banner Image" />
+</div>

@@ -1,52 +1,18 @@
 <app-hero />
-<div class="row m-0 p-3">
-  <div
-    *ngFor="let product of filteredProducts"
-    class="col-md-3 col-sm-6 col-12"
-  >
-    <ng-container *ngFor="let color of product.productColors">
-      <div *ngIf="color.isMain" class="card pointer mt-3 product-card">
-        <div
-          [routerLink]="['/productDetails', product.productId, color.colorId]"
-        >
-          <h3 class="product-name card-title px-2">{{ product.name }}</h3>
-          <p class="m-0 px-2">{{ product.description }}</p>
-
-          <img
-            [src]="'http://localhost:5010/' + color.images[0]?.imageUrl"
-            alt="product image"
-            class="product-image card-img-top"
-          />
-
-          <div class="card-body">
-            <h6 class="m-0">price: {{ color.sizes[0].price }} l.e</h6>
-          </div>
-        </div>
-        <div class="hover-container">
-          <i
-            class="pi pi-eye"
-            (click)="openQuickView(product, color.colorId)"
-          ></i>
-
-          <i
-            [ngClass]="
-              isInCart(color.colorId) ? 'pi pi-cart-minus' : 'pi pi-cart-plus'
-            "
-            (click)="
-              isInCart(color?.colorId)
-                ? removeFromCart(color?.colorId)
-                : addToCart(color?.colorId)
-            "
-          ></i>
-        </div>
-      </div>
-    </ng-container>
+<div class="m-3">
+  <app-categories />
+  <app-banner [images]="bannerOne" />
+  <app-banner [images]="bannerTwo" />
+  <app-banner [images]="bannerThree" />
+  <app-carusel-products [products]="filteredProducts" />
+  <div class="row m-0 mt-3">
+    <div
+      *ngFor="let product of filteredProducts"
+      class="col-md-3 col-sm-6 col-12 p-0"
+    >
+      <app-product-card [product]="product" />
+    </div>
   </div>
+  <app-multi-images-with-text />
+  <app-tabs />
 </div>
-
-<app-quick-view
-  [product]="selectedProduct"
-  [colorId]="selectedColorId"
-  [isOpen]="isQuickViewOpen"
-  (close)="closeQuickView()"
-/>
