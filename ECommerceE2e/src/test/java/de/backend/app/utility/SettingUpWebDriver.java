@@ -30,7 +30,7 @@ public class SettingUpWebDriver extends ConfigLoader {
 
 	    driver = new ChromeDriver(options);
 	    driver.manage().window().maximize();
-	    driver.navigate().to("http://localhost:4300/");
+	    driver.navigate().to(getDashboardDomian());
 	    return driver;
 	}
 
@@ -49,7 +49,7 @@ public class SettingUpWebDriver extends ConfigLoader {
         
 		driver = new ChromeDriver(options);
 		driver.manage().window().maximize();
-		driver.navigate().to("http://localhost:4200/"+endPoint);
+		driver.navigate().to(getDashboardDomian()+endPoint);
 
 		return driver;
 	}
@@ -61,7 +61,7 @@ public class SettingUpWebDriver extends ConfigLoader {
 		    	options.addArguments("--headless=new");
 		    }
 		driver = new ChromeDriver(options);
-		driver.navigate().to("http://localhost:4300/home");
+		driver.navigate().to(getDashboardDomian()+"home");
 		Dimension dimension = driver.manage().window().getSize();
 		height = dimension.getHeight();
 		width= dimension.getWidth();
