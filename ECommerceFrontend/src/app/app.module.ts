@@ -26,6 +26,12 @@ import { HeroComponent } from './pages/product-list/component/hero/hero.componen
 import { BadgeModule } from 'primeng/badge';
 import { DialogModule } from 'primeng/dialog';
 import { QuickViewComponent } from './pages/product-list/component/quick-view/quick-view.component';
+import { CategoriesComponent } from './pages/product-list/component/categories/categories.component';
+import { ProductCardComponent } from './pages/product-list/component/product-card/product-card.component';
+import { BannerComponent } from './pages/product-list/component/banner/banner.component';
+import { CaruselProductsComponent } from './pages/product-list/component/carusel-products/carusel-products.component';
+import { MultiImagesWithTextComponent } from './pages/product-list/component/multi-images-with-text/multi-images-with-text.component';
+import { TabsComponent } from './pages/product-list/component/tabs/tabs.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +43,12 @@ import { QuickViewComponent } from './pages/product-list/component/quick-view/qu
     FooterComponent,
     HeroComponent,
     QuickViewComponent,
+    CategoriesComponent,
+    ProductCardComponent,
+    BannerComponent,
+    CaruselProductsComponent,
+    MultiImagesWithTextComponent,
+    TabsComponent,
   ],
   imports: [
     BrowserModule,

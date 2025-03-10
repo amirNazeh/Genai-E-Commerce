@@ -19,6 +19,12 @@
       <span *ngIf="shippingForm.get('name')?.errors?.['required']"
         >company name is required</span
       >
+      <span *ngIf="shippingForm.get('name')?.errors?.['minlength']"
+        >Name must be at least 3 characters long</span
+      >
+      <span *ngIf="shippingForm.get('name')?.errors?.['pattern']">
+        The name cannot be only numbers; it must contain letters.
+      </span>
     </div>
     <table class="table mt-3">
       <thead>
@@ -52,11 +58,19 @@
           </td>
           <td>
             <input
-              type="text"
+              type="number"
               formControlName="time"
               class="form-control"
               placeholder="time"
             />
+            <div
+              *ngIf="detail.get('time')?.invalid && detail.get('time')?.touched"
+              class="error"
+            >
+              <span *ngIf="detail.get('time')?.errors?.['pattern']"
+                >time must be a positive number</span
+              >
+            </div>
           </td>
         </tr>
       </tbody>

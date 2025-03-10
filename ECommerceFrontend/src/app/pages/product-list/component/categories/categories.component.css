@@ -1,0 +1,69 @@
+.category-card {
+  margin: 8px;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  img {
+    width: 100%;
+
+    object-fit: cover;
+    border-radius: 10px;
+    aspect-ratio: 1/1;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    border-radius: 10px;
+
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    transform: translate(-0%, -0%);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    align-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+  }
+}
+::ng-deep .p-carousel {
+  background: white;
+
+  border-radius: 8px;
+}
+::ng-deep .p-carousel .p-carousel-prev,
+::ng-deep .p-carousel .p-carousel-next {
+  position: absolute;
+
+  background: rgb(183 180 180);
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s ease-in-out;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+  }
+}
+
+::ng-deep .p-carousel .p-carousel-prev {
+  left: 20px;
+}
+
+::ng-deep .p-carousel .p-carousel-next {
+  right: 20px;
+}

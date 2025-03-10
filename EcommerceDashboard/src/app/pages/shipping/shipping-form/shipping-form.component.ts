@@ -53,7 +53,14 @@ export class ShippingFormComponent {
     } else {
     }
     this.shippingForm = this.fb.group({
-      name: ['', Validators.required],
+      name: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.pattern(/^(?!\d+$).+/),
+        ],
+      ],
       governorates: this.fb.array([]),
     });
     this.initializeForm();
@@ -69,7 +76,7 @@ export class ShippingFormComponent {
         this.fb.group({
           name: [gov],
           cost: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
-          time: [''],
+          time: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
         })
       );
     });
