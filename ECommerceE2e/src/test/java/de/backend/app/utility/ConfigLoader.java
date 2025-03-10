@@ -21,6 +21,8 @@ public class ConfigLoader extends E2ELogger{
     private static String ImagePath;
     private static String ImagesPaths;
 
+    private static String dashboardDomian;
+
     public void loadProperties() {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
             Properties prop = new Properties();
@@ -41,7 +43,7 @@ public class ConfigLoader extends E2ELogger{
             ImagePath=prop.getProperty("ImagePath");
             ImagesPaths=prop.getProperty("ArrayOfImages");
             browserHeadless = Boolean.parseBoolean(prop.getProperty("browserHeadless"));
-
+            dashboardDomian = prop.getProperty("dashboardDomian");
         } catch (IOException ex) {
             ex.printStackTrace();
         }
@@ -86,5 +88,13 @@ public class ConfigLoader extends E2ELogger{
 
     public static String[] getImagesPaths() {
         return ImagesPaths.split(",");
+    }
+
+    public static String getDashboardDomian() {
+        return dashboardDomian;
+    }
+
+    public static void setDashboardDomian(String dashboardDomian) {
+        ConfigLoader.dashboardDomian = dashboardDomian;
     }
 }
