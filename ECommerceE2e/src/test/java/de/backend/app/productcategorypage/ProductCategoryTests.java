@@ -114,7 +114,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
         checkAddValidCategory(categoryName);
         waitForAFixedPeriod(2);
         clickOnDeleteCategoryButton(categoryName);
-        checkDialogIsAppear();
+        checkDialogAppears();
         clickOnCancelButton();
         checkDeleteDialogIsClosed();
         checkTheCategoryIsExist(categoryName);
@@ -127,7 +127,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
         waitForAFixedPeriod(2);
         clickOnDeleteCategoryButton(categoryName);
         waitForAFixedPeriod(1);
-        checkDialogIsAppear();
+        checkDialogAppears();
         clickOnApproveButton();
         checkDeleteDialogIsClosed();
         checkTheCategoryIsDeleted(categoryName);
