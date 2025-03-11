@@ -174,6 +174,7 @@ public class ProductService {
 	}
 
 	public void storeImages(Product savedProduct, MultipartFile[] images) {
+
 		Map<String, ProductColor> colorMap = new HashMap<>();
 		for (ProductColor color : savedProduct.getProductColors()) {
 			colorMap.put(color.getColor(), color);
