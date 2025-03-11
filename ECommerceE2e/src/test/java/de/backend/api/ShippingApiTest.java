@@ -21,10 +21,13 @@ public class ShippingApiTest {
     }
 
     @Test
-    public void testAddShipping() {
+    public void TestShippingLifeCycle() {
+        String name = "TestShipping_" + UUID.randomUUID().toString();
+        String shipId = UUID.randomUUID().toString();
+
         String shippingJson = """
                     {
-                        "name": "Fast Delivery",
+                        "name": "%s",
                         "governorates": [
                             {
                                 "name": "Cairo",
@@ -38,120 +41,43 @@ public class ShippingApiTest {
                             }
                         ]
                     }
-                """;
+                """.formatted(name);
+
+        // add shipping
+        String shippingId = given()
+                .contentType(ContentType.JSON)
+                .body(shippingJson)
+                .when()
+                .post("/addshipping")
+                .then().log().all()
+                .statusCode(200)
+                .body("shippingId", notNullValue()).log().all()
+                .extract().path("shippingId").toString();
+
+        // check Duplicated
         given()
                 .contentType(ContentType.JSON)
                 .body(shippingJson)
                 .when()
                 .post("/addshipping")
-                .then()
-                .statusCode(200)
-                .body("ok", equalTo("the shipping created"));
-    }
-
-    @Test
-    public void testGetShippings() {
-        given()
-                .when()
-                .get("/getshipping")
-                .then()
-                .statusCode(200)
-                .body("$", hasSize(greaterThan(0)));
-    }
-
-    @Test
-    public void testGetOneShipping() {
-        UUID shippingId = UUID.fromString("02d82d84-1ea1-4196-aa3f-84afaaaf7e14");
+                .then().log().all()
+                .statusCode(400);
+        // get one shipping
         given()
                 .pathParam("shippingId", shippingId)
                 .when()
                 .get("/getshipping/{shippingId}")
                 .then()
                 .statusCode(200)
-                .body("shippingId", equalTo(shippingId.toString()));
-    }
-
-    // @Test
-    // public void testDeleteShipping_Success() {
-
-    // String name = "TestShipping_" + UUID.randomUUID().toString();
-
-    // String createShippingJson = """
-    // {
-    // "name": "%s",
-    // "governorates": [
-    // {
-    // "name": "Cairo",
-    // "cost": 50.00,
-    // "time": "2-3 days"
-    // },
-    // {
-    // "name": "Alexandria",
-    // "cost": 30.00,
-    // "time": "3-4 days"
-    // }
-    // ]
-    // }
-    // """.formatted(name);
-
-    // String shippingId = given()
-    // .contentType(ContentType.JSON)
-    // .body(createShippingJson)
-    // .when()
-    // .post("/addshipping")
-    // .then()
-    // .statusCode(200)
-    // .body("shippingId", notNullValue())
-    // .extract().path("shippingId").toString();
-
-    // String deleteShippingJson = """
-    // {
-    // "shippingId": "%s"
-    // }
-    // """.formatted(shippingId);
-
-    // given()
-    // .contentType(ContentType.JSON)
-    // .body(deleteShippingJson)
-    // .when()
-    // .post("/deleteshipping")
-    // .then()
-    // .statusCode(200)
-    // .body("ok", equalTo("the Shipping is deleted"))
-    // .log().all();
-
-    // given()
-    // .contentType(ContentType.JSON)
-    // .body(deleteShippingJson)
-    // .when()
-    // .post("/deleteshipping")
-    // .then()
-    // .statusCode(404);
-    // }
-
-    @Test
-    public void testDeleteShipping_NotFound() {
-        UUID shippingId = UUID.fromString("d809442a-97e6-47c5-bf8e-14ad6fc4a6fb");
-        // if not found
-        String shippingJson = """
-                    {
-                        "shippingId": "%s"
-                    }
-                """.formatted(shippingId);
+                .body("name", equalTo(name));
+        // check if not found shipping
         given()
-                .contentType(ContentType.JSON)
-                .body(shippingJson)
+                .pathParam("shippingId", shipId)
                 .when()
-                .post("/deleteshipping")
+                .get("/getshipping/{shippingId}")
                 .then()
-                .statusCode(404)
-                .body("message", equalTo("Shipping with ID " + shippingId + " not found."));
-    }
-
-    @Test
-    public void testUpdateShipping() {
-        UUID shippingId = UUID.fromString("22b199f2-8b88-48b2-beea-63181a2640af");
-
+                .statusCode(404);
+        // update shipping
         String updatedShippingJson = """
                     {
                         "shippingId": "%s",
@@ -170,7 +96,6 @@ public class ShippingApiTest {
                         ]
                     }
                 """.formatted(shippingId);
-
         given()
                 .contentType(ContentType.JSON)
                 .body(updatedShippingJson)
@@ -180,5 +105,81 @@ public class ShippingApiTest {
                 .statusCode(200)
                 .body("name", equalTo("Fast Delivery"))
                 .body("shippingId", equalTo(shippingId.toString()));
+        // check if the shipping id is sent
+        String checkUpdatedShippingJson = """
+                    {
+                        "name": "Fast Delivery",
+                        "governorates": [
+                            {
+                                "name": "Cairo",
+                                "cost": 50.00,
+                                "time": "2-3 days"
+                            },
+                            {
+                                "name": "Alexandria",
+                                "cost": 30.00,
+                                "time": "3-4 days"
+                            }
+                        ]
+                    }
+                """;
+        given()
+                .contentType(ContentType.JSON)
+                .body(checkUpdatedShippingJson)
+                .when()
+                .post("/updateshipping")
+                .then()
+                .statusCode(400);
+        // check if shipping not found in update endpoint
+        String checkNotFoundUpdatedShippingJson = """
+                    {
+                "shippingId": "%s",
+                        "name": "Fast Delivery",
+                        "governorates": [
+                            {
+                                "name": "Cairo",
+                                "cost": 50.00,
+                                "time": "2-3 days"
+                            },
+                            {
+                                "name": "Alexandria",
+                                "cost": 30.00,
+                                "time": "3-4 days"
+                            }
+                        ]
+                    }
+                """.formatted(shipId);
+        given()
+                .contentType(ContentType.JSON)
+                .body(checkNotFoundUpdatedShippingJson)
+                .when()
+                .post("/updateshipping")
+                .then()
+                .statusCode(404);
+        // delete shipping
+        String deleteShippingJson = """
+                {
+                "shippingId": "%s"
+                }
+                """.formatted(shippingId);
+        // delete shipping
+        given()
+                .contentType(ContentType.JSON)
+                .body(deleteShippingJson)
+                .when()
+                .post("/deleteshipping")
+                .then()
+                .statusCode(200)
+                .body("ok", equalTo("the Shipping is deleted"))
+                .log().all();
+        // check not found exception delete
+        given()
+                .contentType(ContentType.JSON)
+                .body(deleteShippingJson)
+                .when()
+                .post("/deleteshipping")
+                .then()
+                .statusCode(404);
     }
+
 }
