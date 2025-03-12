@@ -1,4 +1,4 @@
-package de.backend.app.productcategorypage;
+package de.backend.app.productCategoryPage;
 
 import de.backend.app.utility.RandomMethods;
 import org.testng.ITestResult;

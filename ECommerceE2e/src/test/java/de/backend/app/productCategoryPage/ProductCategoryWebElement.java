@@ -1,7 +1,6 @@
-package de.backend.app.productcategorypage;
+package de.backend.app.productCategoryPage;
 
 import de.backend.app.utility.SeleniumUtility;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;

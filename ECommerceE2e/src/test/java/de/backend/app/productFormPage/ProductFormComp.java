@@ -1,4 +1,4 @@
-package de.backend.app.productformpage;
+package de.backend.app.productFormPage;
 
 import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
@@ -838,5 +838,6 @@ public class ProductFormComp extends ProductFormWebElement {
         CheckIfNotNull(AddButton.get(1), "To 'Add Product +' Page Button");
         AddButton.get(1).click();
     }
+
 
 }

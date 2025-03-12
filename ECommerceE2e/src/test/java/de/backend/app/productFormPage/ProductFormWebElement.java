@@ -1,10 +1,9 @@
-package de.backend.app.productformpage;
+package de.backend.app.productFormPage;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import de.backend.app.utility.SeleniumUtility;
-import org.testng.IMethodInstance;
 
 import java.util.List;
 
@@ -326,18 +325,7 @@ public class ProductFormWebElement extends SeleniumUtility {
     public WebElement getSideBarToggleButton(){
         return findElementById("sideBarToggleButton");
     }
-    
-//    public WebElement getCategoryPageMenuButton(){
-//        return findElementByXpath("//li[@ng-reflect-router-link='/categories']");
-//    }
-//
-//    public WebElement getAddProductPageMenuButton(){
-//        return findElementByXpath("//li[@ng-reflect-router-link='/product-From']");
-//    }
 
-//    public WebElement getMenuButtons(){
-//        return findElementById("menuButtons");
-//    }
     public List<WebElement> getMenuButtons(){
         return findElementById("menuButtons").findElements(By.tagName("span"));
     }

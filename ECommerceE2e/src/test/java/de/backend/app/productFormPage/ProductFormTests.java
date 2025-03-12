@@ -1,6 +1,6 @@
-package de.backend.app.productformpage;
+package de.backend.app.productFormPage;
 
-import de.backend.app.productcategorypage.ProductCategoryTests;
+import de.backend.app.productCategoryPage.ProductCategoryTests;
 import de.backend.app.utility.RandomMethods;
 
 import org.testng.annotations.AfterMethod;

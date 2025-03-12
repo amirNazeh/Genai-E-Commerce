@@ -1,4 +1,4 @@
-package de.backend.app.productcategorypage;
+package de.backend.app.productCategoryPage;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
