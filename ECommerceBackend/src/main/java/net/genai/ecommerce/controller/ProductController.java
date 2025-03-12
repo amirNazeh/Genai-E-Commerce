@@ -51,7 +51,7 @@ public class ProductController {
             return ResponseEntity.ok(product);
         } catch (JsonProcessingException e) {
             e.printStackTrace();
-            return ResponseEntity.status(400).body(new OkResponse("error"));
+            return ResponseEntity.status(400).body(new OkResponse("error " + e.getMessage()));
         }
 
     }

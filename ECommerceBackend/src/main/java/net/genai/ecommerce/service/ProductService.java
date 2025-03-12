@@ -141,7 +141,7 @@ public class ProductService {
 			// Category filterCategory = new Category();
 			for (Category category : newProduct.getCategories()) {
 				Category filterCategory = categoryRepository.findByName(category.getName())
-						.orElseThrow(() -> new IllegalArgumentException("Category not found"));
+						.orElseThrow(() -> new CategoryNotFoundException(category.getName()));
 				categorySet.add(filterCategory);
 			}
 			product.setCategories(categorySet);
@@ -149,7 +149,7 @@ public class ProductService {
 		if (newProduct.getTags() != null) {
 			for (Tag tag : newProduct.getTags()) {
 				Tag filterTag = tagRepository.findByName(tag.getName())
-						.orElseThrow(() -> new IllegalArgumentException("tag not found"));
+						.orElseThrow(() -> new TagNotFoundException(tag.getName()));
 				tagSet.add(filterTag);
 			}
 			product.setTags(tagSet);

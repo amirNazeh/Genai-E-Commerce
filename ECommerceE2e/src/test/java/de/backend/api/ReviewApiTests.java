@@ -8,7 +8,7 @@ import static org.hamcrest.Matchers.*;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 
-public class ReviewApiTest {
+public class ReviewApiTests {
     @BeforeClass
     public void setup() {
         RestAssured.baseURI = "http://localhost";

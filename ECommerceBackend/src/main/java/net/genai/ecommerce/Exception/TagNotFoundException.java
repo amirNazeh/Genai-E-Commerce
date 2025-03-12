@@ -10,6 +10,10 @@ public class TagNotFoundException extends RuntimeException {
         this.tagId = tagId;
     }
 
+    public TagNotFoundException(String message) {
+        super("Tag with Name " + message + " not found.");
+    }
+
     public UUID getTagId() {
         return tagId;
     }

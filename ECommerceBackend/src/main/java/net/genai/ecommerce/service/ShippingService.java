@@ -17,13 +17,14 @@ public class ShippingService {
 	@Autowired
 	private ShippingRepository shippingRepository;
 
-	public void saveShipping(Shipping shipping) {
+	public Shipping saveShipping(Shipping shipping) {
 		if (shippingRepository.existsByName(shipping.getName())) {
 			throw new ShippingDuplicationException();
 		}
 		shipping.setCreatedAt(LocalDateTime.now());
 		shipping.setUpdatedAt(LocalDateTime.now());
-		shippingRepository.save(shipping);
+		Shipping newShipping = shippingRepository.save(shipping);
+		return newShipping;
 	}
 
 	public List<Shipping> getShippings() {

@@ -1,10 +1,27 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="MySuite">	
+
+	<parameter name="org.uncommons.reportng.escape-output" value="false"/>
+
+<!-- Add the listener to globally enable the retry mechanism -->
+    <listeners>
+        <listener class-name="de.backend.app.listeners.RetryListener"/>
+    </listeners>
+
+
 	<test name="MyTest">
 		<classes>
 			<class name="de.backend.app.productTablePage.ProductTableTests" />
 			<class name="de.backend.app.productFormPage.ProductFormTests" />
+			<class name="de.backend.app.productTablePage.ProductTableTests" />
+			<class name="de.backend.app.productCategoryPage.ProductCategoryTests" />
 			<class name="de.backend.api.CategoryApiTests" />
+			<class name="de.backend.api.ProductApiTests" />
+			<class name="de.backend.api.ReviewApiTests" />
+			<class name="de.backend.api.ShippingApiTests" />
+			<class name="de.backend.api.TagApiTests" />
+
 		</classes>
 	</test>
+
 </suite>

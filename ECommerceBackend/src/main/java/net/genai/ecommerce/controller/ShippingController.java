@@ -29,8 +29,8 @@ public class ShippingController {
 
     @PostMapping("/addshipping")
     public ResponseEntity<?> addShipping(@RequestBody Shipping shipping) {
-        shippingService.saveShipping(shipping);
-        return ResponseEntity.ok(new OkResponse("the shipping created"));
+        Shipping newShipping = shippingService.saveShipping(shipping);
+        return ResponseEntity.ok(newShipping);
     }
 
     @GetMapping("/getshipping")

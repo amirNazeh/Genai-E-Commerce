@@ -10,6 +10,10 @@ public class CategoryNotFoundException extends RuntimeException {
         this.categoryId = categoryId;
     }
 
+    public CategoryNotFoundException(String message) {
+        super("Category with Name " + message + " not found.");
+    }
+
     public UUID getCategoryId() {
         return categoryId;
     }
