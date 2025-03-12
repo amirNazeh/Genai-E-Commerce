@@ -11,7 +11,7 @@ import org.testng.annotations.Test;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 
-public class ShippingApiTest {
+public class ShippingApiTests {
     @BeforeClass
     public void setup() {
         // Set the base URI and port for the API
