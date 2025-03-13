@@ -348,11 +348,7 @@
                 </label>
                 <label class="col-3">
                   SKU:
-                  <input
-
-                    formControlName="sku"
-                    id="productColorOneSku"
-                  />
+                  <input formControlName="sku" id="productColorOneSku" />
                   <div
                     *ngIf="size.get('sku')?.invalid && size.get('sku')?.touched"
                     class="error"
@@ -485,6 +481,11 @@
                           Discount must be less than 100%
                         </span>
                         <span
+                          *ngIf="promotion.get('discountType')?.value === 'Value' && promotion.get('discountValue')?.errors?.['min']"
+                        >
+                          Discount must be at least 1
+                        </span>
+                        <span
                           *ngIf="promotion.get('discountType')?.value === 'Value' && promotion.get('discountValue')?.errors?.['max']"
                         >
                           Discount must be less than the product price
@@ -570,7 +571,9 @@
                 </div>
               </ng-template>
             </p-fileUpload>
-            <span id="imageErrorMessage" class="error" *ngIf="!isImages"> Image is required</span>
+            <span id="imageErrorMessage" class="error" *ngIf="!isImages">
+              Image is required</span
+            >
           </div>
         </div>
 
@@ -589,9 +592,7 @@
               <label class="col-4"
                 >Promotion Description:
 
-                <input 
-                id="colorPromotionDesc"
-                formControlName="description" />
+                <input id="colorPromotionDesc" formControlName="description" />
                 <div
                   *ngIf="
                     promotion.get('description')?.invalid &&
@@ -631,7 +632,11 @@
               <label class="col-4"
                 >Discount Value:
 
-                <input id="colorPromotionDiscountValue" formControlName="discountValue" />
+                <input
+                  id="colorPromotionDiscountValue"
+                  formControlName="discountValue"
+                  type="number"
+                />
                 <div
                   *ngIf="
                     promotion.get('discountValue')?.invalid &&
@@ -654,6 +659,11 @@
                     Discount must be less than 100%
                   </span>
                   <span
+                    *ngIf="promotion.get('discountType')?.value === 'Value' && promotion.get('discountValue')?.errors?.['min']"
+                  >
+                    Discount must be at least 1
+                  </span>
+                  <span
                     *ngIf="promotion.get('discountType')?.value === 'Value' && promotion.get('discountValue')?.errors?.['max']"
                   >
                     Discount must be less than the product price
@@ -665,7 +675,7 @@
                 >Start Date:
 
                 <input
-                id="colorPromotionStartDate"
+                  id="colorPromotionStartDate"
                   type="date"
                   formControlName="startDate"
                   [min]="today"
@@ -688,7 +698,7 @@
                 >End Date:
 
                 <input
-                id="colorPromotionEndDate"
+                  id="colorPromotionEndDate"
                   type="date"
                   formControlName="endDate"
                   [min]="getMinEndDate(i, j)"
