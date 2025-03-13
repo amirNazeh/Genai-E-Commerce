@@ -1,5 +1,7 @@
 package de.backend.app.productFormPage;
 
+import de.backend.app.productShippingFormPage.ShippingFormTests;
+import de.backend.app.productShippingFormPage.ShippingFormWebElement;
 import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
