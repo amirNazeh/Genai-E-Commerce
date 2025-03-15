@@ -14,10 +14,11 @@
     No shippings Yet
   </h1>
   <div class="d-flex flex-wrap gap-4">
-    <div class="card mt-4" *ngFor="let shipping of shippingsList">
+    <div id="newShipping" class="card mt-4" *ngFor="let shipping of shippingsList">
       <h4 class="m-3">{{ shipping.name }}</h4>
       <div class="d-flex gap-2">
         <button
+          id="shippingCompanyDetails"
           type="button"
           class="btn btn-primary"
           routerLink="/shippingForm/{{ shipping.shippingId }}"
@@ -25,6 +26,7 @@
           <i class="bi bi-file-earmark-text-fill"></i> Details
         </button>
         <button
+          id="deleteShippingCompany"
           type="button"
           class="btn btn-danger"
           (click)="deleteShipping(shipping.shippingId)"

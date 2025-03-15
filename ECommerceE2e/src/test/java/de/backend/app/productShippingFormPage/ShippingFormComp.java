@@ -20,6 +20,12 @@ public class ShippingFormComp extends ShippingFormWebElement {
         CheckIfNotNull(companyNameInputElement, "companyNameInputElement");
         companyNameInputElement.sendKeys(RandomMethods.generateRandomText(5) + "Express");
     }
+    public void enterValidCompanyName(String compName) {
+        logger.info("enterValidCompanyName");
+        WebElement companyNameInputElement = getCompanyNameInputElement();
+        CheckIfNotNull(companyNameInputElement, "companyNameInputElement");
+        companyNameInputElement.sendKeys(compName);
+    }
 
     public void fillGovernorateCost() {
         logger.info("fillGovernorateCost");

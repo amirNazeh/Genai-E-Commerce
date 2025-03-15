@@ -12,10 +12,10 @@ public class ShippingFormTests extends ShippingFormComp {
         setUpTheDriver("shippingForm");
     } //4200 instead of 4300
 
-//    @AfterMethod(alwaysRun = true)
-//    public void tearDown(ITestResult result) {
-//        closeDriver(result);
-//    }
+    @AfterMethod(alwaysRun = true)
+    public void tearDown(ITestResult result) {
+        closeDriver(result);
+    }
 
     @Test(priority = 1)
     public void checkProductShippingPageLoaded() {
@@ -28,6 +28,24 @@ public class ShippingFormTests extends ShippingFormComp {
     public void checkAddValidShippingData() {
         logger.info("Check Add Valid Shipping Data");
         enterValidCompanyName();
+        fillGovernorateCost();
+        fillGovernorateDeliveryTime();
+        clickAddShippingButton();
+        checkShippingDataAddedSuccessfully();
+    }
+
+    public void checkAddValidShippingData(String companyName) {
+        logger.info("Check Add Valid Shipping Data");
+        enterValidCompanyName(companyName);
+        fillGovernorateCost();
+        fillGovernorateDeliveryTime();
+        clickAddShippingButton();
+        checkShippingDataAddedSuccessfully();
+    }
+
+    public void checkUpdateAllShippingData(String companyName) {
+        logger.info("Check Update All Shipping Data");
+        enterValidCompanyName(companyName);
         fillGovernorateCost();
         fillGovernorateDeliveryTime();
         clickAddShippingButton();
