@@ -29,29 +29,29 @@ public class ProductCategoryTests extends ProductCategoryComp {
         checkDialogIsClosed();
     }
 
-    // @Test(priority = 2)
-    // public void checkAddValidCategory() {
-    //     clickAddCategoryButton();
-    //     checkCategoryDialogOpened();
-    //     String validCatName = "Cat " + RandomMethods.generateRandomNumber(1001);
-    //     uploadCategoryImage(getImagePath());
-    //     enterCategoryName(validCatName);
-    //     checkNoDuplicationOccurred(validCatName);
-    //     clickAddButton();
-    //     checkDialogIsClosed();
-    //     checkThatCategoryAddedSuccessfully(validCatName);
-    // }
+    @Test(priority = 2)
+    public void checkAddValidCategory() {
+        clickAddCategoryButton();
+        checkCategoryDialogOpened();
+        String validCatName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        uploadCategoryImage(getImagePath());
+        enterCategoryName(validCatName);
+        checkNoDuplicationOccurred(validCatName);
+        clickAddButton();
+        checkDialogIsClosed();
+        checkThatCategoryAddedSuccessfully(validCatName);
+    }
 
-    // public void checkAddValidCategory(String CatName) {
-    //     clickAddCategoryButton();
-    //     checkCategoryDialogOpened();
-    //     uploadCategoryImage(getImagePath());
-    //     enterCategoryName(CatName);
-    //     checkNoDuplicationOccurred(CatName);
-    //     clickAddButton();
-    //     checkDialogIsClosed();
-    //     checkThatCategoryAddedSuccessfully(CatName);
-    // }
+    public void checkAddValidCategory(String CatName) {
+        clickAddCategoryButton();
+        checkCategoryDialogOpened();
+        uploadCategoryImage(getImagePath());
+        enterCategoryName(CatName);
+        checkNoDuplicationOccurred(CatName);
+        clickAddButton();
+        checkDialogIsClosed();
+        checkThatCategoryAddedSuccessfully(CatName);
+    }
 
     // @Test(priority = 3)
     // public void checkAddEmptyCategoryName() {
