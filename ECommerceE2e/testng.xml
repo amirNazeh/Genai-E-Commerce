@@ -15,11 +15,11 @@
 			<class name="de.backend.app.productFormPage.ProductFormTests" />
 			<class name="de.backend.app.productTablePage.ProductTableTests" /> -->
 			<class name="de.backend.app.productCategoryPage.ProductCategoryTests" />
-			<!-- <class name="de.backend.api.CategoryApiTests" />
+			<class name="de.backend.api.CategoryApiTests" />
 			<class name="de.backend.api.ProductApiTests" />
 			<class name="de.backend.api.ReviewApiTests" />
 			<class name="de.backend.api.ShippingApiTests" />
-			<class name="de.backend.api.TagApiTests" /> -->
+			<class name="de.backend.api.TagApiTests" />
 
 		</classes>
 	</test>
