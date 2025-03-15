@@ -20,8 +20,11 @@ public class ProductCategoryTests extends ProductCategoryComp {
 
     @Test(priority = 1)
     public void checkCategoryDialogHasCloseButton() {
+        checkDialogIsClosed();
         clickAddCategoryButton();
+        checkDialogIsClosed();
         checkCategoryDialogOpened();
+        checkDialogIsClosed();
         clickCloseDialogButton();
         checkCategoryDialogOpened();
         checkCategoryDialogOpened();
