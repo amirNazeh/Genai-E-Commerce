@@ -3,12 +3,6 @@
 
 	<parameter name="org.uncommons.reportng.escape-output" value="false"/>
 
-<!-- Add the listener to globally enable the retry mechanism -->
-    <listeners>
-        <listener class-name="de.backend.app.listeners.RetryListener"/>
-    </listeners>
-
-
 	<test name="MyTest">
 		<classes>
 			<class name="de.backend.app.productTablePage.ProductTableTests" />

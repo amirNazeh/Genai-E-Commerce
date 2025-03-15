@@ -5,6 +5,7 @@ import {
   Validators,
   FormArray,
   FormControl,
+  AbstractControl,
 } from '@angular/forms';
 import { CategoryService } from 'src/app/service/category.service';
 import { TagService } from 'src/app/service/tag.service';
@@ -391,8 +392,6 @@ export class ProductFormComponent {
     );
   }
   isNewSize(size: any): boolean {
-    console.log(size);
-    console.log(size.get('sizeId')?.value);
     return !size.get('sizeId')?.value;
   }
   addSizePromotion(colorIndex: number, sizeIndex: number) {
@@ -494,8 +493,8 @@ export class ProductFormComponent {
     promotionsSizeArray.removeAt(promotionIndex);
   }
 
-  addPromotion(variantIndex: number) {
-    const promotions = this.getPromotions(variantIndex);
+  addPromotion(colorIndex: number) {
+    const promotions = this.getPromotions(colorIndex);
 
     const promotionGroup = this.fb.group({
       description: ['', Validators.required],
@@ -509,9 +508,11 @@ export class ProductFormComponent {
     });
 
     const discountValueControl = promotionGroup.get('discountValue');
+    const discountTypeControl = promotionGroup.get('discountType');
 
-    const updateValidators = (discountType: string) => {
-      console.log(discountType);
+    const updateValidators = () => {
+      const discountType = discountTypeControl?.value;
+
       if (discountType === 'Percentage') {
         discountValueControl?.setValidators([
           Validators.required,
@@ -519,20 +520,39 @@ export class ProductFormComponent {
           Validators.max(99),
         ]);
       } else {
-        discountValueControl?.setValidators([Validators.required]); // فقط required بدون min/max
+        discountValueControl?.setValidators([
+          Validators.required,
+          Validators.min(1),
+          Validators.max(this.getMinPriceForColor(colorIndex)),
+        ]);
       }
+
       discountValueControl?.updateValueAndValidity();
     };
 
-    promotionGroup
-      .get('discountType')
-      ?.valueChanges.subscribe((discountType: any) => {
-        updateValidators(discountType);
-      });
+    // تحديث التحقق عند تغيير نوع الخصم
+    discountTypeControl?.valueChanges.subscribe(updateValidators);
+    this.productColors.controls[colorIndex]
+    .get('sizes')
+    ?.valueChanges.subscribe(updateValidators);
+    updateValidators();
 
     promotions.push(promotionGroup);
   }
+  getMinPriceForColor(colorIndex: number): number {
+    const colorGroup = this.productColors.controls[colorIndex];
 
+    if (!colorGroup) return 0;
+
+    const sizes = colorGroup.get('sizes')?.value || [];
+    let minPrice = Math.min(
+      ...sizes
+        .map((size: any) => parseFloat(size.price))
+        .filter((price: any) => !isNaN(price))
+    );
+
+    return isFinite(minPrice) ? minPrice : 0;
+  }
   getPromotions(variantIndex: number): FormArray {
     const productVariant = this.productColors.at(variantIndex) as FormGroup;
     return productVariant.get('promotions') as FormArray;
@@ -542,7 +562,7 @@ export class ProductFormComponent {
     if (startDate) {
       const nextDay = new Date(startDate);
       nextDay.setDate(nextDay.getDate() + 1);
-      this.getPromotions(i).at(j).get('endDate')?.setValue(''); // إعادة ضبط endDate
+      this.getPromotions(i).at(j).get('endDate')?.setValue('');
     }
   }
   getMinEndDate(i: number, j: number): string {
