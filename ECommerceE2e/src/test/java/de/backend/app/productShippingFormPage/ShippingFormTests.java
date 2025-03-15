@@ -12,10 +12,10 @@ public class ShippingFormTests extends ShippingFormComp {
         setUpTheDriver("shippingForm");
     } //4200 instead of 4300
 
-//    @AfterMethod(alwaysRun = true)
-//    public void tearDown(ITestResult result) {
-//        closeDriver(result);
-//    }
+   @AfterMethod(alwaysRun = true)
+   public void tearDown(ITestResult result) {
+       closeDriver(result);
+   }
 
     @Test(priority = 1)
     public void checkProductShippingPageLoaded() {
