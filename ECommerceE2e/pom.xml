@@ -67,13 +67,7 @@
 			<version>5.2.0</version>
 		</dependency>
 		
-		
-		 <dependency>
-			<groupId>org.testng</groupId>
-			<artifactId>testng</artifactId>
-			<version>7.4.0</version>
-			<scope>test</scope>
-    	</dependency>
+				 
     	<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
@@ -92,10 +86,13 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <version>3.2.5</version>
             <configuration>
+                <rerunFailingTestsCount>1</rerunFailingTestsCount>
                 <suiteXmlFiles>
                     <suiteXmlFile>testng.xml</suiteXmlFile>
                 </suiteXmlFiles>
-                <rerunFailingTestsCount>1</rerunFailingTestsCount>
+                <systemPropertyVariables>
+                    <org.uncommons.reportng.escape-output>false</org.uncommons.reportng.escape-output>
+                </systemPropertyVariables>
             </configuration>
         </plugin>
     </plugins>
