@@ -47,11 +47,6 @@ export class ShippingFormComponent {
     private shippingService: ShippingService,
     private route: ActivatedRoute
   ) {
-    this.shippingId = this.route.snapshot.paramMap.get('id');
-    if (this.shippingId) {
-      this.getShippingById();
-    } else {
-    }
     this.shippingForm = this.fb.group({
       name: [
         '',
@@ -63,7 +58,12 @@ export class ShippingFormComponent {
       ],
       governorates: this.fb.array([]),
     });
-    this.initializeForm();
+    this.shippingId = this.route.snapshot.paramMap.get('id');
+    if (this.shippingId) {
+      this.getShippingById();
+    } else {
+      this.initializeForm();
+    }
   }
 
   get shippingGovernorates(): FormArray {
@@ -72,13 +72,23 @@ export class ShippingFormComponent {
 
   initializeForm() {
     this.governorates.forEach((gov) => {
-      this.shippingGovernorates.push(
-        this.fb.group({
-          name: [gov],
-          cost: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
-          time: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
-        })
-      );
+      const governorateGroup = this.fb.group({
+        name: [gov],
+        cost: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
+        time: ['', Validators.pattern(/^\d+(\.\d+)?$/)],
+      });
+
+      governorateGroup.get('cost')?.valueChanges.subscribe((cost: any) => {
+        const timeControl = governorateGroup.get('time');
+        if (cost && cost > 0) {
+          timeControl?.setValidators([Validators.required, Validators.min(1)]);
+        } else {
+          timeControl?.setValidators([Validators.pattern(/^\d+(\.\d+)?$/)]);
+        }
+        timeControl?.updateValueAndValidity();
+      });
+
+      this.shippingGovernorates.push(governorateGroup);
     });
   }
   addShipping() {
@@ -156,18 +166,30 @@ export class ShippingFormComponent {
   }
 
   generateForm(data: any) {
-    const formControls: any = {};
-
-    Object.keys(data).forEach((key) => {
-      if (Array.isArray(data[key])) {
-        formControls[key] = this.fb.array(
-          data[key].map((item: any) => this.fb.group(item))
-        );
-      } else {
-        formControls[key] = this.fb.control(data[key]);
-      }
+    this.shippingForm.addControl('shippingId', this.fb.control(''));
+    this.shippingForm.patchValue({
+      name: data.name,
+      shippingId: data.shippingId,
     });
 
-    this.shippingForm = this.fb.group(formControls);
+    data.governorates.forEach((gov: any) => {
+      const governorateGroup = this.fb.group({
+        name: [gov.name],
+        cost: [gov.cost, Validators.pattern(/^\d+(\.\d+)?$/)],
+        time: [gov.time, Validators.pattern(/^\d+(\.\d+)?$/)],
+      });
+
+      governorateGroup.get('cost')?.valueChanges.subscribe((cost) => {
+        const timeControl = governorateGroup.get('time');
+        if (cost && cost > 0) {
+          timeControl?.setValidators([Validators.required, Validators.min(1)]);
+        } else {
+          timeControl?.setValidators([Validators.pattern(/^\d+(\.\d+)?$/)]);
+        }
+        timeControl?.updateValueAndValidity();
+      });
+
+      this.shippingGovernorates.push(governorateGroup);
+    });
   }
 }
