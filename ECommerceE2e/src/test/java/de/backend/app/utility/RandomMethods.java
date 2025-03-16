@@ -29,6 +29,13 @@ public class RandomMethods {
         return num1+"*"+num2+"*"+num3;
     }
 
+    public static String getStartDateInPast(int numberOfDays) {
+        LocalDate today = LocalDate.now();
+        LocalDate pastDate = today.minusDays(numberOfDays);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return pastDate.format(formatter);
+    }
+
     public static String getStartDate() {
         LocalDate today = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
