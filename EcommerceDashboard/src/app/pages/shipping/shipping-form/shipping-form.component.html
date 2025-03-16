@@ -1,7 +1,11 @@
 <div class="container">
   <h2 class="text-center my-4">Shipping Form</h2>
 
-  <form id="shippingFormPage" [formGroup]="shippingForm" (ngSubmit)="submitForm()">
+  <form
+    id="shippingFormPage"
+    [formGroup]="shippingForm"
+    (ngSubmit)="submitForm()"
+  >
     <div class="d-flex align-items-center gap-3">
       <h5 for="companyName">Company Name :</h5>
       <input
@@ -10,7 +14,8 @@
         class="form-control w-75"
       />
     </div>
-    <div id="companyNameErrorMessage"
+    <div
+      id="companyNameErrorMessage"
       *ngIf="
         shippingForm.get('name')?.invalid && shippingForm.get('name')?.touched
       "
@@ -72,13 +77,23 @@
               <span *ngIf="detail.get('time')?.errors?.['pattern']"
                 >time must be a positive number</span
               >
+              <span *ngIf="detail.get('time')?.errors?.['required']"
+                >time is required and greater than 0</span
+              >
+              <span *ngIf="detail.get('time')?.errors?.['min']"
+                >time must be greater than 0</span
+              >
             </div>
           </td>
         </tr>
       </tbody>
     </table>
 
-    <button id="addShippingFormDataButton" type="submit" class="btn btn-primary">
+    <button
+      id="addShippingFormDataButton"
+      type="submit"
+      class="btn btn-primary"
+    >
       {{ shippingId ? "Update" : "Add" }}
     </button>
   </form>
