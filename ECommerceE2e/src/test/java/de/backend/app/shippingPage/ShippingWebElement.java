@@ -23,18 +23,6 @@ public class ShippingWebElement extends SeleniumUtility {
         return findElementByClassName("swal2-show");
     }
 
-    public WebElement getErrorDialog(){
-        return findElementByClassName("swal2-popup");
-    }
-
-    public WebElement getConfirmationButton(){
-        return findElementByClassName("swal2-confirm");
-    }
-
-    public WebElement getDeleteCategoryDialog() {
-        return findElementByClassName("swal2-show");
-    }
-
     public WebElement getCancelDeleteButton(){
         return findElementByClassName("swal2-cancel");
     }

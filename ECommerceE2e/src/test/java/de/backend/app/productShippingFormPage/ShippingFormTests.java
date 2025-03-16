@@ -35,7 +35,6 @@ public class ShippingFormTests extends ShippingFormComp {
     }
 
     public void checkAddValidShippingData(String companyName) {
-        logger.info("Check Add Valid Shipping Data");
         enterValidCompanyName(companyName);
         fillGovernorateCost();
         fillGovernorateDeliveryTime();
@@ -44,7 +43,6 @@ public class ShippingFormTests extends ShippingFormComp {
     }
 
     public void checkUpdateAllShippingData(String companyName) {
-        logger.info("Check Update All Shipping Data");
         enterValidCompanyName(companyName);
         fillGovernorateCost();
         fillGovernorateDeliveryTime();
