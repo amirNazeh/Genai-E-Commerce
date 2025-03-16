@@ -2029,7 +2029,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 41)
+    @Test(priority = 44)
     public void addProductWithMLSCaseAndHasSizePromotionWithEndDateBeforeStartDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2085,7 +2085,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 42)
+    @Test(priority = 45)
     public void addProductWithOneSizeCaseAndHasSizePromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2128,7 +2128,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 40)
+    @Test(priority = 46)
     public void addProductWithNumberCaseAndHasSizePromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2182,7 +2182,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 41)
+    @Test(priority = 47)
     public void addProductWithMLSCaseAndHasSizePromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2241,7 +2241,7 @@ public class ProductFormTests extends ProductFormComp {
 
 
     // TODO: COLOR PROMOTION & (THREE TYPES OF SIZING
-    @Test(priority = 42)
+    @Test(priority = 48)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithEqualStartAndEndDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2283,7 +2283,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 43)
+    @Test(priority = 49)
     public void addProductWithNumberCaseAndHasColorPromotionWithEqualStartAndEndDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2338,7 +2338,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 44)
+    @Test(priority = 50)
     public void addProductWithMLSCaseAndHasColorPromotionWithEqualStartAndEndDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2394,7 +2394,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 45)
+    @Test(priority = 51)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithEndDateBeforeStartDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2436,7 +2436,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 46)
+    @Test(priority = 52)
     public void addProductWithNumberCaseAndHasColorPromotionWithEndDateBeforeStartDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2491,7 +2491,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 47)
+    @Test(priority = 53)
     public void addProductWithMLSCaseAndHasColorPromotionWithEndDateBeforeStartDate() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2546,7 +2546,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 48)
+    @Test(priority = 54)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2588,7 +2588,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 49)
+    @Test(priority = 55)
     public void addProductWithNumberCaseAndHasColorPromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
@@ -2643,7 +2643,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 50)
+    @Test(priority = 56)
     public void addProductWithMLSCaseAndHasColorPromotionWithStartDateInPast() {
         // navigate to Category page to add new category
         openSideBar();
