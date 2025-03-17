@@ -137,9 +137,7 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
     public void checkCloseTagButtonIsExist() {
-        logger.info("checkCloseTagButtonIsExist");
-        Reporter.log("<a href='...'>Screenshot</a>");
-
+        logger.info("checkCloseTagButtonIsExist");        
         WebElement closeTagDialogButton = getClosedButtonInTagDialog();
         CheckIfNotNull(closeTagDialogButton, "Close Tag Button");
     }
