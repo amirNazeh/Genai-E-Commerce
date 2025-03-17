@@ -6,6 +6,7 @@ import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.testng.Reporter;
 
 import java.util.List;
 
@@ -136,7 +137,7 @@ public class ProductFormComp extends ProductFormWebElement {
     }
 
     public void checkCloseTagButtonIsExist() {
-        logger.info("checkCloseTagButtonIsExist");
+        logger.info("checkCloseTagButtonIsExist");        
         WebElement closeTagDialogButton = getClosedButtonInTagDialog();
         CheckIfNotNull(closeTagDialogButton, "Close Tag Button");
     }

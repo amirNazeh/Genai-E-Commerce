@@ -32,6 +32,7 @@ public class ProductFormTests extends ProductFormComp {
     // TEST ADD TAG BUTTON.
     @Test(priority = 2)
     public void checkTagCloseDialogButton() {
+        checkCloseTagButtonIsExist();
         clickAddTag();
         checkTagDialogOpened();
         checkCloseTagButtonIsExist();
