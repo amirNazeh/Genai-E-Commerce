@@ -34,7 +34,7 @@ public class ShippingFormTests extends ShippingFormComp {
         checkShippingDataAddedSuccessfully();
     }
 
-    public void checkAddValidShippingData(String companyName) {
+    public void checkShippingData(String companyName) {
         enterValidCompanyName(companyName);
         fillGovernorateCost();
         fillGovernorateDeliveryTime();
@@ -42,12 +42,12 @@ public class ShippingFormTests extends ShippingFormComp {
         checkShippingDataAddedSuccessfully();
     }
 
+    public void checkAddValidShippingData(String companyName) {
+        checkShippingData(companyName);
+    }
+
     public void checkUpdateAllShippingData(String companyName) {
-        enterValidCompanyName(companyName);
-        fillGovernorateCost();
-        fillGovernorateDeliveryTime();
-        clickAddShippingButton();
-        checkShippingDataAddedSuccessfully();
+        checkShippingData(companyName);
     }
 
     @Test(priority = 3)
