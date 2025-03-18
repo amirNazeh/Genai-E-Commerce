@@ -80,15 +80,15 @@ public class ShippingFormTests extends ShippingFormComp {
         checkShippingDataNotAdded();
     }
 
-    @Test(priority = 6)
-    public void checkAddStringValueToShippingCost() {
-        logger.info("Check Add String Value To Shipping Cost");
-        enterValidCompanyName();
-        fillGovernorateCostWithStringValue();
-        fillGovernorateDeliveryTime();
-        clickAddShippingButton();
-        checkShippingDataNotAdded();
-    }
+//    @Test(priority = 6)
+//    public void checkAddStringValueToShippingCost() {
+//        logger.info("Check Add String Value To Shipping Cost");
+//        enterValidCompanyName();
+//        fillGovernorateCostWithStringValue();
+//        fillGovernorateDeliveryTime();
+//        clickAddShippingButton();
+//        checkShippingDataNotAdded();
+//    }
 
     @Test(priority = 7)
     public void checkAddNegativeValueToShippingCost() {

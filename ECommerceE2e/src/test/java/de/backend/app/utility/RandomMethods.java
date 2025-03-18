@@ -32,20 +32,20 @@ public class RandomMethods {
     public static String getStartDateInPast(int numberOfDays) {
         LocalDate today = LocalDate.now();
         LocalDate pastDate = today.minusDays(numberOfDays);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         return pastDate.format(formatter);
     }
 
     public static String getStartDate() {
         LocalDate today = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         return today.format(formatter);
     }
 
     public static String getEndDate(int numberOfDays) {
         LocalDate today = LocalDate.now();
         LocalDate futureDate = today.plusDays(numberOfDays);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         return futureDate.format(formatter);
     }
 }
