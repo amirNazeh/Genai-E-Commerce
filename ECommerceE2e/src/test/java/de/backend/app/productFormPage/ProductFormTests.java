@@ -54,7 +54,7 @@ public class ProductFormTests extends ProductFormComp {
     public void checkAddInValidTagName() {
         clickAddTag();
         checkTagDialogOpened();
-        enterTagName("" + RandomMethods.generateRandomNumber(1001));
+        enterTagName("" + RandomMethods.generateRandomNumber(10001));
         checkAddTagButtonIsExist();
         clickAddTagButtonIsDisabled();
         clickCloseTagButton();
@@ -65,7 +65,7 @@ public class ProductFormTests extends ProductFormComp {
     public void checkAddValidTagName() {
         clickAddTag();
         checkTagDialogOpened();
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
+        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
         enterTagName(validTagName);
         checkAddTagButtonIsExist();
         clickAddButtonInsideDialog();
@@ -87,7 +87,7 @@ public class ProductFormTests extends ProductFormComp {
     public void checkAddTagNameAddedPreviously() {
         clickAddTag();
         checkTagDialogOpened();
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
+        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
         enterTagName(validTagName);
         checkAddTagButtonIsExist();
         checkNoTagDuplicationOccurred(validTagName);
@@ -98,7 +98,7 @@ public class ProductFormTests extends ProductFormComp {
 
     @Test(priority = 7)
     public void checkCancelDeletingTag() {
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
+        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
         checkAddValidTagName(validTagName);
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
@@ -109,7 +109,7 @@ public class ProductFormTests extends ProductFormComp {
 
     @Test(priority = 8)
     public void checkDeleteTag() {
-        String validTagName = "Tag " + RandomMethods.generateRandomNumber(1001);
+        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
         checkAddValidTagName(validTagName);
         clickOnTrashTagIcon(validTagName);
         checkDeleteTagDialogIsAppear();
@@ -126,7 +126,7 @@ public class ProductFormTests extends ProductFormComp {
         // navigate to Category page to add new category
         openSideBar();
         clickOnCategoryButton();
-        String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
+        String categoryName = "c" + RandomMethods.generateRandomNumber(10001);
         categoryTests.checkAddValidCategory(categoryName);
 
         // back to product form page

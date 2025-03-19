@@ -36,7 +36,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
     public void checkAddValidCategory() {
         clickAddCategoryButton();
         checkCategoryDialogOpened();
-        String validCatName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        String validCatName = "C " + RandomMethods.generateRandomNumber(10001);
         uploadCategoryImage(getImagePath());
         enterCategoryName(validCatName);
         checkNoDuplicationOccurred(validCatName);
@@ -82,7 +82,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
     public void checkAddEmptyCategoryImage() {
         clickAddCategoryButton();
         checkCategoryDialogOpened();
-        enterCategoryName("Cat " + RandomMethods.generateRandomNumber(1001));
+        enterCategoryName("C" + RandomMethods.generateRandomNumber(10001));
         clickAddButtonIsDisabled();
         clickCloseDialogButton();
         checkDialogIsClosed();
@@ -93,7 +93,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
         // 1st iteration
         clickAddCategoryButton();
         checkCategoryDialogOpened();
-        String validCatName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        String validCatName = "C " + RandomMethods.generateRandomNumber(10001);
         uploadCategoryImage(getImagePath());
         enterCategoryName(validCatName);
         checkNoDuplicationOccurred(validCatName);
@@ -116,7 +116,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
 
     @Test(priority = 7)
     public void checkCancelDeletingCategory() {
-        String categoryName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        String categoryName = "C " + RandomMethods.generateRandomNumber(10001);
         checkAddValidCategory(categoryName);
         waitForAFixedPeriod(2);
         clickOnDeleteCategoryButton(categoryName);
@@ -128,7 +128,7 @@ public class ProductCategoryTests extends ProductCategoryComp {
 
     @Test(priority = 8)
     public void checkDeleteCategory() {
-        String categoryName = "Cat " + RandomMethods.generateRandomNumber(1001);
+        String categoryName = "C " + RandomMethods.generateRandomNumber(10001);
         checkAddValidCategory(categoryName);
         waitForAFixedPeriod(2);
         clickOnDeleteCategoryButton(categoryName);
