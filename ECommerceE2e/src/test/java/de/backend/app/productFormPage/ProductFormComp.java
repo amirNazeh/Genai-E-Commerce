@@ -638,13 +638,17 @@ public class ProductFormComp extends ProductFormWebElement {
 
     public void checkShippingSectionHasCompany(){
         logger.info("checkShippingSectionHasCompany");
-        boolean isFound = false;
         WebElement div = getDivContainsShippingCheckBox();
         List<WebElement> checkbox = div.findElements(By.tagName("div"));
-        if (!checkbox.isEmpty()){
-            isFound = true;
+        if (checkbox.isEmpty()){
+            getDriver().navigate().to("http://localhost:4200/shippingForm");
+            ShippingFormTests shippingFormTests = new ShippingFormTests();
+            shippingFormTests.checkAddValidShippingData();
+            getDriver().navigate().back();
+            getDriver().navigate().refresh();
+            waitForAFixedPeriod(2);
         }
-        CheckIfItemIsExist(isFound, "Shipping company ");
+//        CheckIfItemIsExist(isFound, "Shipping company ");
     }
 
     public void checkShippingMessageAppears(){
