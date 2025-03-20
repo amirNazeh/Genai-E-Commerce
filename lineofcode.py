@@ -110,5 +110,6 @@ output_file = f"{project_name}-Git-Report.html"
 with open(output_file, "w", encoding="utf-8") as file:
     file.write(html_report)
 
-print(f"✔ Report generated: {output_file}".encode("utf-8", errors="ignore").decode("utf-8"))
+print(f"Report generated: {output_file}")
+
 
