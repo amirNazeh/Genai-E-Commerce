@@ -54,7 +54,7 @@ file_extensions = {
     "angular": [".ts", ".html", ".css"]
 }
 
-# ✅ Start HTML report
+# ✅ Start HTML report with embedded CSS
 html_report = f"""
 <!DOCTYPE html>
 <html lang="en">
@@ -62,11 +62,10 @@ html_report = f"""
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{project_name} - Developer Productivity Report</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <style>
-        body {{ font-family: Arial, sans-serif; margin: 20px; }}
+        body {{ font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }}
         h2 {{ color: #5a5a5a; text-align: center; }}
-        table {{ width: 100%; border-collapse: collapse; margin-top: 20px; }}
+        table {{ width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }}
         th, td {{ border: 1px solid #ddd; padding: 10px; text-align: center; }}
         th {{ background-color: #B284BE; color: white; }}
         tr:nth-child(even) {{ background-color: #f9f9f9; }}
@@ -111,5 +110,3 @@ with open(output_file, "w", encoding="utf-8") as file:
     file.write(html_report)
 
 print(f"Report generated: {output_file}")
-
-
