@@ -1,5 +1,6 @@
 import subprocess
 import os
+import urllib.parse
 from datetime import datetime
 
 # Project details
@@ -7,16 +8,25 @@ project_name = "E-Commerce"
 
 # ✅ Function to get unique authors from Git commits
 def get_git_authors(repo_path):
+    if not os.path.exists(os.path.join(repo_path, ".git")):
+        print("❌ Error: Not a valid Git repository.")
+        return []
+
     os.chdir(repo_path)
     result = subprocess.run(
         ['git', 'log', '--pretty=format:%an', '--no-merges'],
         stdout=subprocess.PIPE, text=True
     )
-    authors = set(result.stdout.strip().split("\n"))  # Remove duplicates
+
+    authors = set(result.stdout.strip().split("\n")) if result.stdout else set()
     return list(authors)
 
 # ✅ Function to get Git changes per author
 def get_git_changes(repo_path, author, since, file_extensions):
+    if not os.path.exists(os.path.join(repo_path, ".git")):
+        print("❌ Error: Not a valid Git repository.")
+        return 0, 0, 0
+
     os.chdir(repo_path)
     command = [
         'git', 'log', '--no-merges', f'--since={since}', '--author={}'.format(author),
@@ -24,11 +34,9 @@ def get_git_changes(repo_path, author, since, file_extensions):
     ]
     
     result = subprocess.run(command, stdout=subprocess.PIPE, text=True)
-    output = result.stdout
-    
-    added_lines = 0
-    removed_lines = 0
-    
+    output = result.stdout if result.stdout else ""
+
+    added_lines, removed_lines = 0, 0
     for line in output.splitlines():
         parts = line.split()
         if len(parts) == 3:
@@ -47,12 +55,29 @@ repo_path = os.getenv('WORKSPACE', os.getcwd())  # Default to current directory
 
 # ✅ Get authors automatically from Git
 authors = get_git_authors(repo_path)
+if not authors:
+    print("❌ No authors found. Exiting.")
+    exit(1)
 
 # ✅ Define file extensions per project type (Java & Angular)
 file_extensions = {
     "java": [".java"],
     "angular": [".ts", ".html", ".css"]
 }
+
+# ✅ CSS Styles (Jenkins compatible)
+css_content = """
+body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+h2 { color: #5a5a5a; text-align: center; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+th { background-color: #B284BE; color: white; }
+tr:nth-child(even) { background-color: #f9f9f9; }
+.highlight { font-weight: bold; color: #333; }
+"""
+
+# ✅ Encode CSS properly for Jenkins
+encoded_css = "data:text/css;charset=utf-8," + urllib.parse.quote(css_content)
 
 # ✅ Start HTML report with embedded CSS
 html_report = f"""
@@ -62,15 +87,7 @@ html_report = f"""
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{project_name} - Developer Productivity Report</title>
-    <style>
-        body {{ font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }}
-        h2 {{ color: #5a5a5a; text-align: center; }}
-        table {{ width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }}
-        th, td {{ border: 1px solid #ddd; padding: 10px; text-align: center; }}
-        th {{ background-color: #B284BE; color: white; }}
-        tr:nth-child(even) {{ background-color: #f9f9f9; }}
-        .highlight {{ font-weight: bold; color: #333; }}
-    </style>
+    <link rel="stylesheet" href="{encoded_css}">
 </head>
 <body>
     <h2>{project_name} - Developer Productivity Report</h2>
@@ -109,4 +126,4 @@ output_file = f"{project_name}-Git-Report.html"
 with open(output_file, "w", encoding="utf-8") as file:
     file.write(html_report)
 
-print(f"Report generated: {output_file}")
+print(f"✅ Report generated: {output_file}")
