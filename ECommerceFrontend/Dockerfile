@@ -4,8 +4,7 @@ FROM nginx:alpine
 # Set working directory to Nginx's root directory
 WORKDIR /usr/share/nginx/html
 
-# Copy pre-built Angular app from local dist folder
-COPY dist/ecommerce-frontend/ ./
+COPY dist/ECommerceFrontend/browser ./
 
 # Copy custom Nginx config for Angular routing
 COPY nginx.conf /etc/nginx/conf.d/default.conf
