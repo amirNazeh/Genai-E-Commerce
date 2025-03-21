@@ -17,12 +17,27 @@ services:
       retries: 5
       timeout: 5s
 
-  backend:
-    build:
-      context: ./ECommerceBackend
-      dockerfile: Dockerfile
-    container_name: ecommerce-backend
+  frontend:
+    build: ./ECommerceFrontend
+    ports:
+      - "4200:80"
     restart: always
+
+  dashboard:
+    build: ./ECommerceDashboard
+    container_name: ecommerce-dashboard
+    ports:
+      - "4300:80"  # Dashboard accessible on port 4300
+    restart: always
+    depends_on:
+      - backend
+    networks:
+      - genai-network
+
+  backend:
+    build: ./ECommerceBackend
+    ports:
+      - "5010:5010"
     depends_on:
       mysql:
         condition: service_healthy
@@ -32,41 +47,6 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ECommerceJar?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: 331988
-
-  frontend:
-    build:
-      context: ./ECommerceFrontend
-      dockerfile: Dockerfile
-    container_name: ecommerce-frontend
-    restart: always
-    networks:
-      - genai-network
-
-  dashboard:
-    build:
-      context: ./ECommerceDashboard
-      dockerfile: Dockerfile
-    container_name: ecommerce-dashboard
-    restart: always
-    depends_on:
-      - backend
-    networks:
-      - genai-network
-
-  nginx:
-    image: nginx:latest
-    container_name: nginx_proxy
-    restart: always
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - frontend
-      - dashboard
-      - backend
-    networks:
-      - genai-network
 
 networks:
   genai-network:
