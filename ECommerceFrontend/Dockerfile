@@ -5,10 +5,10 @@ FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
 
 # Copy pre-built Angular app from local dist folder
-COPY ECommerceFrontend/dist/ecommerce-frontend/ ./
+COPY dist/ecommerce-frontend/ ./
 
 # Copy custom Nginx config for Angular routing
-COPY ECommerceFrontend/nginx.config /etc/nginx/nginx.conf
+COPY nginx.config /etc/nginx/nginx.conf
 
 # Expose port 80 for web traffic
 EXPOSE 80
