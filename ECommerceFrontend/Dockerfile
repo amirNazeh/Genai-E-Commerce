@@ -9,6 +9,7 @@ COPY dist/ECommerceFrontend/browser ./
 # Copy custom Nginx config for Angular routing
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+
 # Expose port 80 for web traffic
 EXPOSE 80
 
