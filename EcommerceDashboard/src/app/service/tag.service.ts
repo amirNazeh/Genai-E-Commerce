@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from 'src/environment/enironment';
+import { environment } from 'src/environments/enironment';
 
 @Injectable({
   providedIn: 'root',

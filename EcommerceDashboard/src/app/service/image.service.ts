@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { environment } from 'src/environment/enironment';
+import { environment } from 'src/environments/enironment';
 
 @Injectable({
   providedIn: 'root',
