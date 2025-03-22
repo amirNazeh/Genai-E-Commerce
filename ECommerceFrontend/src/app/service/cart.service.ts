@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from 'src/environments/enironment';
 
@@ -8,23 +9,35 @@ import { environment } from 'src/environments/enironment';
 })
 export class CartService {
   private apiUrl = environment.apiUrl;
-  userId = window.localStorage.getItem('userId');
+  private isBrowser: boolean;
+  userId: string | null = null;
 
   private cartItems = new BehaviorSubject<any>([]);
   cartCount$ = this.cartItems.asObservable();
 
-  constructor(private http: HttpClient) {
-    !this.userId && this.creatUser();
-    this.getAllCartItem();
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+
+    if (this.isBrowser) {
+      this.userId = window.localStorage.getItem('userId');
+      if (!this.userId) {
+        this.creatUser();
+      } else {
+        this.getAllCartItem();
+      }
+    }
   }
 
   creatUser() {
     return this.http.post(`${this.apiUrl}/createUser`, {}).subscribe({
       next: (response: any) => {
-        if (response?.userId) {
+        if (response?.userId && this.isBrowser) {
           window.localStorage.setItem('userId', response.userId);
           this.userId = window.localStorage.getItem('userId');
-          console.log(this.userId);
+          this.getAllCartItem(); // Ensure cart is fetched after user creation
         }
       },
       error: (err) => {
@@ -32,7 +45,10 @@ export class CartService {
       },
     });
   }
+
   getAllCartItem() {
+    if (!this.userId) return;
+
     this.http
       .get(`${this.apiUrl}/getproductsfromcartitem/${this.userId}`)
       .subscribe({
