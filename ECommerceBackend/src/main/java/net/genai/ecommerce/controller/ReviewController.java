@@ -14,7 +14,7 @@ import net.genai.ecommerce.service.ReviewService;
 
 @RestController
 @RequestMapping("/ecommerce")
-@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/" })
+@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/", "http://dashboard.genai-test.site/" })
 public class ReviewController {
     @Autowired
     private ReviewService reviewService;

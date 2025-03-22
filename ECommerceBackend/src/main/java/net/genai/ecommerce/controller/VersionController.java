@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.Arrays;
 @RestController
-@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/" })
+@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/", "http://dashboard.genai-test.site/" })
 public class VersionController {
 
 	@Value("${jar.version}")
