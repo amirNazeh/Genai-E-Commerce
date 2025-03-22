@@ -22,7 +22,7 @@ import net.genai.ecommerce.service.ShippingService;
 
 @RestController
 @RequestMapping("/ecommerce")
-@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/", "http://dashboard.genai-test.site/" })
+@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/", "http://dashboard.genai-test.site" })
 public class ShippingController {
     @Autowired
     public ShippingService shippingService;
