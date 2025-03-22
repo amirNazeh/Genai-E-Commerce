@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { environment } from 'src/environments/enironment';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
