@@ -22,7 +22,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/ecommerce")
-@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/" , "http://dashboard.genai-test.site"})
+@CrossOrigin(origins = { "http://localhost:4200/", "http://localhost:4300/" , "http://dashboard.genai-test.site",
+"http://genai-test.site"})
 public class TagController {
     @Autowired
     private TagService tagService;
