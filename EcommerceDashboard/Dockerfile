@@ -5,7 +5,7 @@ FROM nginx:alpine
 RUN mkdir -p /usr/share/nginx/html/dashboard
 
 # ✅ Copy Angular build to /dashboard
-COPY dist/ecommerce-dashboard/ /usr/share/nginx/html/
+COPY dist/EcommerceDashboard/ /usr/share/nginx/html/
 
 # Copy Nginx config
 COPY nginx.conf /etc/nginx/conf.d/default.conf
