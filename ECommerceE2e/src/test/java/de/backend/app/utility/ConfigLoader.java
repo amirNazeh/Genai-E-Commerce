@@ -34,14 +34,8 @@ public class ConfigLoader extends E2ELogger{
 
     public void loadProperties() {
         String filename = "config." + environment + ".properties";
-        System.out.println("❌ Could not find config file: " + filename);
         try (InputStream input = getClass().getClassLoader().getResourceAsStream(filename)) {
-            Properties prop = new Properties();
-
-            if (input == null) {
-                System.out.println("Sorry, unable to find config.properties");
-                return;
-            }
+            Properties prop = new Properties();            
 
             prop.load(input);
             googleAccessToken = prop.getProperty("googleAccessToken");
