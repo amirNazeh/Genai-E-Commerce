@@ -9,7 +9,7 @@
   <ng-template pTemplate="item" let-category>
     <div class="category-card">
       <img
-        [src]="'http://localhost:5010/' + category.imageUrl"
+        [src]="getFullImageUrl( category.imageUrl)"
         [alt]="category.name"
       />
       <h3>{{ category.name }}</h3>

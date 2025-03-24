@@ -8,7 +8,7 @@
     >
       <ng-template pTemplate="item" let-item>
         <img
-          [src]="'http://localhost:5010/' + item.imageUrl"
+          [src]="getFullImageUrl(item.imageUrl)"
           class="main-image"
         />
       </ng-template>
@@ -16,7 +16,7 @@
       <ng-template pTemplate="thumbnail" let-item>
         <div class="thumbnail-container">
           <img
-            [src]="'http://localhost:5010/' + item.imageUrl"
+            [src]="getFullImageUrl(item.imageUrl)"
             class="thumbnail-img"
           />
         </div>

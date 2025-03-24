@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CartService } from 'src/app/service/cart.service';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-product-card',
@@ -13,13 +14,19 @@ export class ProductCardComponent {
   selectedProduct: any = null;
   selectedColorId: any = null;
   cartList: any;
-  constructor(private cartService: CartService) {
+  constructor(
+    private cartService: CartService,
+    private imageService: ImageService
+  ) {
     this.getAllCartItem();
   }
   getAllCartItem() {
     this.cartService.cartCount$.subscribe((count) => {
       this.cartList = count;
     });
+  }
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl);
   }
   addToCart(id: string) {
     this.cartService.addCartItem(id).subscribe({

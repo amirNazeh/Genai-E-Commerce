@@ -13,18 +13,12 @@
         class="col-12 col-md-7"
       >
         <ng-template pTemplate="item" let-item>
-          <img
-            [src]="'http://localhost:5010/' + item.imageUrl"
-            class="main-image"
-          />
+          <img [src]="getFullImageUrl(item.imageUrl)" class="main-image" />
         </ng-template>
 
         <ng-template pTemplate="thumbnail" let-item>
           <div class="thumbnail-container">
-            <img
-              [src]="'http://localhost:5010/' + item.imageUrl"
-              class="thumbnail-img"
-            />
+            <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
           </div>
         </ng-template>
       </p-galleria>
