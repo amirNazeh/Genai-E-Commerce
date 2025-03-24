@@ -5,6 +5,7 @@ import { ProductService } from 'src/app/service/product.service';
 import { Location } from '@angular/common';
 import { ReviewService } from 'src/app/service/review.service';
 import { NgForm } from '@angular/forms';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-product-details',
@@ -28,7 +29,8 @@ export class ProductDetailsComponent {
     private cartService: CartService,
     private router: Router,
     private rewiew: ReviewService,
-    private location: Location
+    private location: Location,
+    private imageService:ImageService
   ) {}
 
   responsiveOptions = [
@@ -87,6 +89,9 @@ export class ProductDetailsComponent {
 
   changeProductVariant(newVariantId: string) {
     this.router.navigate(['productDetails', this.productId, newVariantId]);
+  }
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl)
   }
   getAllCartItem() {
     this.cartService.cartCount$.subscribe((count) => {

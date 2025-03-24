@@ -4,10 +4,7 @@
       class="pointer"
       [routerLink]="['/productDetails', product.productId, color.colorId]"
     >
-      <img
-        [src]="'http://localhost:5010/' + color.images[0]?.imageUrl"
-        alt=""
-      />
+      <img [src]="getFullImageUrl(color.images[0]?.imageUrl)" alt="" />
       <div class="des">
         <h5>{{ product.name }}</h5>
         <h6>{{ product.description }}</h6>

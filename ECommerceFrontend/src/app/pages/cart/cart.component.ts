@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CartService } from 'src/app/service/cart.service';
 import { deleteDialog } from 'src/app/shared/dialog';
-
+import { ImageService } from 'src/app/service/image.service';
 @Component({
   selector: 'app-cart',
   templateUrl: './cart.component.html',
@@ -9,7 +9,7 @@ import { deleteDialog } from 'src/app/shared/dialog';
 })
 export class CartComponent {
   cartList: any;
-  constructor(private cartService: CartService) {
+  constructor(private cartService: CartService,private imageService:ImageService) {
     this.getAllCartItem();
   }
   getAllCartItem() {
@@ -17,6 +17,9 @@ export class CartComponent {
       console.log(count);
       this.cartList = count;
     });
+  }
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl)
   }
   removeFromCart(id: string) {
     deleteDialog('You want to delete product from the cart').then((result) => {

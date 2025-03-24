@@ -6,6 +6,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { CartService } from 'src/app/service/cart.service';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-quick-view',
@@ -21,7 +22,10 @@ export class QuickViewComponent {
   colorItem: any;
   selectedSize: number = 0;
   cartList: any;
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private imageService: ImageService
+  ) {}
   ngOnInit() {
     console.log(this.product);
 
@@ -33,7 +37,6 @@ export class QuickViewComponent {
     }
   }
   getProductColor() {
-    console.log(this.product);
     this.selectedSize = this.selectedSize || 0;
     this.colorItem = this.product.productColors.find(
       (variant: any) => variant?.colorId === this.colorId
@@ -46,6 +49,7 @@ export class QuickViewComponent {
     }
     console.log(this.colorItem);
   }
+
   changeProductColor(id: any) {
     this.colorItem = this.product?.productColors.find(
       (variant: any) => variant?.colorId === id
@@ -54,7 +58,9 @@ export class QuickViewComponent {
   closeDialog() {
     this.close.emit();
   }
-
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl);
+  }
   responsiveOptions = [
     {
       breakpoint: '1024px',

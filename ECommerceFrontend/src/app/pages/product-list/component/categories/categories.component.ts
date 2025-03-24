@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CarouselResponsiveOptions } from 'primeng/carousel';
 import { CategoryService } from 'src/app/service/category.service';
+import { ImageService } from 'src/app/service/image.service';
 
 @Component({
   selector: 'app-categories',
@@ -8,7 +9,10 @@ import { CategoryService } from 'src/app/service/category.service';
   styleUrls: ['./categories.component.css'],
 })
 export class CategoriesComponent {
-  constructor(private categoryService: CategoryService) {
+  constructor(
+    private categoryService: CategoryService,
+    private imageService: ImageService
+  ) {
     this.getCategory();
   }
   categoryList: any = [];
@@ -22,7 +26,9 @@ export class CategoriesComponent {
       },
     });
   }
-
+  getFullImageUrl(relativeUrl: string): string {
+    return this.imageService.getImagePath(relativeUrl);
+  }
   responsiveOptions = [
     { breakpoint: '1200px', numVisible: 8, numScroll: 1 },
     { breakpoint: '992px', numVisible: 6, numScroll: 1 },
