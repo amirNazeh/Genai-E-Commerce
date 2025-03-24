@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/ecommerce-dashboard",
+            "outputPath": "dist/EcommerceDashboard",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": ["zone.js"],
