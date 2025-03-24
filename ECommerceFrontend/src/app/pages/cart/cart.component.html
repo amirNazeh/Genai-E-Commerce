@@ -15,7 +15,7 @@
         <td>{{ i + 1 }}</td>
         <td>
           <img
-            [src]="'http://localhost:5010/' + product.images[0]?.imageUrl"
+            [src]="getFullImageUrl(product.images[0]?.imageUrl)"
             alt="{{ product.name }}"
             class="img-thumbnail"
             style="width: 60px; height: 60px; object-fit: cover"
