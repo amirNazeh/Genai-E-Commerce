@@ -18,13 +18,24 @@ public class ConfigLoader extends E2ELogger{
     private static String pdfFilePath;
     private static String NotPdfFilePath;
     private static String LargePdfFilePath;
+
     private static String ImagePath;
     private static String ImagesPaths;
 
+
     private static String dashboardDomian;
 
+    private final String environment;
+    
+    public ConfigLoader() {
+        this.environment = System.getProperty("env", "dev");
+        loadProperties();
+    }
+
     public void loadProperties() {
-        try (InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+        String filename = "config." + environment + ".properties";
+        System.out.println("❌ Could not find config file: " + filename);
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(filename)) {
             Properties prop = new Properties();
 
             if (input == null) {
