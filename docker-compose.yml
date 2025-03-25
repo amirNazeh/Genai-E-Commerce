@@ -17,8 +17,7 @@ services:
 
   frontend:
     build:
-      context: ./${FRONTEND_FOLDER}
-      dockerfile: Dockerfile
+      context: ./${FRONTEND_FOLDER}      
       args:
         FOLDER_NAME: ${FRONTEND_PROJECT_NAME}
     ports:
