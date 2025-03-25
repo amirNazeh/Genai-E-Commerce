@@ -5,10 +5,10 @@ services:
     image: mysql:8
     restart: always
     environment:
-      MYSQL_DATABASE: ECommerceJar
-      MYSQL_ROOT_PASSWORD: 331988
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-      - "3306:3306"
+      - "${MYSQL_PORT}:3306"
     networks:
       - genai-network
     healthcheck:
@@ -18,16 +18,16 @@ services:
       timeout: 5s
 
   frontend:
-    build: ./ECommerceFrontend
+    build: ${FRONTEND_PATH}
     ports:
-      - "4200:80"
+      - "${FRONTEND_PORT}:80"
     restart: always
 
   dashboard:
-    build: ./ECommerceDashboard
-    container_name: ecommerce-dashboard
+    build: ${DASHBOARD_PATH}
+    container_name: ${DASHBOARD_CONTAINER}
     ports:
-      - "4300:80"  # Dashboard accessible on port 4300
+      - "${DASHBOARD_PORT}:80"
     restart: always
     depends_on:
       - backend
@@ -35,18 +35,18 @@ services:
       - genai-network
 
   backend:
-    build: ./ECommerceBackend
+    build: ${BACKEND_PATH}
     ports:
-      - "5010:5010"
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
     depends_on:
       mysql:
         condition: service_healthy
     networks:
       - genai-network
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ECommerceJar?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: 331988
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
 networks:
   genai-network:
