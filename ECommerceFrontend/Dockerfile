@@ -1,17 +1,20 @@
-# Step 1: Use Nginx to serve the pre-built Angular frontend (SSR optional)
+# Use Nginx to serve the pre-built Angular frontend (SSR optional)
 FROM nginx:alpine
 
 # Set working directory to Nginx's root directory
 WORKDIR /usr/share/nginx/html
 
-COPY dist/ECommerceFrontend/browser ./
+# Accept build-time ARG for folder name
+ARG FOLDER_NAME
 
-# Copy custom Nginx config for Angular routing
+# Copy SSR output (browser build only)
+COPY dist/${FOLDER_NAME}/browser ./ 
+
+# Copy custom Nginx config
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-
-# Expose port 80 for web traffic
+# Expose port 80
 EXPOSE 80
 
-# Start Nginx in foreground
+# Start Nginx
 CMD ["nginx", "-g", "daemon off;"]

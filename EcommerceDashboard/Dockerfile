@@ -1,13 +1,16 @@
-# Use Nginx as the base image
+# Use Nginx to serve a non-SSR Angular dashboard
 FROM nginx:alpine
 
-# Create folder if needed
-RUN mkdir -p /usr/share/nginx/html/dashboard
+# Accept build-time folder name
+ARG FOLDER_NAME
 
-# ✅ Copy Angular build to /dashboard
-COPY dist/EcommerceDashboard/ /usr/share/nginx/html/
+# Create folder (optional safeguard)
+RUN mkdir -p /usr/share/nginx/html
 
-# Copy Nginx config
+# Copy normal Angular build output
+COPY dist/${FOLDER_NAME}/ /usr/share/nginx/html/
+
+# Copy Nginx routing config
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
