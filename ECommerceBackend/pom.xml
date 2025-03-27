@@ -144,10 +144,10 @@
                 </goals>
                 <configuration>
                     <mainClass>net.sourceforge.plantuml.Run</mainClass>
-                    <classpathScope>test</classpathScope>
+                    <classpathScope>target</classpathScope>
                     <arguments>
                         <argument>-tpng</argument>
-                        <argument>target/diagrams</argument>
+                        <argument>target</argument>
                     </arguments>
                 </configuration>
             </execution>
