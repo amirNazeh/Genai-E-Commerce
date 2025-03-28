@@ -104,18 +104,6 @@
 			<version>2.5.0</version>
 		</dependency>
 
-		<dependency>
-			<groupId>com.tngtech.archunit</groupId>
-			<artifactId>archunit-junit5</artifactId>
-			<version>1.1.0</version>
-			<scope>test</scope>
-		</dependency>
-
-		<dependency>
-			<groupId>net.sourceforge.plantuml</groupId>
-			<artifactId>plantuml</artifactId>
-			<version>1.2024.3</version> <!-- Use latest stable version -->
-		</dependency>
 
 
 	</dependencies>
@@ -123,38 +111,12 @@
 
 	<build>
 		<finalName>ECommerceBackend</finalName>
-		<plugins>
-    <!-- Spring Boot Plugin -->
-    <plugin>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-maven-plugin</artifactId>
-    </plugin>
-
-    <!-- PlantUML Execution Plugin -->
-<plugin>
-    <groupId>org.codehaus.mojo</groupId>
-    <artifactId>exec-maven-plugin</artifactId>
-    <version>3.1.0</version>
-    <executions>
-        <execution>
-            <id>generate-plantuml-images</id>
-            <phase>verify</phase>
-            <goals>
-                <goal>java</goal>
-            </goals>
-            <configuration>
-                <mainClass>net.sourceforge.plantuml.Run</mainClass>
-                <classpathScope>test</classpathScope>
-                <arguments>
-                    <argument>-tpng</argument>
-                    <argument>target</argument>
-                </arguments>
-            </configuration>
-        </execution>
-    </executions>
-</plugin>
-
-
+		<plugins>		
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>				
+		</plugins>
 	</build>
 
 </project>
