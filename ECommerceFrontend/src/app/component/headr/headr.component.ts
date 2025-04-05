@@ -23,7 +23,10 @@ export class HeadrComponent {
       this.cartItemCount = count.length;
     });
   }
-  tabs = [{ name: 'home', route: '/' }];
+  tabs = [
+    { name: 'Home', route: '/' },
+    { name: 'Profile', route: '/profile' },
+  ];
   ngAfterViewInit() {
     this.tabItem.forEach((link: any) => {
       link.nativeElement.addEventListener('click', () => {

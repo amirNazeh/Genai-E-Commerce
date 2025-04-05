@@ -22,16 +22,20 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { CartComponent } from './pages/cart/cart.component';
 import { HeadrComponent } from './component/headr/headr.component';
 import { FooterComponent } from './component/footer/footer.component';
-import { HeroComponent } from './pages/product-list/component/hero/hero.component';
 import { BadgeModule } from 'primeng/badge';
 import { DialogModule } from 'primeng/dialog';
-import { QuickViewComponent } from './pages/product-list/component/quick-view/quick-view.component';
-import { CategoriesComponent } from './pages/product-list/component/categories/categories.component';
-import { ProductCardComponent } from './pages/product-list/component/product-card/product-card.component';
-import { BannerComponent } from './pages/product-list/component/banner/banner.component';
-import { CaruselProductsComponent } from './pages/product-list/component/carusel-products/carusel-products.component';
-import { MultiImagesWithTextComponent } from './pages/product-list/component/multi-images-with-text/multi-images-with-text.component';
-import { TabsComponent } from './pages/product-list/component/tabs/tabs.component';
+import { HomeComponent } from './pages/home/home.component';
+import { BannerComponent } from './pages/home/component/banner/banner.component';
+import { CaruselProductsComponent } from './pages/home/component/carusel-products/carusel-products.component';
+import { CategoriesComponent } from './pages/home/component/categories/categories.component';
+import { HeroComponent } from './pages/home/component/hero/hero.component';
+import { MultiImagesWithTextComponent } from './pages/home/component/multi-images-with-text/multi-images-with-text.component';
+import { ProductCardComponent } from './pages/home/component/product-card/product-card.component';
+import { QuickViewComponent } from './pages/home/component/quick-view/quick-view.component';
+import { TabsComponent } from './pages/home/component/tabs/tabs.component';
+import { FilterbarComponent } from './pages/product-list/components/filterbar/filterbar.component';
+import { CheckboxModule } from 'primeng/checkbox';
+import { SliderModule } from 'primeng/slider';
 
 @NgModule({
   declarations: [
@@ -49,6 +53,8 @@ import { TabsComponent } from './pages/product-list/component/tabs/tabs.componen
     CaruselProductsComponent,
     MultiImagesWithTextComponent,
     TabsComponent,
+    HomeComponent,
+    FilterbarComponent,
   ],
   imports: [
     BrowserModule,
@@ -64,6 +70,8 @@ import { TabsComponent } from './pages/product-list/component/tabs/tabs.componen
     BrowserAnimationsModule,
     SweetAlert2Module.forRoot(),
     DialogModule,
+    CheckboxModule,
+    SliderModule,
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: IntercptorService, multi: true },

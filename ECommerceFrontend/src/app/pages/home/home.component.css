@@ -1,0 +1,48 @@
+.card {
+  background-color: var(--white-coler) !important;
+  box-shadow: 0px 5px 8px 0px #0a376e1a;
+  border: none;
+
+  background: white;
+
+  transition: opacity 0.3s ease-in-out;
+  position: relative;
+}
+/*img {
+  aspect-ratio: 1/1;
+} */
+.card-body:hover + .card {
+  border: 1px solid #d9c3c3 !important;
+}
+.image-container {
+  position: relative;
+}
+.product-image {
+  aspect-ratio: 1/1;
+}
+
+.hover-container {
+  position: absolute;
+  bottom: 0;
+  /* top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 100%; */
+
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease-in-out;
+}
+.hover-container i {
+  font-size: 50px;
+  color: white;
+}
+
+.card:hover .hover-container {
+  background-color: #80808087;
+  opacity: 1;
+}

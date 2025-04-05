@@ -1,0 +1,23 @@
+.sidebar {
+  padding: 35px;
+  background: white;
+  height: 100%;
+}
+.filter-group {
+  margin-bottom: 20px;
+}
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+p-checkbox,
+p-slider,
+p-rating {
+  display: block;
+  margin-bottom: 5px;
+}

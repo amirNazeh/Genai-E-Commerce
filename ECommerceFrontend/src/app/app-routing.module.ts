@@ -3,17 +3,23 @@ import { RouterModule, Routes } from '@angular/router';
 import { ProductDetailsComponent } from './pages/product-details/product-details.component';
 import { ProductListComponent } from './pages/product-list/product-list.component';
 import { CartComponent } from './pages/cart/cart.component';
+import { HomeComponent } from './pages/home/home.component';
+import { ProfileComponent } from './pages/profile/profile.component';
 
 const routes: Routes = [
-  { path: '', component: ProductListComponent },
+  { path: '', component: HomeComponent },
+  { path: 'product-list', component: ProductListComponent },
   { path: 'productDetails/:id/:variantId', component: ProductDetailsComponent },
   { path: 'cart', component: CartComponent },
+  { path: 'profile', component: ProfileComponent },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, {
-    initialNavigation: 'enabledBlocking'
-})],
+  imports: [
+    RouterModule.forRoot(routes, {
+      initialNavigation: 'enabledBlocking',
+    }),
+  ],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

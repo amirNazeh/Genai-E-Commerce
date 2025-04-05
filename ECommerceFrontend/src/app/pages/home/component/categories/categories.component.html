@@ -7,7 +7,7 @@
   [autoplayInterval]="3000"
 >
   <ng-template pTemplate="item" let-category>
-    <div class="category-card">
+    <div class="category-card" routerLink="/product-list">
       <img
         [src]="getFullImageUrl( category.imageUrl)"
         [alt]="category.name"

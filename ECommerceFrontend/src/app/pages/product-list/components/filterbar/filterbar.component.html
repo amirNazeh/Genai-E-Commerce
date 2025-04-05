@@ -1,0 +1,37 @@
+<aside class="sidebar">
+  <h3>Filter Results</h3>
+
+  <!-- Filter by Size -->
+  <div class="filter-group">
+    <h4>Size</h4>
+    <div class="d-flex flex-wrap gap-2">
+      <p-checkbox name="size" value="S" label="S"></p-checkbox>
+      <p-checkbox name="size" value="M" label="M"></p-checkbox>
+      <p-checkbox name="size" value="L" label="L"></p-checkbox>
+      <p-checkbox name="size" value="XL" label="XL"></p-checkbox>
+    </div>
+  </div>
+
+  <!-- Filter by Color -->
+  <div class="filter-group">
+    <h4>Color</h4>
+    <div class="d-flex flex-wrap gap-2">
+      <p-checkbox name="color" value="red" label="Red"></p-checkbox>
+      <p-checkbox name="color" value="blue" label="Blue"></p-checkbox>
+      <p-checkbox name="color" value="green" label="Green"></p-checkbox>
+      <p-checkbox name="color" value="black" label="Black"></p-checkbox>
+    </div>
+  </div>
+
+  <!-- Filter by Price -->
+  <div class="filter-group">
+    <h4>Price</h4>
+    <p-slider [min]="0" [max]="1000"></p-slider>
+  </div>
+
+  <!-- Filter by Rating -->
+  <div class="filter-group">
+    <h4>Rating</h4>
+    <p-rating [cancel]="false"></p-rating>
+  </div>
+</aside>
