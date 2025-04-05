@@ -1,4 +1,4 @@
-# Use OpenJDK 19 as the base image (was OpenJDK 17)
+# Use OpenJDK 19 as the base image 
 FROM openjdk:19
 
 # Set the working directory inside the container
