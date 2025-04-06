@@ -1,49 +1,30 @@
-.menu {
-  gap: 10px;
-  color: white;
-  font-weight: bold;
-  position: fixed;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  top: 0;
-  align-items: center;
-  padding: 20px;
+.menubar-custom ::ng-deep .p-menubar {
   background-color: black !important;
   box-shadow: 0px 10px 90px -6px #0a376e1a;
-  right: 0;
-  left: 0;
+  border-radius: 0;
+  padding-block: 15px;
+  z-index: 50000;
+  position: relative;
+
+  border: none;
 }
-li {
-  list-style-type: none;
-}
-.tabs {
-  display: flex;
-  gap: 20px;
-  align-items: center;
+.menubar-custom ::ng-deep ul {
   margin: 0;
 }
-.tab-item {
-  position: relative;
-  color: #ffffff;
-
+.menubar-custom ::ng-deep .p-menuitem-link {
   font-size: 1.2rem;
   font-weight: 400;
-  cursor: pointer;
+  position: relative;
   text-decoration: none;
 }
 
-.tab-item.active,
-.tab-item:hover {
-  font-weight: 500;
-}
-.tab-item::before {
+.menubar-custom ::ng-deep .p-menuitem-link::before {
   content: "";
   position: absolute;
   width: 0%;
   height: 4px;
-  bottom: -8px;
-  left: 0;
+  bottom: 0px;
+  inset-inline-start: 15px;
   background: linear-gradient(
     95deg,
     var(--primary-color) 0%,
@@ -51,48 +32,48 @@ li {
   );
   transition: width 0.3s ease-in-out;
 }
-.tab-item:hover::before,
-.tab-item.active::before {
+
+.menubar-custom ::ng-deep .p-menuitem-link:hover::before,
+.menubar-custom ::ng-deep .p-menuitem-link-active::before {
   width: 85%;
 }
-.menu-icon {
-  font-size: 2.5rem;
-  color: #ffffff;
-  cursor: pointer;
-}
-.close-icon {
-  width: fit-content;
+.menubar-custom ::ng-deep .p-menuitem-text,
+::ng-deep .p-menuitem-icon,
+::ng-deep .p-submenu-icon {
   color: white;
-  cursor: pointer;
 }
-@media (max-width: 576px) {
-  .menu {
-    padding: 5px 10px;
-  }
-  .tabs {
-    display: block;
-    text-align: center;
-    width: 100%;
-    position: fixed;
-    z-index: 1000;
-    background: black;
-    left: 0;
-    top: 20px;
-    bottom: 0;
 
-    opacity: 0;
+::ng-deep .p-menuitem-content {
+  position: relative;
+  background: none;
+}
 
-    transform: translateY(100%);
+.menubar-custom ::ng-deep .p-submenu-list,
+::ng-deep .p-menubar-root-list {
+  background: black;
+  margin: 0;
+  padding: 0;
+}
+.menubar-custom ::ng-deep .pi-shopping-cart {
+  font-size: 1.3rem;
+}
+.menubar-custom ::ng-deep .pi-shopping-cart {
+  font-size: 1.5rem;
+  position: relative;
+}
 
-    transition: transform 0.5s ease-out;
-    padding-inline: 15px;
-  }
-  .tabs.show {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  li {
-    margin-top: 15px;
-  }
+.menubar-custom ::ng-deep .p-menuitem-badge.custom-badge {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 30px;
+  background-color: blue;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
 }

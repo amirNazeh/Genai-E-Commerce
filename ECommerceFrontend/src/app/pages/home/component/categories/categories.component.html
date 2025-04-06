@@ -7,11 +7,12 @@
   [autoplayInterval]="3000"
 >
   <ng-template pTemplate="item" let-category>
-    <div class="category-card" routerLink="/product-list">
-      <img
-        [src]="getFullImageUrl( category.imageUrl)"
-        [alt]="category.name"
-      />
+    <div
+      class="category-card"
+      routerLink="/product-list"
+      [queryParams]="{ category: category.name }"
+    >
+      <img [src]="getFullImageUrl(category.imageUrl)" [alt]="category.name" />
       <h3>{{ category.name }}</h3>
     </div>
   </ng-template>

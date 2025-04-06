@@ -27,8 +27,6 @@ export class QuickViewComponent {
     private imageService: ImageService
   ) {}
   ngOnInit() {
-    console.log(this.product);
-
     this.getAllCartItem();
   }
   ngOnChanges(changes: SimpleChanges) {

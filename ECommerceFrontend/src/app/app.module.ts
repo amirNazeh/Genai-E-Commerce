@@ -8,11 +8,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { GalleriaModule } from 'primeng/galleria';
 import { RatingModule } from 'primeng/rating';
 import { CarouselModule } from 'primeng/carousel';
-import {
-  HTTP_INTERCEPTORS,
-  HttpClient,
-  HttpClientModule,
-} from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -36,7 +32,12 @@ import { TabsComponent } from './pages/home/component/tabs/tabs.component';
 import { FilterbarComponent } from './pages/product-list/components/filterbar/filterbar.component';
 import { CheckboxModule } from 'primeng/checkbox';
 import { SliderModule } from 'primeng/slider';
-
+import { MenubarModule } from 'primeng/menubar';
+import { MegaMenuModule } from 'primeng/megamenu';
+import {
+  NgxGoogleAnalyticsModule,
+  NgxGoogleAnalyticsRouterModule,
+} from 'ngx-google-analytics';
 @NgModule({
   declarations: [
     AppComponent,
@@ -72,6 +73,10 @@ import { SliderModule } from 'primeng/slider';
     DialogModule,
     CheckboxModule,
     SliderModule,
+    MenubarModule,
+    MegaMenuModule,
+    NgxGoogleAnalyticsModule.forRoot('G-4QHYZ5P882'),
+    NgxGoogleAnalyticsRouterModule.forRoot(),
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: IntercptorService, multi: true },

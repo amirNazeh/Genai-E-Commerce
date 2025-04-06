@@ -23,6 +23,29 @@
     </div>
   </div>
 
+  <!-- Filter by Categories -->
+  <div class="filter-group category-tags">
+    <h4>Categories</h4>
+    <div class="d-flex flex-wrap gap-2">
+      <p-checkbox
+        *ngFor="let category of categoryList"
+        [value]="category.name"
+        [label]="category.name"
+      ></p-checkbox>
+    </div>
+  </div>
+
+  <!-- Filter by Tags -->
+  <div class="filter-group category-tags">
+    <h4>Tags</h4>
+    <div class="d-flex flex-wrap gap-2">
+      <p-checkbox
+        *ngFor="let tag of tagList"
+        [value]="tag.name"
+        [label]="tag.name"
+      ></p-checkbox>
+    </div>
+  </div>
   <!-- Filter by Price -->
   <div class="filter-group">
     <h4>Price</h4>
