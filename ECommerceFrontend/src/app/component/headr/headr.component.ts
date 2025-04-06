@@ -1,10 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  QueryList,
-  ViewChild,
-  ViewChildren,
-} from '@angular/core';
+import { Component } from '@angular/core';
 import { MenuItem } from 'primeng/api/menuitem';
 import { CartService } from 'src/app/service/cart.service';
 import { CategoryService } from 'src/app/service/category.service';
@@ -27,20 +21,48 @@ export class HeadrComponent {
     });
     this.getCategory();
   }
-
+  ngOnInit(): void {
+    // Initialize menu items after component loads
+    this.menuItems = [
+      {
+        label: 'Home',
+        routerLink: '/',
+        routerLinkActiveOptions: { exact: true },
+      },
+      {
+        label: 'Profile',
+        routerLink: '/profile',
+      },
+      {
+        label: 'Categories',
+        items: this.categoryList.map((category: any) => ({
+          label: category.name,
+          routerLink: '/product-list',
+          queryParams: { category: category.name },
+        })),
+      },
+      {
+        label: 'Cart',
+        icon: 'pi pi-shopping-cart',
+        routerLink: '/cart',
+        badge: this.cartItemCount.toString(),
+        badgeStyleClass: 'custom-badge',
+      },
+    ];
+  }
   getCategory() {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
         console.log(response);
         this.categoryList = response;
-        this.buildMenu();
+        this.updateMenuItems();
       },
       error: (err) => {
         console.log(err);
       },
     });
   }
-  buildMenu() {
+  updateMenuItems() {
     this.menuItems = [
       {
         label: 'Home',
