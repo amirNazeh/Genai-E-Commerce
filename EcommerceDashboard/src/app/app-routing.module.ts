@@ -5,6 +5,8 @@ import { ProductTableComponent } from './pages/product-table/product-table.compo
 import { ShippingComponent } from './pages/shipping/shipping.component';
 import { ShippingFormComponent } from './pages/shipping/shipping-form/shipping-form.component';
 import { CategoryComponent } from './pages/category/category.component';
+import { TagsComponent } from './pages/tags/tags.component';
+import { UsersComponent } from './pages/users/users.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'product-Table', pathMatch: 'full' },
@@ -13,9 +15,11 @@ const routes: Routes = [
 
   { path: 'product-Table', component: ProductTableComponent },
   { path: 'categories', component: CategoryComponent },
+  { path: 'tags', component: TagsComponent },
   { path: 'shipping', component: ShippingComponent },
   { path: 'shippingForm', component: ShippingFormComponent },
   { path: 'shippingForm/:id', component: ShippingFormComponent },
+  { path: 'users', component: UsersComponent },
 ];
 
 @NgModule({

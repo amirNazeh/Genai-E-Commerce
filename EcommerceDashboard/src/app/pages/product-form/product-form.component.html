@@ -125,14 +125,14 @@
             (change)="onTagChange($event)"
           />
           {{ item.name }}
-          <i class="bi bi-trash3-fill" (click)="deleteTag(item.tagId)"></i>
         </div>
       </div>
       <button
         type="button"
         class="btn btn-primary w-auto"
-        (click)="dialog.tagDialog = true"
         id="addTagButton"
+        *ngIf="tagList.length === 0"
+        routerLink="/tags"
       >
         Add Tag
       </button>
@@ -790,87 +790,6 @@
     </button>
   </div>
 </form>
-<p-dialog
-  id="categoryDialog"
-  header="Add Category"
-  [modal]="true"
-  [(visible)]="dialog.categoryDialog"
-  [style]="{ width: '25rem' }"
-  [closable]="false"
->
-  <ng-template pTemplate="header">
-    <div class="d-flex justify-content-between w-100">
-      <h3>Add Category</h3>
-      <button
-        id="closeCategoryDialog"
-        class="p-dialog-header-icon p-link m-0"
-        (click)="dialog.categoryDialog = false"
-      >
-        <i class="pi pi-times"></i>
-      </button>
-    </div>
-  </ng-template>
-  <form #categoryForm="ngForm" (ngSubmit)="addCategory(categoryForm)">
-    <label>Catergory Name</label>
-    <input
-      id="enterCategoryNameField"
-      placeholder=" enter category name"
-      name="name"
-      ngModel
-      pattern=".*[a-zA-Z]+.*"
-      required
-    />
-    <button
-      type="submit"
-      class="btn btn-primary"
-      [disabled]="categoryForm.invalid"
-      id="categoryDialogAddButton"
-    >
-      Add
-    </button>
-  </form>
-</p-dialog>
-
-<p-dialog
-  id="tagDialog"
-  [modal]="true"
-  [(visible)]="dialog.tagDialog"
-  [style]="{ width: '25rem' }"
-  [closable]="false"
->
-  <ng-template pTemplate="header">
-    <div class="d-flex justify-content-between w-100">
-      <h3>Add Tag</h3>
-      <button
-        id="closeTagDialog"
-        class="p-dialog-header-icon p-link m-0"
-        (click)="dialog.tagDialog = false"
-      >
-        <i class="pi pi-times"></i>
-      </button>
-    </div>
-  </ng-template>
-  <form #tagForm="ngForm" (ngSubmit)="addTag(tagForm)">
-    <label>Tag Name</label>
-    <input
-      id="enterTagNameField"
-      placeholder=" enter tag name"
-      pattern=".*[a-zA-Z]+.*"
-      name="name"
-      ngModel
-      required
-    />
-
-    <button
-      type="submit"
-      class="btn btn-primary"
-      id="tagDialogAddButton"
-      [disabled]="tagForm.invalid"
-    >
-      Add
-    </button>
-  </form>
-</p-dialog>
 
 <p-dialog
   id="shippingDialog"

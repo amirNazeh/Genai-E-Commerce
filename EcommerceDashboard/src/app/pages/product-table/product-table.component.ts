@@ -11,7 +11,7 @@ import { deleteDialog } from 'src/app/shared/dialog';
   styleUrls: ['./product-table.component.css'],
 })
 export class ProductTableComponent {
-  AllProduct: any[] = [];
+  AllProduct: any = null;
   filteredProducts: any[] = [];
   categoryList: any[] = [];
   tagList: any[] = [];
@@ -24,7 +24,7 @@ export class ProductTableComponent {
     private categoryService: CategoryService,
     private tagService: TagService,
     private productService: ProductService,
-    private imageService:ImageService
+    private imageService: ImageService
   ) {
     this.getCategory();
     this.getTag();
@@ -32,14 +32,15 @@ export class ProductTableComponent {
   }
 
   getFullImageUrl(relativeUrl: string): string {
-    return this.imageService.getImagePath(relativeUrl)
+    return this.imageService.getImagePath(relativeUrl);
   }
-  
+
   getCategory() {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
         this.categoryList = response;
       },
+
       error: (err: any) => {
         console.log(err);
       },
@@ -58,7 +59,6 @@ export class ProductTableComponent {
   getProduct() {
     this.productService.getAllProduct().subscribe({
       next: (response: any) => {
-        console.log(response);
         this.AllProduct = response;
         this.filteredProducts = response;
       },
@@ -76,7 +76,7 @@ export class ProductTableComponent {
     ) {
       this.filteredProducts = this.AllProduct;
     } else {
-      this.filteredProducts = this.AllProduct.filter((product) => {
+      this.filteredProducts = this.AllProduct.filter((product: any) => {
         const matchesCategory =
           this.selectedCategory.length === 0 ||
           product.categories.some((category: any) =>

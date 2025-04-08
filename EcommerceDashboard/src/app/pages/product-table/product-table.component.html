@@ -1,55 +1,71 @@
 <div>
   <h1 class="text-center">Product Table</h1>
-  <div class="d-flex justify-content-between mb-2">
-    <div>
-      <label>Filters: </label>
-      <p-multiSelect
-        [options]="categoryList"
-        [(ngModel)]="selectedCategory"
-        optionLabel="name"
-        placeholder="Select Category "
-        class="mx-2"
-        (onChange)="onFilterChange()"
-      />
-
-      <p-multiSelect
-        [options]="tagList"
-        [(ngModel)]="selectedTags"
-        optionLabel="name"
-        placeholder="Select Tags"
-        (onChange)="onFilterChange()"
-      />
-
-      <input
-        [(ngModel)]="searchedName"
-        placeholder="search by name"
-        (ngModelChange)="onFilterChange()"
-        class="mx-2"
-      />
-    </div>
-    <button routerLink="/product-From" class="btn btn-primary">
-      Add Product
-    </button>
-  </div>
-  <h1 class="text-center mt-5" *ngIf="filteredProducts.length === 0">
+  <button routerLink="/product-From" class="btn btn-primary my-4">
+    Add Product
+  </button>
+  <h1 class="text-center mt-5" *ngIf="AllProduct && AllProduct.length === 0">
     No Product Yet
   </h1>
   <p-table
     [value]="filteredProducts"
+    dataKey="productId"
     [tableStyle]="{ 'min-width': '50rem' }"
-    *ngIf="filteredProducts.length > 0"
+    *ngIf="AllProduct.length > 0"
   >
     <ng-template pTemplate="header">
       <tr>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Categories</th>
-        <th>Tags</th>
+        <th pSortableColumn="name">Name <p-sortIcon field="name" /></th>
+        <th pSortableColumn="description">
+          Description <p-sortIcon field="description" />
+        </th>
+        <th pSortableColumn="categoriesName">Categories</th>
+        <th pSortableColumn="tagsName">Tags</th>
         <th>Image</th>
-        <!-- New column for the image -->
         <th>Control</th>
       </tr>
+      <tr>
+        <th>
+          <p-columnFilter
+            type="text"
+            field="name"
+            [showClearButton]="false"
+            matchMode="contains"
+          />
+        </th>
+        <th>
+          <p-columnFilter
+            type="text"
+            field="description"
+            [showClearButton]="false"
+            matchMode="contains"
+          />
+        </th>
+
+        <th>
+          <p-multiSelect
+            [options]="categoryList"
+            [(ngModel)]="selectedCategory"
+            optionLabel="name"
+            placeholder="Filter Categories"
+            class="mx-2"
+            (onChange)="onFilterChange()"
+          />
+        </th>
+
+        <th>
+          <p-multiSelect
+            [options]="tagList"
+            [(ngModel)]="selectedTags"
+            optionLabel="name"
+            placeholder="Select Tags"
+            (onChange)="onFilterChange()"
+          />
+        </th>
+        <th></th>
+        <th></th>
+      </tr>
     </ng-template>
+
     <ng-template pTemplate="body" let-product let-i="index">
       <tr>
         <td>{{ product.name }}</td>
@@ -85,6 +101,14 @@
           >
             <i class="bi bi-trash-fill"></i> Delete
           </button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center py-4">
+          <div class="alert alert-warning">No Product Match</div>
         </td>
       </tr>
     </ng-template>
