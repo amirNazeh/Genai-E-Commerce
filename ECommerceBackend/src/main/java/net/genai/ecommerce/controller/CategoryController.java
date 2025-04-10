@@ -3,6 +3,7 @@ package net.genai.ecommerce.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/ecommerce")
@@ -67,5 +70,14 @@ public class CategoryController {
                     .body(new ErrorResponse("Category with ID " + category.getCategoryId() + " not found."));
         }
         return ResponseEntity.ok(new OkResponse("the Category is deleted"));
+    }
+    @PatchMapping("/editCategory/{categoryId}")
+    public ResponseEntity<?> editCategory(@PathVariable UUID categoryId, @RequestBody Category updateCategory){
+     Category category = categoryService.editCategory(categoryId, updateCategory);
+        if (category!= null) {
+            return ResponseEntity.ok(category);
+        } else {
+            return ResponseEntity.status(404).body("Category not found");
+        }
     }
 }

@@ -3,6 +3,7 @@ package net.genai.ecommerce.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/ecommerce")
@@ -58,4 +61,13 @@ public class TagController {
 
     }
 
+    @PatchMapping("/editTag/{tagId}")
+    public ResponseEntity<?> editTag(@PathVariable UUID tagId, @RequestBody Tag updateTag){
+     Tag tag = tagService.editTag(tagId, updateTag);
+        if (tag!= null) {
+            return ResponseEntity.ok(tag);
+        } else {
+            return ResponseEntity.status(404).body("Tag not found");
+        }
+    }
 }
