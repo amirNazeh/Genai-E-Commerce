@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { CategoryService } from 'src/app/service/category.service';
 import { ImageService } from 'src/app/service/image.service';
-import { deleteDialog } from 'src/app/shared/dialog';
+import { deleteDialog, saveChangeDialog } from 'src/app/shared/dialog';
 
 @Component({
   selector: 'app-category',
@@ -16,6 +16,7 @@ export class CategoryComponent {
   selectedFile!: '';
   selectedImage: string = '';
   categoryList: any = [];
+  selectedCategoryItem: any = { name: '', imageUrl: '' };
   constructor(
     private categoryService: CategoryService,
     private imageService: ImageService
@@ -26,7 +27,6 @@ export class CategoryComponent {
     return this.imageService.getImagePath(relativeUrl);
   }
   handleImage(e: any) {
-    console.log(e);
     this.selectedFile = e.target.files[0];
     this.selectedImage = URL.createObjectURL(e.target.files[0]);
   }
@@ -61,6 +61,48 @@ export class CategoryComponent {
     });
   }
 
+  updateCategory() {
+    const formData = new FormData();
+    console.log(this.selectedCategoryItem.name);
+    formData.append('name', this.selectedCategoryItem.name);
+
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile);
+    }
+
+    this.dialog.categoryDialog = false;
+    saveChangeDialog().then((result) => {
+      if (result.isConfirmed) {
+        this.categoryService
+          .updateCategory(formData, this.selectedCategoryItem.categoryId)
+          .subscribe({
+            next: () => {
+              this.dialog.categoryDialog = false;
+
+              this.selectedFile = '';
+              this.selectedImage = '';
+              this.getCategory();
+            },
+            error: () => {},
+          });
+      }
+    });
+    this.resetDialog();
+  }
+  openEditDialog(category: any) {
+    console.log(category);
+    this.dialog.categoryDialog = true;
+    this.selectedCategoryItem = { ...category };
+  }
+  resetDialog() {
+    this.dialog.categoryDialog = false;
+    this.selectedCategoryItem = { name: '', imageUrl: '' };
+  }
+  submit(form: any) {
+    if (this.selectedCategoryItem?.categoryId) {
+      this.updateCategory();
+    } else this.addCategory(form);
+  }
   deleteCategory(id: any) {
     deleteDialog().then((result) => {
       if (result.isConfirmed) {
