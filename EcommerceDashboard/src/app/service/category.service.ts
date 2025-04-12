@@ -20,6 +20,7 @@ export class CategoryService {
     return this.http.post(`${this.apiUrl}/addcategory2`, data);
   }
   updateCategory(data: any, id: any): Observable<any> {
+    console.log(id);
     console.log(data);
     return this.http.patch(`${this.apiUrl}/editCategory/${id}`, data);
   }

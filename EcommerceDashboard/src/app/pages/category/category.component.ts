@@ -71,26 +71,25 @@ export class CategoryComponent {
     }
 
     this.dialog.categoryDialog = false;
+    const id = this.selectedCategoryItem.categoryId;
+
     saveChangeDialog().then((result) => {
       if (result.isConfirmed) {
-        this.categoryService
-          .updateCategory(formData, this.selectedCategoryItem.categoryId)
-          .subscribe({
-            next: () => {
-              this.dialog.categoryDialog = false;
+        this.categoryService.updateCategory(formData, id).subscribe({
+          next: () => {
+            this.dialog.categoryDialog = false;
 
-              this.selectedFile = '';
-              this.selectedImage = '';
-              this.getCategory();
-            },
-            error: () => {},
-          });
+            this.selectedFile = '';
+            this.selectedImage = '';
+            this.getCategory();
+          },
+          error: () => {},
+        });
       }
     });
     this.resetDialog();
   }
   openEditDialog(category: any) {
-    console.log(category);
     this.dialog.categoryDialog = true;
     this.selectedCategoryItem = { ...category };
   }
