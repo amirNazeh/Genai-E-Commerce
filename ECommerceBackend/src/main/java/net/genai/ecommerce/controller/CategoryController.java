@@ -72,7 +72,7 @@ public class CategoryController {
         return ResponseEntity.ok(new OkResponse("the Category is deleted"));
     }
     @PatchMapping("/editCategory/{categoryId}")
-    public ResponseEntity<?> editCategory(@PathVariable UUID categoryId, @RequestBody Category updateCategory){
+    public ResponseEntity<?> editCategory(@PathVariable UUID categoryId, @RequestBody CategoryDto updateCategory){
      Category category = categoryService.editCategory(categoryId, updateCategory);
         if (category!= null) {
             return ResponseEntity.ok(category);

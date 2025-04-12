@@ -16,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 import net.genai.ecommerce.Exception.CategoryDeletionException;
 import net.genai.ecommerce.Exception.CategoryDuplicationException;
 import net.genai.ecommerce.Exception.CategoryNotFoundException;
+import net.genai.ecommerce.dto.CategoryDto;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.repository.CategoryRepository;
 import net.genai.ecommerce.repository.ProductRepository;
@@ -80,7 +81,7 @@ public class CategoryService {
 		categoryRepository.deleteById(id);
 		return optionalCategory;
 	}
-	public  Category editCategory(UUID id,Category updateCategory){
+	public  Category editCategory(UUID id,CategoryDto updateCategory){
 		Optional<Category>  optionalCategory = categoryRepository.findById(id);
 		if (optionalCategory.isPresent()) {
             Category category = optionalCategory.get();
