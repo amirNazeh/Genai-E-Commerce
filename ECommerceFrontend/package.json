@@ -7,8 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "eslint \"src/**/*.ts\" --format stylish",
-    "build:ssr": "ng build && ng run ECommerceFrontend:server",
+    "lint": "eslint \"src/**/*.ts\" --format stylish",    
+    "build:ssr": "ng build --configuration=production && ng run ECommerceFrontend:server:production",    
     "dev:ssr": "ng run ECommerceFrontend:serve-ssr",
     "serve:ssr": "node dist/ECommerceFrontend/server/main.js",
     "prerender": "ng run ECommerceFrontend:prerender"
