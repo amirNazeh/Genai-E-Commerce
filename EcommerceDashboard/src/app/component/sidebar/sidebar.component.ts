@@ -24,6 +24,8 @@ export class SidebarComponent {
     },
     { label: 'Add Product', icon: 'pi pi-plus', route: '/product-From' },
     { label: 'Categories', icon: 'bi bi-card-checklist', route: '/categories' },
+    { label: 'Tags', icon: 'bi bi-tags', route: '/tags' },
     { label: 'Shippings', icon: 'pi pi-truck', route: '/shipping' },
+    { label: 'Users', icon: 'bi bi-people', route: '/users' },
   ];
 }

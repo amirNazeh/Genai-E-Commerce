@@ -7,9 +7,9 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import net.genai.ecommerce.Exception.CategoryDeletionException;
 import net.genai.ecommerce.Exception.TagDeletionException;
 import net.genai.ecommerce.Exception.TagDuplicationException;
+import net.genai.ecommerce.Exception.TagNotFoundException;
 import net.genai.ecommerce.model.Tag;
 import net.genai.ecommerce.repository.ProductRepository;
 import net.genai.ecommerce.repository.TagRepository;
@@ -47,5 +47,17 @@ public class TagService {
 		}
 		tagRepository.deleteById(id);
 		return optionalTag;
+	}
+	public  Tag editTag(UUID id,Tag updateTag){
+		Optional<Tag>  optionalTag = tagRepository.findById(id);
+		if (optionalTag.isPresent()) {
+            Tag tag = optionalTag.get();
+            if (tag.getName() != null) {
+                tag.setName(updateTag.getName());
+            }
+            return tagRepository.save(tag);
+        } else {
+            throw new TagNotFoundException(id);
+        }
 	}
 }

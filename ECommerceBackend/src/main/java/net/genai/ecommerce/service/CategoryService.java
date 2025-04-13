@@ -15,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import net.genai.ecommerce.Exception.CategoryDeletionException;
 import net.genai.ecommerce.Exception.CategoryDuplicationException;
+import net.genai.ecommerce.Exception.CategoryNotFoundException;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.repository.CategoryRepository;
 import net.genai.ecommerce.repository.ProductRepository;
@@ -78,5 +79,35 @@ public class CategoryService {
 		}
 		categoryRepository.deleteById(id);
 		return optionalCategory;
+	}
+	public Category editCategory(UUID categoryId, String name, MultipartFile image) {
+		Optional<Category> optionalCategory = categoryRepository.findById(categoryId);
+		
+		if (!optionalCategory.isPresent()) {
+			throw new CategoryNotFoundException(categoryId);
+		}
+		
+		Category category = optionalCategory.get();
+	
+		if (name != null && !name.isBlank()) {
+			category.setName(name);
+		}
+
+		if (image != null && !image.isEmpty()) {
+			try {
+				Path uploadPath = Paths.get(UPLOAD_DIR);
+				if (!Files.exists(uploadPath)) {
+					Files.createDirectories(uploadPath);
+				}
+				String fileName = image.getOriginalFilename();
+				Path filePath = uploadPath.resolve(fileName);
+				Files.copy(image.getInputStream(), filePath);
+				category.setImageUrl(filePath.toString());
+			} catch (IOException e) {
+				throw new RuntimeException("Failed to store image", e);
+			}
+		}
+		
+		return categoryRepository.save(category);
 	}
 }

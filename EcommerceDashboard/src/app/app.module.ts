@@ -22,6 +22,8 @@ import { SidebarModule } from 'primeng/sidebar';
 import { ShippingComponent } from './pages/shipping/shipping.component';
 import { ShippingFormComponent } from './pages/shipping/shipping-form/shipping-form.component';
 import { CategoryComponent } from './pages/category/category.component';
+import { TagsComponent } from './pages/tags/tags.component';
+import { UsersComponent } from './pages/users/users.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +34,8 @@ import { CategoryComponent } from './pages/category/category.component';
     ShippingComponent,
     ShippingFormComponent,
     CategoryComponent,
+    TagsComponent,
+    UsersComponent,
   ],
   imports: [
     BrowserModule,

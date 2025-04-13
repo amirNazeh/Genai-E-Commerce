@@ -27,3 +27,6 @@ i {
   text-decoration: none;
   font-size: large;
 }
+::ng-deep .p-multiselect-items {
+  padding: 0;
+}

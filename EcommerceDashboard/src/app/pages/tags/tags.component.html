@@ -1,0 +1,84 @@
+<div>
+  <h1 class="text-center">All Tags</h1>
+
+  <button
+    id="addTagsButton"
+    type="button"
+    class="btn btn-primary w-auto"
+    (click)="tagDialog = true"
+  >
+    Add Tag
+  </button>
+
+  <h1 class="text-center mt-5" *ngIf="tagList?.length === 0">No Tags Yet</h1>
+  <div class="d-flex flex-wrap gap-4">
+    <div
+      id="newCategory"
+      class="card mt-4 text-center p-2"
+      *ngFor="let tag of tagList"
+    >
+      <h4 class="m-3">{{ tag.name }}</h4>
+
+      <div class="d-flex gap-2 justify-content-center">
+        <button
+          id="deleteTag"
+          type="button"
+          class="btn btn-danger"
+          (click)="deleteTag(tag.tagId)"
+        >
+          <i class="bi bi-trash-fill"></i> Delete
+        </button>
+
+        <button
+          id="deleteTag"
+          type="button"
+          class="btn btn-primary"
+          (click)="openEditDialog(tag)"
+        >
+          <i class="bi bi-pencil-square"></i> Edite
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<p-dialog
+  id="tagDialog"
+  [modal]="true"
+  [(visible)]="tagDialog"
+  [style]="{ width: '25rem' }"
+  [closable]="false"
+>
+  <ng-template pTemplate="header">
+    <div class="d-flex justify-content-between w-100">
+      <h3>{{ selectedTagItem?.tagId ? "Edit Tag" : "Add Tag" }}</h3>
+      <button
+        id="closeTagDialog"
+        class="p-dialog-header-icon p-link m-0"
+        (click)="resetDialog()"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+  </ng-template>
+  <form #tagForm="ngForm" (ngSubmit)="submit(tagForm)">
+    <label>Tag Name</label>
+    <input
+      class="w-100"
+      id="enterTagNameField"
+      placeholder=" enter tag name"
+      pattern=".*[a-zA-Z]+.*"
+      name="name"
+      [(ngModel)]="selectedTagItem.name"
+      required
+    />
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      id="tagDialogAddButton"
+      [disabled]="tagForm.invalid"
+    >
+      {{ selectedTagItem?.tagId ? "Edit" : "Add" }}
+    </button>
+  </form>
+</p-dialog>

@@ -533,8 +533,8 @@ export class ProductFormComponent {
     // تحديث التحقق عند تغيير نوع الخصم
     discountTypeControl?.valueChanges.subscribe(updateValidators);
     this.productColors.controls[colorIndex]
-    .get('sizes')
-    ?.valueChanges.subscribe(updateValidators);
+      .get('sizes')
+      ?.valueChanges.subscribe(updateValidators);
     updateValidators();
 
     promotions.push(promotionGroup);
@@ -832,36 +832,6 @@ export class ProductFormComponent {
     });
   }
 
-  addCategory(data: any) {
-    console.log(data.value);
-    this.categoryService.addCategories(data.value).subscribe({
-      next: (res) => {
-        this.dialog.categoryDialog = false;
-        data.reset();
-        this.getCategory();
-      },
-      error: (error) => {
-        console.log(error);
-        this.dialog.categoryDialog = false;
-      },
-    });
-  }
-
-  deleteCategory(id: any) {
-    deleteDialog().then((result) => {
-      if (result.isConfirmed) {
-        this.categoryService.deleteCategories(id).subscribe({
-          next: () => {
-            this.getCategory();
-          },
-          error: (error) => {
-            console.log(error);
-          },
-        });
-      }
-    });
-  }
-
   getTag() {
     this.tagService.getTags().subscribe({
       next: (response) => {
@@ -871,39 +841,6 @@ export class ProductFormComponent {
       error: (err) => {
         console.log(err);
       },
-    });
-  }
-
-  addTag(data: any) {
-    console.log(data.value);
-    this.tagService.addTags(data.value).subscribe({
-      next: (res) => {
-        console.log(res);
-        this.dialog.tagDialog = false;
-        data.reset();
-
-        this.getTag();
-      },
-      error: (error) => {
-        console.log(error);
-        this.dialog.tagDialog = false;
-      },
-    });
-  }
-
-  deleteTag(id: any) {
-    deleteDialog().then((result) => {
-      if (result.isConfirmed) {
-        this.tagService.deleteTags(id).subscribe({
-          next: (res) => {
-            console.log(res);
-            this.getTag();
-          },
-          error: (error) => {
-            console.log(error);
-          },
-        });
-      }
     });
   }
 

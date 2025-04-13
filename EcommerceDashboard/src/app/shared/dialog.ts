@@ -34,5 +34,8 @@ export function saveChangeDialog() {
     showCancelButton: false,
     confirmButtonText: 'Save',
     denyButtonText: `Don't save`,
+    customClass: {
+      popup: 'update-alert',
+    },
   });
 }

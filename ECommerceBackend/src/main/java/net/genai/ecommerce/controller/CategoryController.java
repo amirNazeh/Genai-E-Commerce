@@ -3,6 +3,7 @@ package net.genai.ecommerce.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+
+import net.genai.ecommerce.Exception.CategoryNotFoundException;
 import net.genai.ecommerce.dto.CategoryDto;
 import net.genai.ecommerce.model.Category;
 import net.genai.ecommerce.response.ErrorResponse;
@@ -21,6 +24,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/ecommerce")
@@ -68,4 +73,18 @@ public class CategoryController {
         }
         return ResponseEntity.ok(new OkResponse("the Category is deleted"));
     }
+    @PatchMapping("/editCategory/{categoryId}")
+public ResponseEntity<?> editCategory(
+        @PathVariable UUID categoryId,
+        @RequestParam("name") String name,
+        @RequestParam(value = "image", required = false) MultipartFile image) {
+    try {
+        Category category = categoryService.editCategory(categoryId, name, image);
+        return ResponseEntity.ok(category);
+    } catch (CategoryNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Category not found.");
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An error occurred: " + e.getMessage());
+    }
+}
 }

@@ -16,7 +16,9 @@ export class TagService {
   addTags(data: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/addtag`, data);
   }
-
+  updateTag(data: any): Observable<any> {
+    return this.http.patch(`${this.apiUrl}/editTag/${data?.tagId}`, {name:data?.name});
+  }
   deleteTags(id: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/delete/tag`, { tagId: id });
   }
