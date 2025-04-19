@@ -5,34 +5,43 @@
       [responsiveOptions]="responsiveOptions"
       [numVisible]="5"
       class="col-12 col-md-7"
+      thumbnailsPosition="left"
+      [showThumbnailNavigators]="true"
     >
       <ng-template pTemplate="item" let-item>
-        <img
-          [src]="getFullImageUrl(item.imageUrl)"
-          class="main-image"
-        />
+        <img [src]="getFullImageUrl(item.imageUrl)" class="main-image" />
       </ng-template>
 
       <ng-template pTemplate="thumbnail" let-item>
         <div class="thumbnail-container">
-          <img
-            [src]="getFullImageUrl(item.imageUrl)"
-            class="thumbnail-img"
-          />
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div>
+        <div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div>
+        <div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div>
+        <div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
         </div>
       </ng-template>
     </p-galleria>
 
     <div class="col-12 col-md-5 px-3 mt-3 mt-md-0">
-      <h1 class="name">{{ colorItem.name }}</h1>
-      <h5 class="description">
+      <h1 class="name">{{ productItem.description }}</h1>
+      <!-- <h5 class="description">
         {{ productItem.description }}
-      </h5>
-      <p-rating
-        [ngModel]="productItem.averageRating"
-        [readonly]="true"
-        [cancel]="false"
-      />
+      </h5> -->
+      <div class="d-flex gap-2">
+        <p-rating
+          [ngModel]="productItem.averageRating"
+          [readonly]="true"
+          [cancel]="false"
+        />
+        <p>{{ productItem.averageRating }}</p>
+        <p>({{ productItem.reviews.length }}Reviews)</p>
+      </div>
       <div class="d-flex align-items-center my-2">
         <h5 class="title">price:</h5>
         <h5 class="mx-2">{{ colorItem.sizes[selectedSize].price }}EGP</h5>
@@ -65,63 +74,96 @@
           {{ size.size }}
         </div>
       </div>
-      <div class="text-center mb-4">
-        <button
-          class="btn btn-primary"
-          (click)="
-            isInCart(colorItem?.colorId)
-              ? removeFromCart(colorItem?.colorId)
-              : addToCart(colorItem?.colorId)
-          "
-        >
-          <i
-            class="bi"
-            [ngClass]="
-              isInCart(colorItem.colorId)
-                ? 'bi-bag-dash-fill'
-                : 'bi-bag-plus-fill'
-            "
-          ></i>
-          {{ isInCart(colorItem.colorId) ? "Remove From Cart" : "Add To Cart" }}
-        </button>
-      </div>
 
-      <p-accordion>
-        <p-accordionTab header="Rewiews">
-          <div
-            *ngFor="let review of productItem.reviews"
-            class="d-flex justify-content-between"
-          >
-            <div>
-              <p-rating
-                [ngModel]="review.rating"
-                [readonly]="true"
-                [cancel]="false"
-              />
-              <h6>{{ review?.review }}</h6>
+      <button
+        class="btn btn-add-to-bag"
+        (click)="
+          isInCart(colorItem?.colorId)
+            ? removeFromCart(colorItem?.colorId)
+            : addToCart(colorItem?.colorId)
+        "
+      >
+        {{ isInCart(colorItem.colorId) ? "Remove From Cart" : "Add To Cart" }}
+      </button>
+
+      <!-- Add to Favorites Button -->
+      <button class="btn btn-add-to-favorites">
+        <span class="bi bi-heart"></span> ADD TO FAVOURITES
+      </button>
+
+      <!-- Benefits Section -->
+      <div class="benefits">
+        <div class="benefit-item">
+          <span class="custom-icon bi bi-truck"></span>
+          <div class="benefit-content">
+            <div class="benefit-title">Free Shipping</div>
+            <div class="benefit-desc">
+              On all U.S. orders over $100
+              <a href="#" class="learn-more">Learn more</a>.
             </div>
-            <i
-              class="bi bi-pencil-square"
-              *ngIf="review?.user?.userId === userId"
-              (click)="setReview()"
-            ></i>
           </div>
-          <div class="card p-3">
-            <h6>Add Review</h6>
+        </div>
 
-            <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
-              <p-rating [cancel]="false" ngModel name="rating"></p-rating>
-              <input
-                class="w-100"
-                placeholder="comment"
-                ngModel
-                name="review"
-              />
-              <button class="btn btn-primary mt-2" type="submit">Send</button>
-            </form>
+        <div class="benefit-item">
+          <span class="custom-icon bi bi-box"></span>
+          <div class="benefit-content">
+            <div class="benefit-title">Easy Returns</div>
+            <div class="benefit-desc">
+              Extended returns through January 31,
+              <a href="#" class="learn-more">Return Details</a>.
+            </div>
           </div>
-        </p-accordionTab>
-      </p-accordion>
+        </div>
+
+        <div class="benefit-item">
+          <span class="custom-icon bi bi-gift"></span>
+          <div class="benefit-content">
+            <div class="benefit-title">Send It As A Gift</div>
+            <div class="benefit-desc">
+              Add a free personalized note during checkout.
+            </div>
+          </div>
+        </div>
+
+        <p-accordion>
+          <p-accordionTab header="Rewiews">
+            <div
+              *ngFor="let review of productItem.reviews"
+              class="d-flex justify-content-between"
+            >
+              <div>
+                <p-rating
+                  [ngModel]="review.rating"
+                  [readonly]="true"
+                  [cancel]="false"
+                />
+                <h6>{{ review?.review }}</h6>
+              </div>
+              <i
+                class="bi bi-pencil-square"
+                *ngIf="review?.user?.userId === userId"
+                (click)="setReview()"
+              ></i>
+            </div>
+            <div class="card p-3">
+              <h6>Add Review</h6>
+
+              <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
+                <p-rating [cancel]="false" ngModel name="rating"></p-rating>
+                <input
+                  class="w-100"
+                  placeholder="comment"
+                  ngModel
+                  name="review"
+                />
+                <button class="btn btn-primary mt-2" type="submit">Send</button>
+              </form>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
     </div>
   </div>
+
+  <app-carusel-products [products]="filteredProducts" />
 </div>

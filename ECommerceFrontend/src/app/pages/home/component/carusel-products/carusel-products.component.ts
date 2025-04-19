@@ -8,7 +8,7 @@ import { Component, Input } from '@angular/core';
 export class CaruselProductsComponent {
   @Input() products: string[] = [];
   responsiveOptions = [
-    { breakpoint: '1200px', numVisible: 6, numScroll: 1 },
+    { breakpoint: '1200px', numVisible: 5, numScroll: 1 },
     { breakpoint: '992px', numVisible: 4, numScroll: 1 },
     { breakpoint: '768px', numVisible: 3, numScroll: 1 },
     { breakpoint: '576px', numVisible: 2, numScroll: 1 },

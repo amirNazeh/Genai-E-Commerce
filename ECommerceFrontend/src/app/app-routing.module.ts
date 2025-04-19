@@ -5,12 +5,14 @@ import { ProductListComponent } from './pages/product-list/product-list.componen
 import { CartComponent } from './pages/cart/cart.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { WishListComponent } from './pages/wish-list/wish-list.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'product-list', component: ProductListComponent },
   { path: 'productDetails/:id/:variantId', component: ProductDetailsComponent },
   { path: 'cart', component: CartComponent },
+  { path: 'wishList', component: WishListComponent },
   { path: 'profile', component: ProfileComponent },
 ];
 

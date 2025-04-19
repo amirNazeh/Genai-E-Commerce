@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { GoogleAnalyticsService } from 'ngx-google-analytics';
 import { MenuItem } from 'primeng/api/menuitem';
 import { CartService } from 'src/app/service/cart.service';
 import { CategoryService } from 'src/app/service/category.service';
@@ -14,7 +15,8 @@ export class HeadrComponent {
   menuItems: MenuItem[] = [];
   constructor(
     private cartService: CartService,
-    private categoryService: CategoryService
+    private categoryService: CategoryService,
+    private gaService: GoogleAnalyticsService
   ) {
     this.cartService.cartCount$.subscribe((count) => {
       this.cartItemCount = count.length;
@@ -22,59 +24,34 @@ export class HeadrComponent {
     this.getCategory();
   }
   ngOnInit(): void {
-    // Initialize menu items after component loads
-    this.menuItems = [
-      {
-        label: 'Home',
-        routerLink: '/',
-        routerLinkActiveOptions: { exact: true },
-      },
-      {
-        label: 'Profile',
-        routerLink: '/profile',
-      },
-      {
-        label: 'Categories',
-        items: this.categoryList.map((category: any) => ({
-          label: category.name,
-          routerLink: '/product-list',
-          queryParams: { category: category.name },
-        })),
-      },
-      {
-        label: 'Cart',
-        icon: 'pi pi-shopping-cart',
-        routerLink: '/cart',
-        badge: this.cartItemCount.toString(),
-        badgeStyleClass: 'custom-badge',
-      },
-    ];
+    this.buildMenuItems();
   }
   getCategory() {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
         console.log(response);
         this.categoryList = response;
-        this.updateMenuItems();
+        this.buildMenuItems();
       },
       error: (err) => {
         console.log(err);
       },
     });
   }
-  updateMenuItems() {
+  trackClick(label: string) {
+    this.gaService.pageView(label);
+  }
+  buildMenuItems() {
     this.menuItems = [
       {
         label: 'Home',
         routerLink: '/',
         routerLinkActiveOptions: { exact: true },
+        command: () => this.trackClick('click test'),
       },
+
       {
-        label: 'Profile',
-        routerLink: '/profile',
-      },
-      {
-        label: 'Categories',
+        label: 'Shop',
         items: this.categoryList.map((category: any) => ({
           label: category.name,
           routerLink: '/product-list',
@@ -82,11 +59,24 @@ export class HeadrComponent {
         })),
       },
       {
-        label: 'Cart',
-        icon: 'pi pi-shopping-cart',
-        routerLink: '/cart',
-        badge: this.cartItemCount.toString(),
-        badgeStyleClass: 'custom-badge',
+        label: 'About',
+
+        routerLink: '/about',
+      },
+      {
+        label: 'Blog',
+
+        routerLink: '/blog',
+      },
+      {
+        label: 'Contact',
+
+        routerLink: '/contact',
+      },
+      {
+        label: 'Pages',
+
+        routerLink: '/pages',
       },
     ];
   }

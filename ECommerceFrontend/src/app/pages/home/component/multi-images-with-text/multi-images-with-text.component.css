@@ -4,18 +4,27 @@
   border-radius: 8px;
 }
 h3 {
-  font-size: 2em;
-  margin: 0.5em 0 1.6em;
   text-align: center;
-  text-transform: uppercase;
-  color: var(--secondary-color);
+  font-family: Maison Neue;
   font-weight: 700;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
   position: relative;
+  margin-block: 15px;
+}
+h3::after {
+  content: "";
+  position: absolute;
+  bottom: -0.7rem;
+  left: 50%;
+  transform: translate(-50%);
+  width: 5%;
+  height: 3px;
+  background-color: currentColor;
+  border-radius: 20px;
 }
 
-h3 span {
-  color: var(--primary-color);
-}
 .title {
   font-size: 1.2rem;
   font-weight: 700;

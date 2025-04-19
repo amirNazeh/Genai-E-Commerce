@@ -53,7 +53,7 @@ export class CartService {
       .get(`${this.apiUrl}/getproductsfromcartitem/${this.userId}`)
       .subscribe({
         next: (items: any) => {
-          this.cartItems.next(items.productVariants);
+          this.cartItems.next(items?.productVariants);
         },
         error: (err) => console.error('Error fetching cart items:', err),
       });

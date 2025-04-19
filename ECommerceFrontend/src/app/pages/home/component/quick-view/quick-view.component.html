@@ -44,7 +44,7 @@
             <div
               class="outer-circle"
               *ngFor="let color of product?.productColors"
-              (click)="changeProductColor(color.colorId)"
+              (click)="changeProductColor(color?.colorId)"
               [ngClass]="{ 'color-active': colorItem.color === color?.color }"
             >
               <div
@@ -77,13 +77,13 @@
             <i
               class="bi"
               [ngClass]="
-                isInCart(colorItem.colorId)
+                isInCart(colorItem?.colorId)
                   ? 'bi-bag-dash-fill'
                   : 'bi-bag-plus-fill'
               "
             ></i>
             {{
-              isInCart(colorItem.colorId) ? "Remove From Cart" : "Add To Cart"
+              isInCart(colorItem?.colorId) ? "Remove From Cart" : "Add To Cart"
             }}
           </button>
         </div>

@@ -1,8 +1,7 @@
 .pro {
-  padding: 10px 12px;
-  border: 1px solid #cce7d0;
-  border-radius: 25px;
+  border: 1px solid #e5e7eb;
 
+  border-radius: 20px;
   box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.02);
 
   transition: 0.2s ease;
@@ -21,23 +20,53 @@
   width: 100%;
   border-radius: 20px;
   aspect-ratio: 1/1;
+  border-radius: 20px 20px 0 0;
 }
 .pro .des {
   text-align: start;
-  padding: 12px 0;
+  padding: 12px;
 }
 .pro .des h6 {
   color: #606063;
   font-size: 15px;
+}
+.outer-circle {
+  border-radius: 50%;
+  border: 0.5px solid transparent;
+
+  width: fit-content;
+  padding: 2px;
+  margin-inline-end: 5px;
+  transition: border 0.3s ease;
+  cursor: pointer;
+}
+.inner-circle {
+  border-radius: 50%;
+  height: 16px;
+  width: 16px;
+  box-shadow: 0px 0px 9px 0px #a99292;
+}
+.outer-circle:hover,
+.color-active {
+  border: 0.5px solid black;
+}
+.pro .des h6 {
+  font-family: Maison Neue;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 2%;
+  margin-top: 5px;
 }
 .pro .des h5 {
   color: #1a1a1a;
   font-size: 18px;
 }
 .pro .des h4 {
-  font-size: 15px;
+  font-family: Maison Neue;
   font-weight: 700;
-  color: #088178;
+  font-size: 18px;
+  color: black;
 }
 .pro .icon-container {
   position: absolute;
@@ -47,16 +76,33 @@
   gap: 8px;
 }
 .icon {
-  width: 40px;
-  height: 40px;
-  line-height: 40px;
-  border-radius: 50px;
-  background-color: #e8f6ea;
-  font-weight: 500;
-  color: #088178;
-  border: 1px solid #cce7d0;
+  width: 30px;
+  height: 30px;
 
-  text-align: center;
-  font-size: 25px;
+  border-radius: 50px;
+
+  font-weight: 500;
+
+  font-size: 16px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.quick-icon {
+  border: 1px solid #000000;
+}
+.cart-icon {
+  background: #000000;
+  color: white;
+}
+.fav {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+
+  padding: 3px 8px;
+  font-size: 18px;
+  color: white;
+  background: #0000004d;
 }
