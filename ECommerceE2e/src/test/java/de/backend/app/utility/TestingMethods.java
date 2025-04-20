@@ -21,6 +21,14 @@ public class TestingMethods extends FindingElements {
 		}
 	}
 
+	public void checkTheRightImageIsDisplayed(boolean correctImage, String elementName){
+		if (!correctImage){
+			String errorMessage = String.format("Expected " + elementName + " to be changed correctly, but it doesn't happen");
+			logger.error(errorMessage);
+			throw new AssertionError(errorMessage);
+		}
+	}
+
 	public void CheckIfAddButtonIsDisabled(WebElement webElement, String elementsName){
 		if (webElement.isEnabled()){
 			String errorMessage = String.format("Expected " + elementsName + " to be disabled, but it still enabled");
@@ -56,6 +64,14 @@ public class TestingMethods extends FindingElements {
 	public void CheckIfItemIsExist(boolean isFound , String elementsName){
 		if (!isFound){
 			String errorMessage = String.format("Expected " + elementsName + " to be exist ,but was not found");
+			logger.error(errorMessage);
+			throw new AssertionError(errorMessage);
+		}
+	}
+
+	public void CheckIfCategoryIsNotExist(boolean isFound , String elementsName){
+		if (isFound){
+			String errorMessage = String.format("Expected " + elementsName + " to be not exist ,but was found");
 			logger.error(errorMessage);
 			throw new AssertionError(errorMessage);
 		}
@@ -103,6 +119,14 @@ public class TestingMethods extends FindingElements {
 	public void CheckIfNotSameText(String actualValue, String expectedValue){
 		if (actualValue.equals(expectedValue) ){
 			String errorMessage = String.format("The actual value = " + actualValue + " is the same as the expected value " + expectedValue);
+			logger.error(errorMessage);
+			throw new AssertionError(errorMessage);
+		}
+	}
+
+	public void CheckIfNewPageIsLoaded(boolean isLoaded, String pageName) {
+		if (!isLoaded) {
+			String errorMessage = String.format("The new page is not the same as the expected page " + pageName);
 			logger.error(errorMessage);
 			throw new AssertionError(errorMessage);
 		}

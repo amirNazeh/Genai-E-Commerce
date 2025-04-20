@@ -8,6 +8,7 @@
 >
   <ng-template pTemplate="item" let-category>
     <div
+      id="categoryCard"
       class="category-card"
       routerLink="/product-list"
       [queryParams]="{ category: category.name }"

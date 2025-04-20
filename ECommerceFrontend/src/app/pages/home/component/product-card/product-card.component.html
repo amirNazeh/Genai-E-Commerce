@@ -9,6 +9,7 @@
         <h5>{{ product.name }}</h5>
         <h6>{{ product.description }}</h6>
         <p-rating
+          id="rateIconButton"
           [ngModel]="product.averageRating"
           [readonly]="true"
           [cancel]="false"
@@ -18,11 +19,13 @@
     </div>
     <div class="icon-container">
       <i
+        id="eyeIconButton"
         class="pi pi-eye icon"
         (click)="openQuickView(product, color.colorId)"
       ></i>
 
       <i
+        id="cartIconButton"
         class="icon"
         [ngClass]="
           isInCart(color.colorId) ? 'bi bi-cart-dash-fill' : 'bi bi-cart-plus'
