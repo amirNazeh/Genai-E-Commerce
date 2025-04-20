@@ -38,6 +38,9 @@ import {
   NgxGoogleAnalyticsModule,
   NgxGoogleAnalyticsRouterModule,
 } from 'ngx-google-analytics';
+
+import { WishListComponent } from './pages/wish-list/wish-list.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -56,6 +59,7 @@ import {
     TabsComponent,
     HomeComponent,
     FilterbarComponent,
+    WishListComponent,
   ],
   imports: [
     BrowserModule,

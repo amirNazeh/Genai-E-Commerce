@@ -23,7 +23,6 @@ export class IntercptorService {
       setHeaders: {},
     });
 
-    // عرض شاشة التحميل
     Swal.fire({
       didOpen: () => {
         Swal.showLoading();
@@ -36,7 +35,6 @@ export class IntercptorService {
     });
 
     return next.handle(clonedRequest).pipe(
-      // التعامل مع الأخطاء
       catchError((error: HttpErrorResponse) => {
         console.log(error);
 
@@ -49,7 +47,6 @@ export class IntercptorService {
         return throwError(() => error);
       }),
 
-      // التعامل مع الاستجابة الناجحة
       tap((event) => {
         if (event instanceof HttpResponse && request.method === 'POST') {
           const responseMessage = event.body?.ok || 'Operation successful!';

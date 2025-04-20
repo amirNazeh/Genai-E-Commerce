@@ -50,11 +50,11 @@
 >
   <ng-template pTemplate="header">
     <div class="d-flex justify-content-between w-100">
-      <h3>Add Tag</h3>
+      <h3>{{ selectedTagItem?.tagId ? "Edit Tag" : "Add Tag" }}</h3>
       <button
         id="closeTagDialog"
         class="p-dialog-header-icon p-link m-0"
-        (click)="tagDialog = false; selectedTagItem = null"
+        (click)="resetDialog()"
       >
         <i class="pi pi-times"></i>
       </button>
@@ -68,7 +68,7 @@
       placeholder=" enter tag name"
       pattern=".*[a-zA-Z]+.*"
       name="name"
-      [ngModel]="selectedTagItem?.name"
+      [(ngModel)]="selectedTagItem.name"
       required
     />
 
@@ -78,7 +78,7 @@
       id="tagDialogAddButton"
       [disabled]="tagForm.invalid"
     >
-      {{ selectedTagItem ? "Update" : "Add" }}
+      {{ selectedTagItem?.tagId ? "Edit" : "Add" }}
     </button>
   </form>
 </p-dialog>

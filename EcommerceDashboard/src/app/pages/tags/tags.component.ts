@@ -10,7 +10,8 @@ import { deleteDialog, saveChangeDialog } from 'src/app/shared/dialog';
 export class TagsComponent {
   tagList: any[] = [];
   tagDialog: boolean = false;
-  selectedTagItem: any;
+  selectedTagItem: any = { name: '' };
+
   constructor(private tagService: TagService) {
     this.getTag();
   }
@@ -27,7 +28,6 @@ export class TagsComponent {
   }
 
   addTag(data: any) {
-    console.log(data.value);
     this.tagService.addTags(data.value).subscribe({
       next: (res) => {
         console.log(res);
@@ -48,7 +48,6 @@ export class TagsComponent {
       if (result.isConfirmed) {
         this.tagService.deleteTags(id).subscribe({
           next: (res) => {
-            console.log(res);
             this.getTag();
           },
           error: (error) => {
@@ -62,17 +61,28 @@ export class TagsComponent {
     this.tagDialog = false;
     saveChangeDialog().then((result) => {
       if (result.isConfirmed) {
+        this.tagService.updateTag(this.selectedTagItem).subscribe({
+          next: () => {
+            this.getTag();
+          },
+          error: (error) => {
+            console.log(error);
+          },
+        });
       }
-      this.selectedTagItem = null;
+      this.resetDialog();
     });
   }
   openEditDialog(tag: any) {
     this.tagDialog = true;
-    this.selectedTagItem = tag;
+    this.selectedTagItem = { ...tag };
   }
-
+  resetDialog() {
+    this.tagDialog = false;
+    this.selectedTagItem = { name: '' };
+  }
   submit(form: any) {
-    if (this.selectedTagItem) {
+    if (this.selectedTagItem?.tagId) {
       this.updateTag();
     } else this.addTag(form);
   }

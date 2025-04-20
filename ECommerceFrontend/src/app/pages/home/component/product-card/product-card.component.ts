@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CartService } from 'src/app/service/cart.service';
 import { ImageService } from 'src/app/service/image.service';
+import { GoogleAnalyticsService } from 'ngx-google-analytics';
 
 @Component({
   selector: 'app-product-card',
@@ -16,7 +17,8 @@ export class ProductCardComponent {
   cartList: any;
   constructor(
     private cartService: CartService,
-    private imageService: ImageService
+    private imageService: ImageService,
+    private googleAnalyticsService: GoogleAnalyticsService
   ) {
     this.getAllCartItem();
   }
@@ -32,6 +34,7 @@ export class ProductCardComponent {
     this.cartService.addCartItem(id).subscribe({
       next: (respose) => {
         console.log(respose);
+        this.googleAnalyticsService.pageView('added pro to cart');
       },
       error: (error) => {
         console.log(error);

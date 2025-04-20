@@ -22,6 +22,7 @@ export class ProductDetailsComponent {
   cartList: any;
   userId = window.localStorage.getItem('userId');
   @ViewChild('reviewForm') reviewForm!: NgForm;
+  filteredProducts: any[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -30,7 +31,7 @@ export class ProductDetailsComponent {
     private router: Router,
     private rewiew: ReviewService,
     private location: Location,
-    private imageService:ImageService
+    private imageService: ImageService
   ) {}
 
   responsiveOptions = [
@@ -59,6 +60,7 @@ export class ProductDetailsComponent {
     });
 
     this.getAllCartItem();
+    this.getAllProduct();
   }
 
   getProduct(id: any) {
@@ -91,7 +93,7 @@ export class ProductDetailsComponent {
     this.router.navigate(['productDetails', this.productId, newVariantId]);
   }
   getFullImageUrl(relativeUrl: string): string {
-    return this.imageService.getImagePath(relativeUrl)
+    return this.imageService.getImagePath(relativeUrl);
   }
   getAllCartItem() {
     this.cartService.cartCount$.subscribe((count) => {
@@ -145,6 +147,19 @@ export class ProductDetailsComponent {
       next: () => {
         data.reset();
         this.getProduct(this.productId);
+      },
+    });
+  }
+
+  getAllProduct() {
+    this.productService.getAllProduct().subscribe({
+      next: (response: any) => {
+        console.log(response);
+
+        this.filteredProducts = response;
+      },
+      error: (error) => {
+        console.log(error);
       },
     });
   }

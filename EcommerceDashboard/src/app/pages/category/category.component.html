@@ -23,7 +23,7 @@
         <img [src]="getFullImageUrl(category.imageUrl)" />
         <h4 class="m-3">{{ category.name }}</h4>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-2 justify-content-center">
         <button
           id="deleteCategory"
           type="button"
@@ -32,7 +32,12 @@
         >
           <i class="bi bi-trash-fill"></i> Delete
         </button>
-        <button id="deleteTag" type="button" class="btn btn-primary">
+        <button
+          id="deleteTag"
+          type="button"
+          class="btn btn-primary"
+          (click)="openEditDialog(category)"
+        >
           <i class="bi bi-pencil-square"></i> Edite
         </button>
       </div>
@@ -49,21 +54,35 @@
 >
   <ng-template pTemplate="header">
     <div class="d-flex justify-content-between w-100">
-      <h3>Add Category</h3>
+      <h3>
+        {{
+          selectedCategoryItem?.categoryId ? "Edit Category" : "Add Category"
+        }}
+      </h3>
       <button
         id="closeCategoryDialog"
         class="p-dialog-header-icon p-link m-0"
         (click)="dialog.categoryDialog = false"
+        (click)="resetDialog()"
       >
         <i class="pi pi-times"></i>
       </button>
     </div>
   </ng-template>
-  <form #categoryForm="ngForm" (ngSubmit)="addCategory(categoryForm)">
+  <form #categoryForm="ngForm" (ngSubmit)="submit(categoryForm)">
     <h5 class="text-center">Image</h5>
     <div class="profile-pic">
       <div>
-        <img class="" [src]="selectedImage || ''" alt="" />
+        <img
+          class=""
+          [src]="
+            selectedImage ||
+            (selectedCategoryItem?.imageUrl &&
+              getFullImageUrl(selectedCategoryItem?.imageUrl)) ||
+            ''
+          "
+          alt=""
+        />
         <div class="wrapper">
           <i class="bi bi-camera"></i>
           <input
@@ -71,7 +90,7 @@
             name="image"
             (change)="handleImage($event)"
             ngModel
-            required
+            [required]="!selectedCategoryItem.imageUrl"
           />
         </div>
       </div>
@@ -83,7 +102,7 @@
       <input
         id="nameInputField"
         name="name"
-        ngModel
+        [(ngModel)]="selectedCategoryItem.name"
         required
         pattern=".*[a-zA-Z]+.*"
       />
@@ -94,7 +113,7 @@
       class="btn btn-primary"
       [disabled]="categoryForm.invalid"
     >
-      Add
+      {{ selectedCategoryItem?.categoryId ? "Edit " : "Add" }}
     </button>
   </form>
 </p-dialog>

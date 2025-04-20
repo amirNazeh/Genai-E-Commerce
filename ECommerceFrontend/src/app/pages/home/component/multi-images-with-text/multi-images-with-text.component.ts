@@ -7,7 +7,7 @@ import { Component, Input } from '@angular/core';
 })
 export class MultiImagesWithTextComponent {
   data = {
-    title: 'Shopping Now',
+    title: 'Shop Now',
     service: [
       {
         id: 1,
@@ -16,7 +16,7 @@ export class MultiImagesWithTextComponent {
         summary:
           'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, ex',
 
-        image: './assets/banner1.png',
+        image: './assets/shop1.png',
       },
       {
         id: 1,
@@ -25,7 +25,7 @@ export class MultiImagesWithTextComponent {
         summary:
           'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, ex',
 
-        image: './assets/banner1.png',
+        image: './assets/shop2.png',
       },
       {
         id: 1,
@@ -34,7 +34,7 @@ export class MultiImagesWithTextComponent {
         summary:
           'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, ex',
 
-        image: './assets/banner1.png',
+        image: './assets/shop3.png',
       },
       {
         id: 1,
@@ -43,7 +43,7 @@ export class MultiImagesWithTextComponent {
         summary:
           'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, ex',
 
-        image: './assets/banner1.png',
+        image: './assets/shop4.png',
       },
     ],
   };

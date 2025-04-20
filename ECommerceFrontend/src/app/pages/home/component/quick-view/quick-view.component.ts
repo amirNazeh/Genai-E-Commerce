@@ -36,12 +36,12 @@ export class QuickViewComponent {
   }
   getProductColor() {
     this.selectedSize = this.selectedSize || 0;
-    this.colorItem = this.product.productColors.find(
+    this.colorItem = this.product?.productColors.find(
       (variant: any) => variant?.colorId === this.colorId
     );
 
     if (!this.colorItem) {
-      this.colorItem = this.product.colorId.find(
+      this.colorItem = this.product?.colorId.find(
         (variant: any) => variant.isMain
       );
     }

@@ -1,5 +1,4 @@
 .menubar-custom ::ng-deep .p-menubar {
-  background-color: black !important;
   box-shadow: 0px 10px 90px -6px #0a376e1a;
   border-radius: 0;
   padding-block: 15px;
@@ -7,6 +6,13 @@
   position: relative;
 
   border: none;
+  color: #737373;
+
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  text-align: center;
 }
 .menubar-custom ::ng-deep ul {
   margin: 0;
@@ -37,11 +43,6 @@
 .menubar-custom ::ng-deep .p-menuitem-link-active::before {
   width: 85%;
 }
-.menubar-custom ::ng-deep .p-menuitem-text,
-::ng-deep .p-menuitem-icon,
-::ng-deep .p-submenu-icon {
-  color: white;
-}
 
 ::ng-deep .p-menuitem-content {
   position: relative;
@@ -50,16 +51,13 @@
 
 .menubar-custom ::ng-deep .p-submenu-list,
 ::ng-deep .p-menubar-root-list {
-  background: black;
   margin: 0;
   padding: 0;
 }
-.menubar-custom ::ng-deep .pi-shopping-cart {
-  font-size: 1.3rem;
-}
-.menubar-custom ::ng-deep .pi-shopping-cart {
-  font-size: 1.5rem;
-  position: relative;
+
+.icon {
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
 .menubar-custom ::ng-deep .p-menuitem-badge.custom-badge {

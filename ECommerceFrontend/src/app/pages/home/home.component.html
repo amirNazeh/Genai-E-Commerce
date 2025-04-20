@@ -1,18 +1,11 @@
 <app-hero />
 <div id="homePageId" class="m-3">
   <app-categories id="categorySection" />
+  <app-carusel-products [products]="filteredProducts" />
   <app-banner [images]="bannerOne" />
   <app-banner [images]="bannerTwo" />
   <app-banner [images]="bannerThree" />
-  <app-carusel-products [products]="filteredProducts" />
-  <div class="row m-0 mt-3">
-    <div
-      *ngFor="let product of filteredProducts"
-      class="col-md-3 col-sm-6 col-12 p-0"
-    >
-      <app-product-card [product]="product" />
-    </div>
-  </div>
+
   <app-multi-images-with-text />
-  <app-tabs />
+  <app-banner [images]="secondBannerOne" />
 </div>

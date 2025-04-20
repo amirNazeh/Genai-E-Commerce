@@ -25,11 +25,12 @@ export class HomeComponent {
       },
     });
   }
-  bannerOne = ['../../../assets/banner1.png'];
-  bannerTwo = ['../../../assets/banner1.png', '../../../assets/banner2.png'];
+  bannerOne = ['../../../assets/banner4.png'];
+  bannerTwo = ['../../../assets/banner5.png', '../../../assets/banner6.png'];
   bannerThree = [
-    '../../../assets/banner1.png',
-    '../../../assets/banner2.png',
-    '../../../assets/banner3.png',
+    '../../../assets/banner6.png',
+    '../../../assets/banner4.png',
+    '../../../assets/banner7.png',
   ];
+  secondBannerOne = ['../../../assets/banner8.png'];
 }
