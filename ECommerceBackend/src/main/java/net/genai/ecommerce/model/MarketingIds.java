@@ -1,14 +1,12 @@
 package net.genai.ecommerce.model;
 
-import java.util.Map;
+
 import java.util.UUID;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import net.genai.ecommerce.converter.HashMapConverter;
 
 @Entity
 public class MarketingIds {
@@ -16,12 +14,16 @@ public class MarketingIds {
     @GeneratedValue
     private UUID id;
 
-     @Column(name="data", columnDefinition = "json")
-    @Convert(converter = HashMapConverter.class)
-    private Map<String, String> data;
+    private String type;
+    private String value;
 
 
     public MarketingIds() {
+    }
+
+    public MarketingIds(String type, String value){
+        this.type = type;
+        this.value = value;
     }
 
     public UUID getId() {
@@ -33,11 +35,16 @@ public class MarketingIds {
     }
 
 
-    public Map<String, String> getData() {
-        return data;
+    public String getType() {
+        return type;
     }
-
-    public void setData(Map<String, String> data) {
-        this.data = data;
+    public String getValue() {
+        return value;
+    }
+    public void setType(String type) {
+        this.type = type;
+    }
+    public void setValue(String value) {
+        this.value = value;
     }
 }
