@@ -48,4 +48,3 @@ Thumbs.db
 *.log
 /.vscode
 .vscode/settings.json
-ECommerceBackend/src/main/resources/application.properties

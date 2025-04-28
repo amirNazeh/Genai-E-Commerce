@@ -1,21 +1,20 @@
-<div class="category">
-  <p-carousel
-    [value]="categoryList"
-    [numVisible]="6"
-    [responsiveOptions]="responsiveOptions"
-    [numScroll]="1"
-    [showIndicators]="false"
-    [showNavigators]="categoryList.length > 6"
-  >
-    <ng-template pTemplate="item" let-category>
-      <div
-        class="category-card"
-        routerLink="/product-list"
-        [queryParams]="{ category: category.name }"
-      >
-        <img [src]="getFullImageUrl(category.imageUrl)" [alt]="category.name" />
-        <h3>{{ category.name }}</h3>
-      </div>
-    </ng-template>
-  </p-carousel>
-</div>
+<p-carousel
+  [value]="categoryList"
+  [numVisible]="8"
+  [responsiveOptions]="responsiveOptions"
+  [numScroll]="1"
+  [showIndicators]="false"
+  [autoplayInterval]="3000"
+>
+  <ng-template pTemplate="item" let-category>
+    <div
+      id="categoryCard"
+      class="category-card"
+      routerLink="/product-list"
+      [queryParams]="{ category: category.name }"
+    >
+      <img [src]="getFullImageUrl(category.imageUrl)" [alt]="category.name" />
+      <h3>{{ category.name }}</h3>
+    </div>
+  </ng-template>
+</p-carousel>

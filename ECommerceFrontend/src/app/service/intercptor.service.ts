@@ -54,9 +54,9 @@ export class IntercptorService {
       tap((event) => {
         if (event instanceof HttpResponse && request.method === 'POST') {
           const responseMessage = event.body?.ok || 'Operation successful!';
-          setTimeout(() => {
-            successDialog(responseMessage);
-          }, 100);
+          // setTimeout(() => {
+          //   successDialog(responseMessage);
+          // }, 100);
         }
       }),
       finalize(() => {

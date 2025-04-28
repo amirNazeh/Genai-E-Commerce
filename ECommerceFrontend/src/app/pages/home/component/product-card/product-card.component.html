@@ -19,33 +19,34 @@
         </div>
         <h6>{{ product.description }}</h6>
         <p-rating
+          id="rateIconButton"
           [ngModel]="product.averageRating"
           [readonly]="true"
           [cancel]="false"
         />
-        <div class="d-flex justify-content-between align-items-center mt-2">
-          <h4>EGP {{ color.sizes[0].price }}</h4>
-          <div class="d-flex gap-2">
-            <i
-              class="pi pi-eye icon quick-icon"
-              (click)="openQuickView(product, color.colorId)"
-            ></i>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center p-2 pt-0">
+      <h4 class="price">EGP {{ color.sizes[0].price }}</h4>
+      <div class="d-flex gap-2">
+        <i
+          id="eyeIconButton"
+          class="pi pi-eye icon quick-icon"
+          (click)="openQuickView(product, color.colorId)"
+        ></i>
 
-            <i
-              class="icon cart-icon"
-              [ngClass]="
-                isInCart(color.colorId)
-                  ? 'bi bi-cart-dash-fill'
-                  : 'bi bi-cart-plus'
-              "
-              (click)="
-                isInCart(color?.colorId)
-                  ? removeFromCart(color?.colorId)
-                  : addToCart(color?.colorId)
-              "
-            ></i>
-          </div>
-        </div>
+        <i
+          id="cartIconButton"
+          class="icon cart-icon"
+          [ngClass]="
+            isInCart(color.colorId) ? 'bi bi-cart-dash-fill' : 'bi bi-cart-plus'
+          "
+          (click)="
+            isInCart(color?.colorId)
+              ? removeFromCart(color?.colorId)
+              : addToCart(color?.colorId)
+          "
+        ></i>
       </div>
     </div>
     <i class="bi bi-heart fav"></i>
