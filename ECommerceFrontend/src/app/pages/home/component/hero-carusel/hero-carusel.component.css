@@ -1,0 +1,49 @@
+.carousel {
+  margin-top: -21px;
+}
+.carousel-inner img {
+  object-fit: cover;
+
+  height: 800px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.custom-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 60%;
+  align-content: center;
+}
+
+.custom-caption h5 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0040ff;
+  text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.custom-caption p {
+  font-size: 1.3rem;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 2px solid white;
+  transition: all 0.3s ease-in-out;
+}
+
+.carousel-indicators .active {
+  background-color: #0022ff;
+  width: 15px;
+  height: 15px;
+}

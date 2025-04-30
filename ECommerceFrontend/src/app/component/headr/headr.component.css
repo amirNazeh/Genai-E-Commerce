@@ -75,3 +75,9 @@
   font-size: 12px;
   font-weight: bold;
 }
+:host ::ng-deep .p-element {
+  margin: auto;
+}
+:host ::ng-deep .p-menubar-end {
+  margin: 0;
+}
