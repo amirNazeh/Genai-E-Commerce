@@ -13,46 +13,38 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-//import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
 
 @SuppressWarnings("removal")
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-   // @Autowired
-    //private JwtUtil jwtUtil;
 
-    //@Autowired
-    //private CustomUserDetailsService customUserDetailsService;
+    @Value("${app.cors.allowed-endpoints}")
+    private String allowedEndpoints;
 
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
 
-    @Value("${app.cors.allowed-urls}")
-    private String allowedUrls;
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        String[] originsArray = allowedOrigins.split(",");
+        String[] allowedEndpoint = allowedEndpoints.split(",");
         http
-                .cors().configurationSource(corsConfigurationSource()).and() // Apply CORS configuration
-                .csrf().disable() // Disable CSRF protection
-                .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers(originsArray).permitAll()
-                        .anyRequest().authenticated());
-               // .addFilterBefore(new JwtAuthenticationFilter(jwtUtil, customUserDetailsService, allowedOrigins),
-                 //       UsernamePasswordAuthenticationFilter.class);
+                .cors().configurationSource(corsConfigurationSource());
+        http.csrf().disable();
+
+        http.authorizeHttpRequests((requests) -> requests
+                .requestMatchers(allowedEndpoint).permitAll()
+                .anyRequest().authenticated());
 
         return http.build();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-        String[] urlsArray = allowedUrls.split(",");
+        String[] urlsArray = allowedOrigins.split(",");
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(Arrays.asList(urlsArray));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
