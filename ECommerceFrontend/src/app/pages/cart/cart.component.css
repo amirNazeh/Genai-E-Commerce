@@ -1,3 +1,62 @@
 td {
   align-content: center;
 }
+.card-body {
+  border: 1px solid #dee2e6;
+  padding: 15px;
+}
+.cart-item {
+  transition: all 0.3s ease;
+  position: relative;
+  margin-block: 10px;
+}
+
+.action-buttons {
+  display: flex;
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+}
+.action-buttons button {
+  padding: 0 5px;
+
+  font-size: 1.1rem;
+}
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 0;
+  background: #f0f0f0;
+  padding-inline: 12px;
+  gap: 5px;
+}
+
+.quantity-input {
+  width: 40px;
+  text-align: center;
+  margin: 0 5px;
+  border-radius: 0;
+}
+
+.quantity-controls button {
+  font-size: 23px;
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+/* Make the cart responsive */
+@media (max-width: 767px) {
+  .action-buttons {
+    margin-top: 10px;
+  }
+}

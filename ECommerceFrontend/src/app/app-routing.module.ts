@@ -14,6 +14,11 @@ const routes: Routes = [
   { path: 'cart', component: CartComponent },
   { path: 'wishList', component: WishListComponent },
   { path: 'profile', component: ProfileComponent },
+  {
+    path: 'auth',
+    loadChildren: () =>
+      import('./pages/auth/auth.module').then((m) => m.AuthModule),
+  },
 ];
 
 @NgModule({
