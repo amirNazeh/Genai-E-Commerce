@@ -53,6 +53,14 @@ public class TestingMethods extends FindingElements {
 		}
 	}
 
+	public void checkIfItemIsAdded(boolean isAdded , String elementsName){
+		if (!isAdded){
+			String errorMessage = String.format("Expected " + elementsName + " to be added, but it was not found");
+			logger.error(errorMessage);
+			throw new AssertionError(errorMessage);
+		}
+	}
+
 	public void CheckIfDuplicationIsExist(boolean isExist , String elementsName){
 		if (isExist){
 			String errorMessage = String.format("Expected " + elementsName + " isn't exist, but it was exist");

@@ -1,6 +1,7 @@
 <div *ngFor="let color of product?.productColors">
   <div class="pro" *ngIf="color.isMain">
     <div
+    id="productCardItem"
       class="pointer"
       [routerLink]="['/productDetails', product.productId, color.colorId]"
     >
