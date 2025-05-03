@@ -1,0 +1,107 @@
+<div class="contact-container">
+  <div class="container">
+    <h2 class="text-center mb-5">Get In Touch</h2>
+
+    <div class="row justify-content-center">
+      <!-- Contact Form Section -->
+      <div class="col-md-5">
+        <div class="contact-form-card">
+          <div class="text-center mb-4">
+            <img src="assets/icons/message.svg" />
+          </div>
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3 d-md-flex gap-md-3">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Full Name *"
+                formControlName="fullName"
+                [ngClass]="{
+                  'is-invalid':
+                    contactForm.get('fullName')?.invalid &&
+                    contactForm.get('fullName')?.touched
+                }"
+              />
+
+              <input
+                type="tel"
+                class="form-control"
+                placeholder="Phone number *"
+                formControlName="phoneNumber"
+                [ngClass]="{
+                  'is-invalid':
+                    contactForm.get('phoneNumber')?.invalid &&
+                    contactForm.get('phoneNumber')?.touched
+                }"
+              />
+            </div>
+
+            <div class="mb-3">
+              <input
+                type="email *"
+                class="form-control"
+                placeholder="Email"
+                formControlName="email"
+                [ngClass]="{
+                  'is-invalid':
+                    contactForm.get('email')?.invalid &&
+                    contactForm.get('email')?.touched
+                }"
+              />
+            </div>
+
+            <div class="mb-4">
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Message"
+                formControlName="message"
+                [ngClass]="{
+                  'is-invalid':
+                    contactForm.get('message')?.invalid &&
+                    contactForm.get('message')?.touched
+                }"
+              ></textarea>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-dark">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Or Divider -->
+      <div class="col-md-1 d-flex align-items-center justify-content-center">
+        <div class="or-divider">Or</div>
+      </div>
+
+      <!-- Customer Support Section -->
+      <div class="col-md-5">
+        <div class="support-card">
+          <div class="text-center mb-4">
+            <img src="assets/icons/customer.svg" />
+          </div>
+
+          <h2 class="mb-4">Contact Customer support</h2>
+
+          <p class="support-text">
+            Don't have time to fill in forms? No problem! Our dedicated customer
+            support team is here to help. Simply click the button below to
+            connect with our support team who will assist you with any questions
+            or concerns you may have. Our team is available 24/7 to ensure you
+            get the support you need when you need it. We're committed to
+            providing exceptional service and resolving all your queries in a
+            timely manner.
+          </p>
+
+          <div class="d-grid">
+            <button type="button" class="btn btn-dark">
+              Get Customer Support
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

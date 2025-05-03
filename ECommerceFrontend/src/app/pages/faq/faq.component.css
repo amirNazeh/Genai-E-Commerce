@@ -1,0 +1,36 @@
+.title {
+  text-align: center;
+  font-weight: bold;
+}
+.description {
+  color: #333333;
+  text-align: center;
+  margin-block: 20px;
+}
+:host ::ng-deep .p-accordion-tab {
+  margin-bottom: 15px;
+}
+:host ::ng-deep .p-accordion-header-link {
+  text-decoration: none;
+  color: #565d6d;
+
+  background: transparent;
+
+  padding-block: 15px;
+  border-radius: 8px;
+}
+:host ::ng-deep .p-accordion-header-link[aria-expanded="true"] {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: linear-gradient(to right, #f8d7da, #cfe2ff);
+}
+:host ::ng-deep .p-accordion-content {
+  padding-block: 0;
+  color: #565d6d;
+  background: linear-gradient(to right, #f8d7da, #cfe2ff);
+}
+:host ::ng-deep .p-accordion-toggle-icon {
+  position: absolute;
+  inset-inline-end: 15px;
+}
