@@ -1,4 +1,92 @@
-<div class="container my-4 text-center">
+<div class="container my-5">
+  <h1 class="mb-4 text-center">My Cart ({{ cartItems.length }} items)</h1>
+
+  <div class="row">
+    <!-- Cart Items -->
+    <div class="col-lg-7 mb-4 p-0">
+      <div class="card-body">
+        <div *ngFor="let item of cartItems" class="cart-item border-bottom">
+          <div class="row align-items-center my-3">
+            <div class="col-md-2 col-3">
+              <img [src]="item.image" alt="{{ item.name }}" class="img-fluid" />
+            </div>
+            <div class="col-md-10 col-9 p-0">
+              <h5 class="mb-1">{{ item.name }}</h5>
+              <p class="mb-0 text-muted">Size: {{ item.size }}</p>
+              <p class="mb-0 text-muted">Color: {{ item.color }}</p>
+              <h5 class="mt-2">EGP {{ item.price }}</h5>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button
+              class="btn btn-sm btn-outline-secondary me-1"
+              (click)="removeItem(item.id)"
+            >
+              <i class="bi bi-trash3-fill"></i>
+            </button>
+            <button
+              class="btn btn-sm btn-outline-secondary"
+              (click)="addToFavorites(item.id)"
+            >
+              <i class="bi bi-heart-fill text-dark"></i>
+            </button>
+          </div>
+          <div class="quantity-controls">
+            <button class="btn" (click)="decreaseQuantity(item)">−</button>
+            <div class="mx-2">{{ item.quantity }}</div>
+            <button class="btn" (click)="increaseQuantity(item)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-lg-5">
+      <div class="card-body">
+        <h4 class="mb-4">Order Summary</h4>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Subtotal</span>
+          <span>EGP {{ subtotal }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>Discount (-20%)</span>
+          <span class="text-danger">-EGP {{ discount }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+          <span>Delivery Fee</span>
+          <span>EGP {{ deliveryFee }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+          <h5>Total</h5>
+          <h5>EGP {{ total }}</h5>
+        </div>
+
+        <div class="input-group mb-3">
+          <span class="input-group-text">
+            <i class="bi bi-tag"></i>
+          </span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Add promo code"
+            [(ngModel)]="promoCode"
+          />
+          <button class="btn btn-dark" (click)="applyPromoCode()">Apply</button>
+        </div>
+
+        <button class="btn btn-dark w-100 py-2" (click)="goToCheckout()">
+          Go to Checkout <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container my-4 text-center">
   <h2 class="mb-3">Cart</h2>
   <table class="table table-bordered" *ngIf="cartList && cartList.length > 0">
     <thead class="table-light align-items-center">
@@ -49,4 +137,4 @@
   >
     Your cart is empty.
   </h6>
-</div>
+</div> -->

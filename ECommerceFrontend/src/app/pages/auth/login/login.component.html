@@ -1,0 +1,60 @@
+<div class="auth-component">
+  <div class="card p-4 shadow rounded-4">
+    <h4 class="mb-3 fw-bold text-dark">Log In</h4>
+
+    <form>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" type="email" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" type="password" class="form-control" />
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="rememberMe" />
+          <label class="form-check-label" for="rememberMe">Remember me</label>
+        </div>
+        <a class="text-decoration-none" routerLink="/auth/forgetPassword"
+          >Forgot Password?</a
+        >
+      </div>
+
+      <button class="btn btn-dark w-100" type="submit">Submit</button>
+    </form>
+
+    <div class="mt-3">
+      <small
+        >Create an account?
+        <a
+          class="text-primary text-decoration-none pointer"
+          routerLink="/auth/signUp"
+          >Sign Up</a
+        ></small
+      >
+    </div>
+
+    <div class="or-divider my-3">
+      <div class="line"></div>
+      <div class="mx-3">Or</div>
+      <div class="line"></div>
+    </div>
+    <div class="d-grid gap-2 social">
+      <button>
+        <img src="./assets/icons/google.svg" class="me-2" />
+        Sign in with Google
+      </button>
+      <button>
+        <img src="./assets/icons/facebook.svg" class="me-2" />
+        Sign in with Facebook
+      </button>
+      <button>
+        <img src="./assets/icons/apple.svg" class="me-2" />
+        Sign in with Apple
+      </button>
+    </div>
+  </div>
+</div>

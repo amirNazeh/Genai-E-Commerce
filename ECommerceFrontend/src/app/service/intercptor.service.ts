@@ -51,14 +51,14 @@ export class IntercptorService {
       }),
 
       // التعامل مع الاستجابة الناجحة
-      tap((event) => {
-        if (event instanceof HttpResponse && request.method === 'POST') {
-          const responseMessage = event.body?.ok || 'Operation successful!';
-          // setTimeout(() => {
-          //   successDialog(responseMessage);
-          // }, 100);
-        }
-      }),
+      // tap((event) => {
+      //   if (event instanceof HttpResponse && request.method === 'POST') {
+      //     const responseMessage = event.body?.ok || 'Operation successful!';
+      //     setTimeout(() => {
+      //       successDialog(responseMessage);
+      //     }, 100);
+      //   }
+      // }),
       finalize(() => {
         if (Swal.isLoading()) {
           Swal.close();

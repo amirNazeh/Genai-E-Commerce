@@ -1,0 +1,51 @@
+.auth-component {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  padding-block: 50px;
+  background: linear-gradient(to right, #fbd3e9, #bbd2c5);
+}
+.card {
+  background-color: white;
+  color: #9095a1;
+  width: 100%;
+  max-width: 400px;
+}
+
+.btn-outline-light {
+  background-color: #f8f9fa;
+}
+
+.btn-outline-light:hover {
+  background-color: #e2e6ea;
+}
+.or-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.or-divider .line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #ccc;
+}
+.social button {
+  display: flex;
+  align-items: center;
+  /* justify-content: center; */
+  border: 1px solid #9095a1;
+  border-radius: 50rem;
+  background-color: transparent;
+  color: #9095a1;
+  padding: 0.375rem 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+.social button img {
+  margin-inline-start: 25%;
+}

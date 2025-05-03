@@ -16,6 +16,10 @@
 }
 .menubar-custom ::ng-deep ul {
   margin: 0;
+  width: fit-content;
+}
+:host ::ng-deep .p-menuitem-text {
+  text-wrap: nowrap;
 }
 .menubar-custom ::ng-deep .p-menuitem-link {
   font-size: 1.2rem;
