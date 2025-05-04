@@ -2,11 +2,10 @@
   <div class="row">
     <p-galleria
       [value]="colorItem.images"
-      [responsiveOptions]="responsiveOptions"
-      [numVisible]="5"
+      
       class="col-12 col-md-6"
       thumbnailsPosition="left"
-      [showThumbnailNavigators]="true"
+      [showThumbnailNavigators]="false"
     >
       <ng-template pTemplate="item" let-item>
         <img [src]="getFullImageUrl(item.imageUrl)" class="main-image" />
@@ -14,6 +13,27 @@
 
       <ng-template pTemplate="thumbnail" let-item>
         <div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div>
+        <div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
+          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
+        </div><div class="thumbnail-container">
           <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
         </div>
       </ng-template>
