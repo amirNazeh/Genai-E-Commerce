@@ -7,7 +7,7 @@
   position: relative;
 }
 :host ::ng-deep .p-galleria-item-wrapper {
-  margin-inline-start: 70px;
+  margin-inline-start: 102px;
 }
 ::ng-deep .main-image {
   width: 100%;
@@ -24,6 +24,7 @@
 }
 .thumbnail-img {
   width: 100px;
+  border-radius: 20px;
 }
 ::ng-deep .thumbnail-container {
   margin-bottom: 5px;
@@ -49,10 +50,8 @@
   display: none;
 }
 
-::ng-deep .p-galleria-thumbnail-item.p-galleria-thumbnail-item-active img {
+::ng-deep .p-galleria-thumbnail-item.p-galleria-thumbnail-item-current img {
   border: 1.8px solid black;
-
-  border-radius: 20px;
 }
 
 ::ng-deep .p-rating .p-rating-icon-active {
