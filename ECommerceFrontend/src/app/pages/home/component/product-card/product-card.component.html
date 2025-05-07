@@ -4,9 +4,9 @@
       class="pointer"
       [routerLink]="['/productDetails', product.productId, color.colorId]"
     >
-      <img [src]="getFullImageUrl(color.images[0]?.imageUrl)" alt="" />
-      <div class="des">
-        <div class="d-flex flex-wrap">
+      <div class="image-wrapper">
+        <img [src]="getFullImageUrl(color.images[0]?.imageUrl)" alt="" />
+        <div class="color-vertical">
           <div
             class="outer-circle"
             *ngFor="let colors of product?.productColors"
@@ -17,6 +17,9 @@
             ></div>
           </div>
         </div>
+      </div>
+      <div class="des">
+        <h5>{{ product.name }}</h5>
         <h6>{{ product.description }}</h6>
         <p-rating
           id="rateIconButton"

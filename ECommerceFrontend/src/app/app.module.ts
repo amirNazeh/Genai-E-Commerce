@@ -10,7 +10,7 @@ import { RatingModule } from 'primeng/rating';
 import { CarouselModule } from 'primeng/carousel';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ProductListComponent } from './pages/product-list/product-list.component';
 import { IntercptorService } from './service/intercptor.service';
@@ -40,6 +40,8 @@ import {
 } from 'ngx-google-analytics';
 
 import { WishListComponent } from './pages/wish-list/wish-list.component';
+import { ContactComponent } from './pages/contact/contact.component';
+import { FaqComponent } from './pages/faq/faq.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +62,8 @@ import { WishListComponent } from './pages/wish-list/wish-list.component';
     HomeComponent,
     FilterbarComponent,
     WishListComponent,
+    ContactComponent,
+    FaqComponent,
   ],
   imports: [
     BrowserModule,
@@ -71,6 +75,7 @@ import { WishListComponent } from './pages/wish-list/wish-list.component';
     HttpClientModule,
     RatingModule,
     FormsModule,
+    ReactiveFormsModule,
     GalleriaModule,
     BrowserAnimationsModule,
     SweetAlert2Module.forRoot(),

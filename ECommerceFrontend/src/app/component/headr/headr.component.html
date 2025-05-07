@@ -5,11 +5,13 @@
 
   <ng-template pTemplate="end">
     <div class="d-flex align-items-center gap-3">
-      <div routerLink="/login">
+      <div class="pointer" routerLink="/auth/login">
         <i class="pi pi-user mx-2"></i>Login / Register
       </div>
       <i class="pi pi-search icon"></i>
-      <i class="pi pi-heart icon"><span class="mx-1">0</span></i>
+      <i class="pi pi-heart icon" routerLink="/wishList"
+        ><span class="mx-1">0</span></i
+      >
       <i class="pi pi-shopping-cart icon" routerLink="/cart"
         ><span class="mx-1">{{ cartItemCount }}</span></i
       >
