@@ -1,68 +1,72 @@
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import {
   HttpRequest,
   HttpHandler,
   HttpEvent,
   HttpErrorResponse,
   HttpResponse,
+  HttpInterceptor,
 } from '@angular/common/http';
-import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError, finalize, tap } from 'rxjs';
-import Swal from 'sweetalert2';
-import { successDialog } from '../shared/dialog';
+import { SafeAlertService } from './safe-alert/safe-alert.service';
+import { isPlatformServer } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
-export class IntercptorService {
-  constructor() {}
+export class IntercptorService implements HttpInterceptor {
+  constructor(
+    private alertService: SafeAlertService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   intercept(
     request: HttpRequest<any>,
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
-    const clonedRequest = request.clone({
-      setHeaders: {},
-    });
+    const isSSR = isPlatformServer(this.platformId);
 
-    // عرض شاشة التحميل
-    Swal.fire({
-      didOpen: () => {
-        Swal.showLoading();
-      },
+    if (isSSR) {
+      console.log('[SSR HTTP Request]', request.method, request.url);
+    }
+
+    this.alertService.showLoading({
       background: 'transparent',
       backdrop: 'rgba(0, 0, 0, 0.5)',
-
       showConfirmButton: false,
       allowOutsideClick: false,
     });
 
-    return next.handle(clonedRequest).pipe(
-      // التعامل مع الأخطاء
+    return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
-        console.log(error);
+        if (isSSR) {
+          console.error('[SSR HTTP Error]', request.url, error.message);
+        }
 
-        Swal.fire({
+        this.alertService.show({
           icon: 'error',
           title: 'Error',
-          text: 'Something went wrong!',
+          text: error?.error?.message ?? error?.message ?? 'Something went wrong!',
         });
 
         return throwError(() => error);
       }),
-
-      // التعامل مع الاستجابة الناجحة
-      // tap((event) => {
-      //   if (event instanceof HttpResponse && request.method === 'POST') {
-      //     const responseMessage = event.body?.ok || 'Operation successful!';
-      //     setTimeout(() => {
-      //       successDialog(responseMessage);
-      //     }, 100);
-      //   }
-      // }),
-      finalize(() => {
-        if (Swal.isLoading()) {
-          Swal.close();
+      tap((event) => {
+        if (event instanceof HttpResponse && request.method === 'POST') {
+          const responseMessage = event.body?.ok || 'Operation successful!';
+          setTimeout(() => {
+            this.alertService.show({
+              icon: 'success',
+              title: responseMessage,
+              timer: 2000,
+              showConfirmButton: false,
+              timerProgressBar: true,
+            });
+          }, 100);
         }
+      }),
+      finalize(() => {
+        this.alertService.closeIfLoading();
       })
     );
   }

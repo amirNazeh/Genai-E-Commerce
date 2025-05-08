@@ -1,18 +1,28 @@
 (global as any).window = {
-  navigator: { userAgent: 'node.js' },
+  navigator: {
+    userAgent: 'node.js',
+    language: 'en-US',
+    languages: ['en-US', 'en'],
+    platform: 'Node.js'
+  },
   location: {},
   addEventListener: () => {},
   removeEventListener: () => {},
-  getComputedStyle: () => ({})
+  getComputedStyle: () => ({}),
+  document: {},
+  localStorage: {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: () => {},
+    clear: () => {}
+  }
 };
 
-(global as any).navigator = {
-  userAgent: 'node.js',
-  language: 'en-US',
-  languages: ['en-US', 'en'],
-  platform: 'Node.js'
-};
+if (typeof global.navigator === 'undefined') {
+  (global as any).navigator = (global as any).window.navigator;
+}
 
+(global as any).localStorage = (global as any).window.localStorage;
 
 (global as any).document = {
   createElement: () => ({
@@ -23,6 +33,11 @@
     addEventListener: () => {},
     removeEventListener: () => {},
     cloneNode: () => ({}),
+    classList: {
+      add: () => {},
+      remove: () => {},
+      contains: () => false
+    }
   }),
   createElementNS: () => ({}),
   createTextNode: () => ({}),
@@ -30,25 +45,87 @@
   createDocumentFragment: () => ({
     appendChild: () => {}
   }),
-  getElementById: () => null,
-  querySelector: () => null,
-  querySelectorAll: () => [],
+  getElementById: () => ({
+    setAttribute: () => {},
+    appendChild: () => {},
+    removeChild: () => {},
+    style: {},
+    classList: {
+      add: () => {},
+      remove: () => {},
+      contains: () => false
+    }
+  }),
+  querySelector: () => ({
+    setAttribute: () => {},
+    getAttribute: () => null,
+    appendChild: () => {},
+    removeChild: () => {},
+    style: {},
+    classList: {
+      add: () => {},
+      remove: () => {},
+      contains: () => false
+    }
+  }),
+  querySelectorAll: () => [
+    {
+      setAttribute: () => {},
+      getAttribute: () => null,
+      appendChild: () => {},
+      removeChild: () => {},
+      style: {},
+      classList: {
+        add: () => {},
+        remove: () => {},
+        contains: () => false
+      }
+    }
+  ],
+  getElementsByTagName: (tag: string) => [
+    {
+      tagName: tag,
+      setAttribute: () => {},
+      getAttribute: () => null,
+      appendChild: () => {},
+      removeChild: () => {},
+      style: {},
+      classList: {
+        add: () => {},
+        remove: () => {},
+        contains: () => false
+      }
+    }
+  ],
+  getElementsByClassName: () => [],
+  getElementsByName: () => [],
   body: {
-    appendChild: () => {}
+    appendChild: () => {},
+    removeChild: () => {},
+    insertBefore: () => {},
+    style: {},
+    setAttribute: () => {},
+    querySelector: () => ({
+      setAttribute: () => {},
+      getAttribute: () => null,
+      appendChild: () => {},
+      removeChild: () => {},
+      style: {},
+    }),
+    querySelectorAll: () => []
   },
   head: {
-    appendChild: () => {}
+    appendChild: () => {},
+    removeChild: () => {},
+    insertBefore: () => {},
+    style: {}
   },
   documentElement: {
-    style: {}
+    style: {},
+    setAttribute: () => {}
   },
   addEventListener: () => {},
   removeEventListener: () => {}
 };
 
-(global as any).localStorage = {
-  getItem: () => null,
-  setItem: () => {},
-  removeItem: () => {},
-  clear: () => {}
-};
+(global as any).window.document = (global as any).document;
