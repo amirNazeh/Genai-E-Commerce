@@ -26,6 +26,12 @@ public class WaitingMethods extends ScreenShot {
 		wait.until(ExpectedConditions.invisibilityOf(element));
 	}
 
+	public void waitForElementNotVisible(WebDriver driver, String cssPath){
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		WebElement element = driver.findElement(By.cssSelector(cssPath));
+		wait.until(ExpectedConditions.invisibilityOf(element));
+	}
+
 	public void waitForElementNotVisible(WebDriver driver, int time, WebElement element){
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(time));
 		wait.until(ExpectedConditions.invisibilityOf(element));

@@ -120,8 +120,4 @@ public class HomePageTests extends HomePageComp {
         testNavigateToCartPage();
 //        checkTheProductIsAddedSuccessfully();
     }
-
-    @Test
-    public void testClick() {
-    }
 }

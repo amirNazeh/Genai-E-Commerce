@@ -846,5 +846,12 @@ public class ProductFormComp extends ProductFormWebElement {
         AddButton.get(1).click();
     }
 
+    public void clickOnTagButton(){
+        logger.info("clickOnTagButton");
+        List<WebElement> AddButton = getMenuButtons();
+        CheckIfNotNull(AddButton.get(3), "To 'Tag' Page Button");
+        AddButton.get(3).click();
+    }
+
 
 }
