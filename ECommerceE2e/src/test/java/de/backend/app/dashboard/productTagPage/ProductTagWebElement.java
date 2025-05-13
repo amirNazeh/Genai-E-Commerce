@@ -54,14 +54,6 @@ public class ProductTagWebElement extends SeleniumUtility {
         return findElementByXpath("//div[@class='swal2-popup swal2-modal update-alert swal2-show']");
     }
 
-//    public WebElement getConfirmationEditingTagSaveButton() {
-//        return findElementByXpath("//div[@class='swal2-confirm swal2-styled']");
-//    }
-
-//    public WebElement getConfirmationEditingTagNotSave() {
-//        return findElementByXpath("//div[@class='swal2-deny swal2-styled']");
-//    }
-
     public WebElement getConfirmationEditingTagSaveButton() {
         return findElementByCssSelector(".swal2-confirm.swal2-styled");
     }
