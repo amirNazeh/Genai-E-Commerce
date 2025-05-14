@@ -12,10 +12,10 @@ public class HomePageTests extends HomePageComp {
         setUpTheDriver();
     }
 
-//    @AfterMethod(alwaysRun = true)
-//    public void tearDown(ITestResult result) {
-//        closeDriver(result);
-//    }
+    @AfterMethod(alwaysRun = true)
+    public void tearDown(ITestResult result) {
+        closeDriver(result);
+    }
 
     @Test(priority = 1)
     public void checkHomePageLoaded() {
@@ -28,14 +28,12 @@ public class HomePageTests extends HomePageComp {
     @Test(priority = 2)
     public void testClickNextHeroImageFunctionality() {
         logger.debug("testClickNextHeroImageFunctionality");
-//        clickNextHeroImageButton();
         checkTheFollowingImageIsDisplayed();
     }
 
     @Test(priority = 3)
     public void testClickPreviousHeroImageButtonFunctionality() {
         logger.debug("checkGoToPreviousHeroImageButtonFunctionality");
-//        clickPreviousHeroImageButton();
         checkThePreviousImageIsDisplayed();
     }
 
@@ -52,26 +50,23 @@ public class HomePageTests extends HomePageComp {
     public void testNextCategoryButtonFunctionality() {
         logger.debug("testNextCategoryButtonFunctionality");
 
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
-        clickNextCategoryButton();
+        int numberOfClicks = 9;
+        for (int i = 0; i < numberOfClicks; i++)
+            clickNextCategoryButton();
     }
 
     @Test(priority = 6)
     public void testPreviousCategoryButtonFunctionality() {
         logger.debug("testPreviousCategoryButtonFunctionality");
-        clickNextCategoryButton();
-        clickNextCategoryButton();
 
-        clickPreviousCategoryButton();
-        clickPreviousCategoryButton();
-        clickPreviousCategoryButton();
+        int numberOfClicksToNextCategory = 2;
+        int numberOfClicksToPreviousCategory = 3;
+
+        for (int i = 0; i<numberOfClicksToNextCategory; i++)
+            clickNextCategoryButton();
+
+        for (int i = 0; i<numberOfClicksToPreviousCategory; i++)
+            clickPreviousCategoryButton();
     }
 
     @Test(priority = 7)
@@ -83,7 +78,7 @@ public class HomePageTests extends HomePageComp {
 
     @Test(priority = 8)
     public void testClickOnSpecificCategoryFromCategorySection() {
-        int categoryIndex = 14; //begins from 0
+        int categoryIndex = 13; //begins from 0
         clickOnSpecificCategoryInsideCategorySection(categoryIndex);
         checkCategoryPageIsLoaded();
     }
@@ -104,15 +99,25 @@ public class HomePageTests extends HomePageComp {
 
     }
 
+    @Test(priority = 11)
+    public void testClickOnProductCard() {
+        clickOnSpecificProductCardItem(3);
+        checkProductPageIsLoaded();
+    }
 
+    @Test(priority = 12)
+    public void testNavigateToCartPage() {
+        logger.debug("testNavigateToCartPage");
+        clickCartIconInHeader();
+        checkNavigationToCartPageIsDone();
+    }
 
-
-
-
-    //    @Test(priority = 4)
-//    public void testAddProductToCart() {
-//        logger.debug("testAddProductToCart");
-//        clickProductCartIcon();
-////        checkTheProductIsAddedSuccessfully();
-//    }
+    @Test(priority = 13)
+    public void testAddProductToCart() {
+        logger.debug("testAddProductToCart");
+        clickProductCartIcon();
+        checkUpdateNumberOfItemsInCartInHeader();
+        testNavigateToCartPage();
+//        checkTheProductIsAddedSuccessfully();
+    }
 }

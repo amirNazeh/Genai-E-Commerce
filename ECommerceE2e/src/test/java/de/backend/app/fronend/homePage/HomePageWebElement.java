@@ -32,6 +32,10 @@ public class HomePageWebElement extends SeleniumUtility {
         return findElementById("bestSellerSection");
     }
 
+    public List<WebElement> getCartIconInsideProductCart(){
+        return getBestSellerSection().findElements(By.id("cartIconButton"));
+    }
+
     public List<WebElement> getHeroSectionButton(){
         return getHeroSectionButtonGroup().findElements(By.tagName("button"));
     }
@@ -61,7 +65,17 @@ public class HomePageWebElement extends SeleniumUtility {
         return getBestSellerSection().findElements(By.tagName("button")).get(1);
     }
     
+    public List<WebElement> getProductCardItem(){
+        return findElementsByID("productCardItem");
+    }
+
+    public WebElement getCartIconInHeader(){
+        return findElementByXpath("//i[@ng-reflect-router-link='/cart']");
+    }
     
+    public WebElement getNumberOfItemsInCart(){
+        return getCartIconInHeader().findElement(By.tagName("span"));
+    }
     
     
     

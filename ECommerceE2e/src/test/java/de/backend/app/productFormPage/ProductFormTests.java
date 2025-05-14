@@ -1,5 +1,6 @@
 package de.backend.app.productFormPage;
 
+import de.backend.app.dashboard.productTagPage.ProductTagTests;
 import de.backend.app.productCategoryPage.ProductCategoryTests;
 import de.backend.app.utility.RandomMethods;
 
@@ -11,6 +12,7 @@ import org.testng.ITestResult;
 public class ProductFormTests extends ProductFormComp {
 
     ProductCategoryTests categoryTests = new ProductCategoryTests();
+    ProductTagTests tagTests = new ProductTagTests();
 
     @BeforeMethod
     public void setUp() {
@@ -29,96 +31,7 @@ public class ProductFormTests extends ProductFormComp {
         System.out.println("The drive is running");
     }
 
-    // TEST ADD TAG BUTTON.
     @Test(priority = 2)
-    public void checkTagCloseDialogButton() {
-        clickAddTag();
-        checkTagDialogOpened();
-        checkCloseTagButtonIsExist();
-        clickCloseTagButton();
-        checkTagDialogIsClosed();
-    }
-
-    @Test(priority = 3)
-    public void checkAddEmptyTagName() {
-        clickAddTag();
-        checkTagDialogOpened();
-        enterTagName("");
-        checkAddTagButtonIsExist();
-        clickAddTagButtonIsDisabled();
-        clickCloseTagButton();
-        checkTagDialogIsClosed();
-    }
-
-    @Test(priority = 4)
-    public void checkAddInValidTagName() {
-        clickAddTag();
-        checkTagDialogOpened();
-        enterTagName("" + RandomMethods.generateRandomNumber(10001));
-        checkAddTagButtonIsExist();
-        clickAddTagButtonIsDisabled();
-        clickCloseTagButton();
-        checkTagDialogIsClosed();
-    }
-
-    @Test(priority = 5)
-    public void checkAddValidTagName() {
-        clickAddTag();
-        checkTagDialogOpened();
-        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
-        enterTagName(validTagName);
-        checkAddTagButtonIsExist();
-        clickAddButtonInsideDialog();
-        checkTagDialogIsClosed();
-        checkThatTagAddedSuccessfully(validTagName);
-    }
-
-    public void checkAddValidTagName(String tagName) {
-        clickAddTag();
-        checkTagDialogOpened();
-        enterTagName(tagName);
-        checkAddTagButtonIsExist();
-        clickAddButtonInsideDialog();
-        checkTagDialogIsClosed();
-        checkThatTagAddedSuccessfully(tagName);
-    }
-
-    @Test(priority = 6)
-    public void checkAddTagNameAddedPreviously() {
-        clickAddTag();
-        checkTagDialogOpened();
-        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
-        enterTagName(validTagName);
-        checkAddTagButtonIsExist();
-        checkNoTagDuplicationOccurred(validTagName);
-        clickAddButtonInsideDialog();
-        checkTagDialogIsClosed();
-        checkThatTagAddedSuccessfully(validTagName);
-    }
-
-    @Test(priority = 7)
-    public void checkCancelDeletingTag() {
-        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
-        checkAddValidTagName(validTagName);
-        clickOnTrashTagIcon(validTagName);
-        checkDeleteTagDialogIsAppear();
-        clickOnCancelButton();
-        checkDeleteDialogIsClosed();
-        checkTheTagIsExist(validTagName);
-    }
-
-    @Test(priority = 8)
-    public void checkDeleteTag() {
-        String validTagName = "T" + RandomMethods.generateRandomNumber(10001);
-        checkAddValidTagName(validTagName);
-        clickOnTrashTagIcon(validTagName);
-        checkDeleteTagDialogIsAppear();
-        clickOnApproveButton();
-        checkDeleteDialogIsClosed();
-        checkTheTagIsDeleted(validTagName);
-    }
-
-    @Test(priority = 9)
     public void checkAddProductButtonWithOneSizeCase() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -128,6 +41,12 @@ public class ProductFormTests extends ProductFormComp {
         clickOnCategoryButton();
         String categoryName = "c" + RandomMethods.generateRandomNumber(10001);
         categoryTests.checkAddValidCategory(categoryName);
+
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
 
         // back to product form page
         openSideBar();
@@ -139,9 +58,8 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
 
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
+
         selectOneSizeTab();
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
         fillProductColorOneDescriptionField(RandomMethods.generateRandomText(10));
@@ -159,7 +77,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 10)
+    @Test(priority = 3)
     public void checkAddProductButtonWithNumberCase() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -170,6 +88,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -179,8 +103,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectNumberTab();
         fillSizeNumberField(1);
@@ -213,7 +135,7 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-    @Test(priority = 11)
+    @Test(priority = 4)
     public void checkAddProductButtonWithMLSCase() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -223,6 +145,12 @@ public class ProductFormTests extends ProductFormComp {
         clickOnCategoryButton();
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
+
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
 
         // back to product form page
         openSideBar();
@@ -234,8 +162,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
 
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -280,7 +206,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 12)
+    @Test(priority = 5)
     public void checkAddProductWithOneSizeCaseWithoutImage() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -291,6 +217,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -300,8 +232,7 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
+
         selectTheAddedTag(tagName);
         selectOneSizeTab();
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
@@ -319,7 +250,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 13)
+    @Test(priority = 6)
     public void checkAddProductWithOneSizeCaseWithoutSelectingShipping() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -330,6 +261,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -339,8 +276,7 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
+
         selectTheAddedTag(tagName);
         selectOneSizeTab();
         fillProductColorOneNameField(RandomMethods.generateRandomText(5));
@@ -360,7 +296,7 @@ public class ProductFormTests extends ProductFormComp {
 
     }
 
-    @Test(priority = 14)
+    @Test(priority = 7)
     public void checkSizePromotionSectionHasRemoveSectionIcon() {
         clickOnAddSizePromotionButton(0);
         checkThatNewSizePromotionSectionIsAdded();
@@ -368,7 +304,7 @@ public class ProductFormTests extends ProductFormComp {
 //        checkThatSizePromotionSectionIsRemoved();
     }
 
-    @Test(priority = 15)
+    @Test(priority = 8)
     public void checkColorPromotionSectionHasRemoveSectionIcon() {
         clickOnAddColorPromotionButton();
         checkThatNewColorPromotionSectionIsAdded();
@@ -418,7 +354,7 @@ public class ProductFormTests extends ProductFormComp {
         fillSizePromotionEndDate(RandomMethods.getEndDate(endDate), index);
     }
 
-    @Test(priority = 16)
+    @Test(priority = 9)
     public void addProductWithOneSizeCaseAndHasSizePromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -429,6 +365,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -437,9 +379,8 @@ public class ProductFormTests extends ProductFormComp {
         fillProductWeightField("" + RandomMethods.generateRandomNumber(101));
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
+
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -465,7 +406,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 17)
+    @Test(priority = 10)
     public void addProductWithNumberCaseAndHasSizePromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -476,6 +417,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -485,8 +432,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -527,7 +472,7 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-    @Test(priority = 18)
+    @Test(priority = 11)
     public void addProductWithMLSCaseAndHasSizePromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -538,6 +483,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -547,8 +498,7 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
+
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -589,8 +539,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-
-    @Test(priority = 19)
+    @Test(priority = 12)
     public void addProductWithOneSizeCaseAndHasSizePromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -601,6 +550,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -610,8 +565,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -636,7 +589,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 20)
+    @Test(priority = 13)
     public void addProductWithNumberCaseAndHasSizePromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -647,6 +600,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -656,8 +615,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -696,7 +653,7 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-    @Test(priority = 21)
+    @Test(priority = 14)
     public void addProductWithMLSCaseAndHasSizePromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -707,6 +664,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -716,8 +679,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -755,7 +716,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 22)
+    @Test(priority = 15)
     public void addProductWithOneSizeCaseAndHasSizePromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -766,6 +727,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -775,8 +742,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -801,8 +766,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-
-    @Test(priority = 22)
+    @Test(priority = 16)
     public void addProductWithNumberCaseAndHasSizePromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -813,6 +777,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -822,8 +792,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -862,7 +830,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 23)
+    @Test(priority = 17)
     public void addProductWithMLSCaseAndHasSizePromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -873,6 +841,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -882,8 +856,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -923,7 +895,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 24)
+    @Test(priority = 18)
     public void addProductWithOneSizeCaseAndHasSizePromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -934,6 +906,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -943,8 +921,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -968,7 +944,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 25)
+    @Test(priority = 19)
     public void addProductWithNumberCaseAndHasSizePromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -979,6 +955,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -988,8 +970,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -1026,7 +1006,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 26)
+    @Test(priority = 20)
     public void addProductWithMLSCaseAndHasSizePromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1037,6 +1017,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1046,8 +1032,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -1109,7 +1093,7 @@ public class ProductFormTests extends ProductFormComp {
         fillColorPromotionEndDate(RandomMethods.getEndDate(endDate), index);
     }
 
-    @Test(priority = 27)
+    @Test(priority = 21)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1120,6 +1104,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1129,8 +1119,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -1155,7 +1143,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 28)
+    @Test(priority = 22)
     public void addProductWithNumberCaseAndHasColorPromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1166,6 +1154,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1175,8 +1169,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -1217,7 +1209,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 29)
+    @Test(priority = 23)
     public void addProductWithMLSCaseAndHasColorPromotionWithValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1228,6 +1220,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1237,8 +1235,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -1282,7 +1278,7 @@ public class ProductFormTests extends ProductFormComp {
     }
 
 
-    @Test(priority = 30)
+    @Test(priority = 24)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1293,6 +1289,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1302,8 +1304,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -1326,7 +1326,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 31)
+    @Test(priority = 25)
     public void addProductWithNumberCaseAndHasColorPromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1337,6 +1337,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1346,8 +1352,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -1383,8 +1387,7 @@ public class ProductFormTests extends ProductFormComp {
         waitForAFixedPeriod(2);
     }
 
-
-    @Test(priority = 32)
+    @Test(priority = 26)
     public void addProductWithMLSCaseAndHasColorPromotionWithValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1395,6 +1398,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1404,8 +1413,7 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
+
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -1441,7 +1449,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsAddedSuccessfully();
     }
 
-    @Test(priority = 33)
+    @Test(priority = 27)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1452,6 +1460,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1461,8 +1475,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -1485,7 +1497,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 34)
+    @Test(priority = 28)
     public void addProductWithNumberCaseAndHasColorPromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1496,6 +1508,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1505,8 +1523,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -1542,7 +1558,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 35)
+    @Test(priority = 29)
     public void addProductWithMLSCaseAndHasColorPromotionWithInValidDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1553,6 +1569,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1562,8 +1584,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();
@@ -1602,7 +1622,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 36)
+    @Test(priority = 30)
     public void addProductWithOneSizeCaseAndHasColorPromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1613,6 +1633,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1622,8 +1648,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectOneSizeTab();
@@ -1645,7 +1669,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 37)
+    @Test(priority = 31)
     public void addProductWithNumberCaseAndHasColorPromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1656,6 +1680,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1665,8 +1695,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
 
         selectNumberTab();
@@ -1700,7 +1728,7 @@ public class ProductFormTests extends ProductFormComp {
         checkThatProductIsNotAdded();
     }
 
-    @Test(priority = 38)
+    @Test(priority = 32)
     public void addProductWithMLSCaseAndHasColorPromotionWithInValidPercentageDiscountValue() {
         // If there is no shipping company, navigate to shipping form page and add a new shipping company
         checkShippingSectionHasCompany();
@@ -1711,6 +1739,12 @@ public class ProductFormTests extends ProductFormComp {
         String categoryName = "cat" + RandomMethods.generateRandomNumber(1001);
         categoryTests.checkAddValidCategory(categoryName);
 
+        // navigate to tag page to add new tag
+        openSideBar();
+        clickOnTagButton();
+        String tagName = "t" + RandomMethods.generateRandomNumber(10001);
+        tagTests.checkAddValidTagName(tagName);
+
         // back to product form page
         openSideBar();
         clickOnAddProductButton();
@@ -1720,8 +1754,6 @@ public class ProductFormTests extends ProductFormComp {
         fillProductDimensionsField(RandomMethods.generateRandomDimensions());
         fillProductDescriptionField(RandomMethods.generateRandomText(8));
         selectTheAddedCategory(categoryName);
-        String tagName = "tag" + RandomMethods.generateRandomNumber(101);
-        checkAddValidTagName(tagName);
         selectTheAddedTag(tagName);
         selectMLSTab();
         selectSizeXS();

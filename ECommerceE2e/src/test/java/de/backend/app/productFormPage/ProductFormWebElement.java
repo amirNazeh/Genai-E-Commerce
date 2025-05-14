@@ -1,5 +1,6 @@
 package de.backend.app.productFormPage;
 
+import de.backend.app.utility.RandomMethods;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -117,15 +118,12 @@ public class ProductFormWebElement extends SeleniumUtility {
     }
 
     public WebElement getSelectColorElement(){
-        return findElementById("pn_id_11");
-    }
-
-    public WebElement getProductColorOneColorList(){
-        return findElementById("pn_id_4");
+        return findElementByCssSelector(".p-dropdown.p-component.p-inputwrapper.p-dropdown-clearable");
     }
 
     public WebElement getColorFromList(){
-        return findElementById("pn_id_11_1");
+        List<WebElement> getColor = getSelectColorElement().findElements(By.tagName("p-dropdownitem"));
+        return getColor.get(RandomMethods.generateRandomNumber(16) + 1);
     }
 
     public WebElement getProductColorOneIsMain(){

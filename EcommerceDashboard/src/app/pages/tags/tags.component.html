@@ -1,5 +1,5 @@
 <div>
-  <h1 class="text-center">All Tags</h1>
+  <h1 id="allTagsHeadingOne" class="text-center">All Tags</h1>
 
   <button
     id="addTagsButton"
@@ -11,9 +11,9 @@
   </button>
 
   <h1 class="text-center mt-5" *ngIf="tagList?.length === 0">No Tags Yet</h1>
-  <div class="d-flex flex-wrap gap-4">
+  <div id="tagSection" class="d-flex flex-wrap gap-4">
     <div
-      id="newCategory"
+      id="newTag"
       class="card mt-4 text-center p-2"
       *ngFor="let tag of tagList"
     >
@@ -30,12 +30,12 @@
         </button>
 
         <button
-          id="deleteTag"
+          id="editTag"
           type="button"
           class="btn btn-primary"
           (click)="openEditDialog(tag)"
         >
-          <i class="bi bi-pencil-square"></i> Edite
+          <i class="bi bi-pencil-square"></i> Edit
         </button>
       </div>
     </div>

@@ -1,34 +1,36 @@
 package de.backend.app.fronend.homePage;
 
-import com.google.common.io.ByteStreams;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import java.util.List;
 
-public class HomePageComp extends HomePageWebElement{
+public class HomePageComp extends HomePageWebElement {
 
-    public void checkHomePageExists(){
+    int numberOfItemsInCartBeforeAddingProduct = 0;
+    int numberOfItemsInCartAfterAddingProduct = 0;
+
+    public void checkHomePageExists() {
         logger.info("checkHomePageExists");
         WebElement homePage = getHomePage();
         CheckIfNotNull(homePage, "Home page");
     }
 
-    public void clickNextHeroImageButton(){
+    public void clickNextHeroImageButton() {
         logger.info("clickNextHeroImageButton");
         WebElement getNextHeroImageButton = getNextHeroImageButton();
         CheckIfNotNull(getNextHeroImageButton, "getNextHeroImageButton");
         getNextHeroImageButton.click();
     }
 
-    public int getNumberOfBulletButtons(){
+    public int getNumberOfBulletButtons() {
         List<WebElement> bulletButtons = getHeroSectionButtonGroup().findElements(By.tagName("button"));
         CheckIfNotNull(bulletButtons.get(0), "bullet buttons");
         return bulletButtons.size();
     }
 
-    public void checkTheFollowingImageIsDisplayed(){
+    public void checkTheFollowingImageIsDisplayed() {
         logger.info("checkTheFollowingImageIsDisplayed");
 
         // numbers of buttons
@@ -52,21 +54,20 @@ public class HomePageComp extends HomePageWebElement{
                 System.out.println("the image was changed correctly");
             else
                 checkTheRightImageIsDisplayed(false, "correctImage");
+        else if (activeButtonNumberAfterAsInteger == 0)
+            System.out.println("the image was changed correctly");
         else
-            if (activeButtonNumberAfterAsInteger == 0)
-                System.out.println("the image was changed correctly");
-            else
-                checkTheRightImageIsDisplayed(false, "correctImage");
+            checkTheRightImageIsDisplayed(false, "correctImage");
     }
 
-    public void clickPreviousHeroImageButton(){
+    public void clickPreviousHeroImageButton() {
         logger.info("clickPreviousHeroImageButton");
         WebElement clickPreviousHeroImageButton = getPreviousHeroImageButton();
         CheckIfNotNull(clickPreviousHeroImageButton, "clickPreviousHeroImageButton");
         clickPreviousHeroImageButton.click();
     }
 
-    public void checkThePreviousImageIsDisplayed(){
+    public void checkThePreviousImageIsDisplayed() {
         logger.info("checkThePreviousImageIsDisplayed");
 
         // numbers of buttons
@@ -90,15 +91,14 @@ public class HomePageComp extends HomePageWebElement{
                 System.out.println("the image was changed correctly");
             else
                 checkTheRightImageIsDisplayed(false, "correctImage");
+        else if (activeButtonNumberAfterAsInteger == lastItemIndex)
+            System.out.println("the image was changed correctly");
         else
-            if (activeButtonNumberAfterAsInteger == lastItemIndex)
-                System.out.println("the image was changed correctly");
-            else
-                checkTheRightImageIsDisplayed(false, "correctImage");
+            checkTheRightImageIsDisplayed(false, "correctImage");
 
     }
 
-    public void clickHeroSectionFirstBulletButton(){
+    public void clickHeroSectionFirstBulletButton() {
         logger.info("clickHeroSectionFirstBulletButton");
         List<WebElement> heroSectionButton = getHeroSectionButton();
         CheckIfNotNull(heroSectionButton.get(0), "heroSectionButton");
@@ -107,7 +107,7 @@ public class HomePageComp extends HomePageWebElement{
         actions.click(heroSectionButton.get(0)).perform();
     }
 
-    public void clickHeroSectionLastBulletButton(){
+    public void clickHeroSectionLastBulletButton() {
         logger.info("clickHeroSectionLastBulletButton");
         List<WebElement> heroSectionButton = getHeroSectionButton();
         CheckIfNotNull(heroSectionButton.get(0), "heroSectionButton");
@@ -117,7 +117,7 @@ public class HomePageComp extends HomePageWebElement{
         actions.click(heroSectionButton.get(lastButtonIndex)).perform();
     }
 
-    public void clickHeroSectionBulletButton(int buttonNumber){
+    public void clickHeroSectionBulletButton(int buttonNumber) {
         logger.info("clickHeroSectionBulletButton");
         WebElement heroSectionButton = getHeroSectionButton(buttonNumber);
         CheckIfNotNull(heroSectionButton, "heroSectionButton");
@@ -126,44 +126,44 @@ public class HomePageComp extends HomePageWebElement{
         actions.click(heroSectionButton).perform();
     }
 
-public void clickNextCategoryButton(){
-    logger.info("clickNextCategoryButton");
-    WebElement nextButton = getCategorySectionNextButton();
-    CheckIfNotNull(nextButton, "nextButton");
-    String buttonStatus = nextButton.getAttribute("class");
-    Actions actions = new Actions(getDriver());
-    actions.scrollToElement(nextButton);
-    if (!buttonStatus.contains("p-disabled")){
-        actions.click(nextButton).perform();
-        System.out.println("شغال");
-    }else
-        System.out.println("مش شغال");
-}
+    public void clickNextCategoryButton() {
+        logger.info("clickNextCategoryButton");
+        WebElement nextButton = getCategorySectionNextButton();
+        CheckIfNotNull(nextButton, "nextButton");
+        String buttonStatus = nextButton.getAttribute("class");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(nextButton);
+        if (!buttonStatus.contains("p-disabled")) {
+            actions.click(nextButton).perform();
+            System.out.println("شغال");
+        } else
+            System.out.println("مش شغال");
+    }
 
-    public void clickPreviousCategoryButton(){
+    public void clickPreviousCategoryButton() {
         logger.info("clickPreviousCategoryButton");
         WebElement previousButton = getCategorySectionPreviousButton();
         CheckIfNotNull(previousButton, "previousButton");
         String buttonStatus = previousButton.getAttribute("class");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(previousButton);
-        if (!buttonStatus.contains("p-disabled")){
+        if (!buttonStatus.contains("p-disabled")) {
             actions.click(previousButton).perform();
             System.out.println("شغال");
-        }else
+        } else
             System.out.println("مش شغال");
     }
 
-    private List<WebElement> getAllCategories(){
+    private List<WebElement> getAllCategories() {
         List<WebElement> allCategoriesInsideCategorySection = getAllCategoriesFromCategorySection();
-        CheckIfNotNull(allCategoriesInsideCategorySection.get(0), "allCategoriesInsideCategorySection");
+        CheckIfNotNullForLists(allCategoriesInsideCategorySection, "allCategoriesInsideCategorySection");
         return allCategoriesInsideCategorySection;
     }
 
-    public void clickOnFirstCategoryInsideCategorySection(){
+    public void clickOnFirstCategoryInsideCategorySection() {
         logger.info("clickOnFirstCategoryInsideCategorySection");
         List<WebElement> allCategoriesInsideCategorySection = getAllCategories();
-        if (allCategoriesInsideCategorySection.size() > 0){
+        if (allCategoriesInsideCategorySection.size() > 0) {
             Actions actions = new Actions(getDriver());
             actions.scrollToElement(allCategoriesInsideCategorySection.get(0));
             actions.click(allCategoriesInsideCategorySection.get(0)).perform();
@@ -171,38 +171,45 @@ public void clickNextCategoryButton(){
         waitForAFixedPeriod(2);
     }
 
-    public void clickOnSpecificCategoryInsideCategorySection(int categoryIndex){
+    public void clickOnSpecificCategoryInsideCategorySection(int categoryIndex) {
         logger.info("clickOnSpecificCategoryInsideCategorySection");
         List<WebElement> allCategoriesInsideCategorySection = getAllCategories();
 
-        if (allCategoriesInsideCategorySection.size() > categoryIndex){
-            while (allCategoriesInsideCategorySection.get(categoryIndex).getText().isEmpty()){
-                clickNextCategoryButton();
-            }
-            System.out.println("Cat name: " + allCategoriesInsideCategorySection.get(categoryIndex).getText());
-            Actions actions = new Actions(getDriver());
-            actions.scrollToElement(allCategoriesInsideCategorySection.get(categoryIndex));
-            actions.click(allCategoriesInsideCategorySection.get(categoryIndex)).perform();
+        if (categoryIndex >= allCategoriesInsideCategorySection.size()) {
+            CheckIfItemIsExist(false, "category");
+        }
+
+        while (allCategoriesInsideCategorySection.get(categoryIndex).getText().isEmpty()) {
+            clickNextCategoryButton();
+        }
+
+        System.out.println("Cat name: " + allCategoriesInsideCategorySection.get(categoryIndex).getText());
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(allCategoriesInsideCategorySection.get(categoryIndex));
+        actions.click(allCategoriesInsideCategorySection.get(categoryIndex)).perform();
+
+    }
+
+    public void checkNavigationToExpectedDistination(String newPageUrl, String type) {
+        logger.info("checkNavigationToExpectedDistination");
+        if (getDriver().getCurrentUrl().contains(getDashboardDomian() + newPageUrl)) {
+            logger.info("the {} page is loaded", type);
         } else {
-            System.out.println("Cat name: NOT EXIST ❌❌❌❌❌❌❌❌");
-            //TODO: CHECK THIS AGAIN -------------------------------------------
-//            CheckIfCategoryIsNotExist(true, "categoryIndex");
+            CheckIfNewPageIsLoaded(false, type + " page");
         }
-        waitForAFixedPeriod(2);
     }
 
-    public void checkCategoryPageIsLoaded(){
-        String baseURL = getDashboardDomian();
-        String newURL = "/product-list?category=";
-        if (getDriver().getCurrentUrl().contains(newURL)){
-            logger.info("the new page is loaded");
-        }else {
-            CheckIfNewPageIsLoaded(false,"new page");
-        }
-
+    public void checkCategoryPageIsLoaded() {
+        String url = "product-list?category=";
+        checkNavigationToExpectedDistination(url, "category");
     }
 
-    public void clickNextProductInBestSellerSection(){
+    public void checkProductPageIsLoaded() {
+        String url = "productDetails/";
+        checkNavigationToExpectedDistination(url, "product");
+    }
+
+    public void clickNextProductInBestSellerSection() {
         logger.info("clickNextProductInBestSellerSection");
         WebElement nextProductButtonInBestSellerSection = getNextProductButtonInBestSellerSection();
         CheckIfNotNull(nextProductButtonInBestSellerSection, "nextProductButtonInBestSellerSection");
@@ -210,14 +217,14 @@ public void clickNextCategoryButton(){
         String buttonStatus = nextProductButtonInBestSellerSection.getAttribute("class");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(nextProductButtonInBestSellerSection);
-        if (!buttonStatus.contains("p-disabled")){
+        if (!buttonStatus.contains("p-disabled")) {
             actions.click(nextProductButtonInBestSellerSection).perform();
             System.out.println("شغال");
-        }else
+        } else
             System.out.println("مش شغال");
     }
 
-    public void clickPreviousProductInBestSellerSection(){
+    public void clickPreviousProductInBestSellerSection() {
         logger.info("clickPreviousProductInBestSellerSection");
         WebElement previousProductButtonInBestSellerSection = getPreviousProductButtonInBestSellerSection();
         CheckIfNotNull(previousProductButtonInBestSellerSection, "previousProductButtonInBestSellerSection");
@@ -225,49 +232,99 @@ public void clickNextCategoryButton(){
         String buttonStatus = previousProductButtonInBestSellerSection.getAttribute("class");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(previousProductButtonInBestSellerSection);
-        if (!buttonStatus.contains("p-disabled")){
+        if (!buttonStatus.contains("p-disabled")) {
             actions.click(previousProductButtonInBestSellerSection).perform();
             System.out.println("شغال");
-        }else
+        } else
             System.out.println("مش شغال");
 
     }
 
-    public void checkThatNextProductInBestSellerSectionWorksWell(){
+    public void checkThatNextProductInBestSellerSectionWorksWell() {
         logger.info("checkThatNextProductInBestSellerSectionWorksWell");
         // TODO: -------------------------------------------------------
     }
 
-    public void checkThatPreviousProductInBestSellerSectionWorksWell(){
+    public void checkThatPreviousProductInBestSellerSectionWorksWell() {
         logger.info("checkThatPreviousProductInBestSellerSectionWorksWell");
         // TODO: -------------------------------------------------------
     }
 
+    public void clickOnSpecificProductCardItem(int index) {
+        logger.info("clickProductCardItemWithSpecificName");
+        List<WebElement> productCardItem = getProductCardItem();
+        if (index >= productCardItem.size()) {
+            CheckIfItemIsExist(false, "Product card");
+        }
+        CheckIfNotNull(productCardItem.get(index), "Product Card Item");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(productCardItem.get(index));
+        String productName = productCardItem.get(index).findElement(By.tagName("h6")).getText();
+        logger.info("product name {}", productName);
+        actions.click(productCardItem.get(index)).perform();
+    }
 
+    public int getNumberOfCartItems(){
+        logger.info("getNumberOfCartItems");
+        WebElement numberOfCartItems = getNumberOfItemsInCart();
+        CheckIfNotNull(numberOfCartItems, "cart items");
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(numberOfCartItems);
+        return Integer.parseInt(numberOfCartItems.getText().trim());
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-    public void clickProductCartIcon(){
+    public void clickProductCartIcon() {
         logger.info("clickProductCartIcon");
-        WebElement getBestSellerSection = getBestSellerSection();
-        List<WebElement> getProductCartIcon = getBestSellerSection.findElements(By.id("cartIconButton"));
 
+        numberOfItemsInCartBeforeAddingProduct = getNumberOfCartItems();
+        logger.info("infooooo before" + numberOfItemsInCartBeforeAddingProduct);
+        logger.info("infooooo after" + numberOfItemsInCartAfterAddingProduct);
+
+        List<WebElement> getProductCartIcon = getCartIconInsideProductCart();
+        CheckIfNotNullForLists(getProductCartIcon, "cart icon");
         Actions actions = new Actions(getDriver());
         actions.scrollToElement(getProductCartIcon.get(0));
         actions.click(getProductCartIcon.get(0)).perform();
-//        for (WebElement element : getProductCartIcon) {
-//            actions.click(element).perform();
-//        }
-        CheckIfNotNull(getProductCartIcon.get(0), "getProductCartIcon");
+        waitForAFixedPeriod(1);
+
+        numberOfItemsInCartAfterAddingProduct = getNumberOfCartItems();
+        logger.info("infooooo before" + numberOfItemsInCartBeforeAddingProduct);
+        logger.info("infooooo after" + numberOfItemsInCartAfterAddingProduct);
+        waitForAFixedPeriod(2);
+
     }
+
+    public void checkUpdateNumberOfItemsInCartInHeader(){
+        logger.info("checkUpdateNumberOfItemsInCartInHeader");
+        if (numberOfItemsInCartAfterAddingProduct == numberOfItemsInCartBeforeAddingProduct){
+            checkIfItemIsAdded(false, "product");
+        }
+    }
+
+    public void clickCartIconInHeader(){
+        logger.info("clickCartIconInHeader");
+        WebElement cartIconInHeader = getCartIconInHeader();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(cartIconInHeader);
+        actions.click(cartIconInHeader).perform();
+    }
+
+    public void checkNavigationToCartPageIsDone(){
+        logger.info("checkNavigationToCartPageIsDone");
+        String url = "cart";
+        checkNavigationToExpectedDistination(url, "page");
+    }
+
+
+
+    public void checkTheProductIsAddedSuccessfully(){
+        logger.info("checkTheProductIsAddedSuccessfully");
+        // navigate to cart page
+        WebElement cartIconInHeader = getCartIconInHeader();
+        Actions actions = new Actions(getDriver());
+        actions.scrollToElement(cartIconInHeader);
+        actions.click(cartIconInHeader).perform();
+
+    }
+
 }
