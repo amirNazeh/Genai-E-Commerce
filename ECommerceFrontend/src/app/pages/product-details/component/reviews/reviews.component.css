@@ -1,0 +1,24 @@
+.title {
+  text-align: center;
+  font-family: Maison Neue;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  position: relative;
+  margin-block: 15px;
+}
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -0.7rem;
+  left: 50%;
+  transform: translate(-50%);
+  width: 5%;
+  height: 3px;
+  background-color: currentColor;
+  border-radius: 20px;
+}
+p {
+  color: #000000;
+}

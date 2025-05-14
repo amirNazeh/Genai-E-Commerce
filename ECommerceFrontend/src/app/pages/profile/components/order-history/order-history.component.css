@@ -1,0 +1,56 @@
+.card-container {
+  background: #f5f4f4;
+  margin-bottom: 15px;
+  padding: 20px;
+  border-radius: 16px;
+}
+.card-title {
+  font-weight: bold;
+}
+.order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.order-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.order-info {
+  color: rgb(180, 177, 177);
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: black;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.order-details {
+  margin-top: 1rem;
+}
+
+:host ::ng-deep .p-accordion-toggle-icon {
+  position: absolute;
+  inset-inline-end: 15px;
+}
+:host ::ng-deep .p-accordion-header-link {
+  text-decoration: none;
+  color: black;
+  background: white;
+
+  padding-block: 15px;
+  border-radius: 8px;
+  border: none;
+}

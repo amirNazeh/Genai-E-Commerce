@@ -8,6 +8,7 @@ import { ProfileComponent } from './pages/profile/profile.component';
 import { WishListComponent } from './pages/wish-list/wish-list.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { FaqComponent } from './pages/faq/faq.component';
+import { ProfileDetailsComponent } from './pages/profile/components/profile-details/profile-details.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -18,6 +19,7 @@ const routes: Routes = [
   { path: 'profile', component: ProfileComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'faq', component: FaqComponent },
+  { path: 'profile-details', component: ProfileDetailsComponent },
   {
     path: 'auth',
     loadChildren: () =>

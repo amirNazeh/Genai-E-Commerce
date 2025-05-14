@@ -1,0 +1,59 @@
+<div class="card-container shadow-sm">
+  <h5 class="card-title">Order History</h5>
+  <p-accordion [multiple]="true">
+    <p-accordionTab *ngFor="let order of orders">
+      <!--  Custom Accordion Header -->
+      <ng-template pTemplate="header">
+        <div class="order-header">
+          <img [src]="order.image" alt="product" class="order-image" />
+          <div class="order-info">
+            <div class="product-name">{{ order.productName }}</div>
+            <small class="text-muted"
+              >Order #{{ order.orderNumber }} • {{ order.date }}</small
+            >
+            <div>
+              <p-tag
+                [severity]="order.orderStatus"
+                [value]="order.status"
+                [rounded]="true"
+              />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <!--  Accordion Content -->
+      <div class="order-details">
+        <div class="d-flex justify-content-between flex-wrap">
+          <div>
+            <p><strong>Order Date:</strong> {{ order.fullDate }}</p>
+            <p><strong>Order No:</strong> {{ order.fullOrderNo }}</p>
+            <p><strong>Order Status:</strong> {{ order.orderStatus }}</p>
+            <p><strong>Packages in this Order:</strong> {{ order.packages }}</p>
+            <p><strong>Total Items:</strong> {{ order.items }}</p>
+          </div>
+          <div>
+            <p><strong>Ship to:</strong> {{ order.shippingAddress }}</p>
+            <p><strong>Payment:</strong> {{ order.payment }}</p>
+          </div>
+          <div>
+            <p><strong>Subtotal:</strong> {{ order.subtotal }} EGP</p>
+            <p><strong>Discount:</strong> -{{ order.discount }} EGP</p>
+            <p><strong>Delivery:</strong> {{ order.delivery }} EGP</p>
+            <p>
+              <strong>Total:</strong> <strong>{{ order.total }} EGP</strong>
+            </p>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <button type="button" class="btn btn-outline-secondary">
+              Modify / Cancel Order
+            </button>
+            <button type="button" class="btn btn-dark rounded-pill">
+              Discover More
+            </button>
+          </div>
+        </div>
+      </div>
+    </p-accordionTab>
+  </p-accordion>
+</div>

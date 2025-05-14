@@ -17,7 +17,6 @@ export class CartComponent {
   }
   getAllCartItem() {
     this.cartService.cartCount$.subscribe((count) => {
-      console.log(count);
       this.cartList = count;
     });
   }

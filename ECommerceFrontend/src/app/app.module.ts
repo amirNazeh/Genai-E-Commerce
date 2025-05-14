@@ -42,7 +42,12 @@ import {
 import { WishListComponent } from './pages/wish-list/wish-list.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { FaqComponent } from './pages/faq/faq.component';
-
+import { ReviewsComponent } from './pages/product-details/component/reviews/reviews.component';
+import { UserDataComponent } from './pages/profile/components/user-data/user-data.component';
+import { ProfileComponent } from './pages/profile/profile.component';
+import { ProfileDetailsComponent } from './pages/profile/components/profile-details/profile-details.component';
+import { OrderHistoryComponent } from './pages/profile/components/order-history/order-history.component';
+import { TagModule } from 'primeng/tag';
 @NgModule({
   declarations: [
     AppComponent,
@@ -64,6 +69,11 @@ import { FaqComponent } from './pages/faq/faq.component';
     WishListComponent,
     ContactComponent,
     FaqComponent,
+    ReviewsComponent,
+    ProfileComponent,
+    UserDataComponent,
+    ProfileDetailsComponent,
+    OrderHistoryComponent,
   ],
   imports: [
     BrowserModule,
@@ -84,6 +94,7 @@ import { FaqComponent } from './pages/faq/faq.component';
     SliderModule,
     MenubarModule,
     MegaMenuModule,
+    TagModule,
     NgxGoogleAnalyticsModule.forRoot('G-4QHYZ5P882'),
     NgxGoogleAnalyticsRouterModule.forRoot(),
   ],

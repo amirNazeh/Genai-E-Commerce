@@ -1,0 +1,131 @@
+<div class="container my-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-gradient text-center p-0">
+      <h4 class="mb-0 bg-light p-3 fw-bold">Profile Details</h4>
+    </div>
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center mb-4">
+        <div class="profile-img me-3">
+          <img
+            src="https://img.freepik.com/premium-vector/avatar-profile-icon-flat-style-male-user-profile-vector-illustration-isolated-background-man-profile-sign-business-concept_157943-38764.jpg?semt=ais_hybrid"
+            alt="Profile"
+            class="rounded-circle"
+          />
+        </div>
+        <div>
+          <h5 class="mb-0">Sarah Adham</h5>
+          <small class="text-muted">{{ "sarah@example.com" }}</small>
+        </div>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="fullName"
+              placeholder="Your Full Name"
+              formControlName="fullName"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="mobileNumber" class="form-label">Mobile Number</label>
+            <input
+              type="text"
+              class="form-control"
+              id="mobileNumber"
+              placeholder="Your Mobile Number"
+              formControlName="mobileNumber"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label for="gender" class="form-label">Gender</label>
+            <select class="form-select" id="gender" formControlName="gender">
+              <option value="" disabled selected>Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="country" class="form-label">Country</label>
+            <select class="form-select" id="country" formControlName="country">
+              <option value="" disabled selected>Select Country</option>
+              <option *ngFor="let country of countries" [value]="country">
+                {{ country }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="Your Email"
+              formControlName="email"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="newPassword" class="form-label">New Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="newPassword"
+              placeholder="Your New Password"
+              formControlName="newPassword"
+            />
+          </div>
+        </div>
+
+        <h5 class="mb-3 fw-bold">Shipping Address</h5>
+        <div class="row mb-3">
+          <div class="col-12 mb-3">
+            <label for="addressLine1" class="form-label">Address Line 1</label>
+            <input
+              type="text"
+              class="form-control"
+              id="addressLine1"
+              placeholder="Address Line 1"
+              formControlName="addressLine1"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label for="city" class="form-label">City</label>
+            <input
+              type="text"
+              class="form-control"
+              id="city"
+              placeholder="Your City"
+              formControlName="city"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="state" class="form-label">State</label>
+            <select class="form-select" id="state" formControlName="state">
+              <option value="" disabled selected>Your State</option>
+              <option *ngFor="let state of states" [value]="state">
+                {{ state }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-dark py-2">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

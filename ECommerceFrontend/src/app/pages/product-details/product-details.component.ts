@@ -23,7 +23,7 @@ export class ProductDetailsComponent {
   userId = window.localStorage.getItem('userId');
   @ViewChild('reviewForm') reviewForm!: NgForm;
   filteredProducts: any[] = [];
-
+  showForm = false;
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
@@ -46,7 +46,13 @@ export class ProductDetailsComponent {
       columns: 4,
     },
   ];
-
+  ratings = [
+    { stars: 5, count: 2 },
+    { stars: 4, count: 0 },
+    { stars: 3, count: 0 },
+    { stars: 2, count: 0 },
+    { stars: 1, count: 0 },
+  ];
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       this.productId = params.get('id');
@@ -66,6 +72,7 @@ export class ProductDetailsComponent {
   getProduct(id: any) {
     this.productService.getProductById(id).subscribe({
       next: (response) => {
+        console.log(response);
         this.productItem = response;
 
         this.getProductColor();
@@ -124,18 +131,27 @@ export class ProductDetailsComponent {
   isInCart(colorId: string): boolean {
     return this.cartList?.some((item: any) => item?.colorId === colorId);
   }
-  setReview() {
-    const userReview = this.productItem.reviews.find(
-      (review: any) => review.user.userId === this.userId
-    );
 
-    if (userReview && this.reviewForm) {
-      this.reviewForm.setValue({
-        review: userReview.review,
-        rating: userReview.rating,
-      });
-    }
+  toggleForm() {
+    this.showForm = !this.showForm;
   }
+  setReview() {
+    this.toggleForm();
+
+    setTimeout(() => {
+      const userReview = this.productItem.reviews.find(
+        (review: any) => review.user.userId === this.userId
+      );
+
+      if (userReview && this.reviewForm) {
+        this.reviewForm.setValue({
+          review: userReview.review,
+          rating: userReview.rating,
+        });
+      }
+    });
+  }
+
   submitReview(data: any) {
     const reviewData = {
       productId: this.productItem.productId,

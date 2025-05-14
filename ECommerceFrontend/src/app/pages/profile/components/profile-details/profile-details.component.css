@@ -1,0 +1,48 @@
+.bg-gradient {
+  background: linear-gradient(to right, #f8e1e1, #e1e8f8);
+  border-bottom: none;
+}
+
+.profile-img img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-control,
+.form-select {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  padding: 0.6rem 0.75rem;
+}
+
+.form-control::placeholder {
+  color: #adb5bd;
+}
+
+.form-label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn-dark {
+  background-color: #212529;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-dark:hover {
+  background-color: #000;
+}
+
+.card {
+  border-radius: 8px;
+  border: none;
+}
+
+.card-header {
+  border-radius: 8px 8px 0 0 !important;
+}

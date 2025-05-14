@@ -1,8 +1,7 @@
-<div class="mt-5 pt-5 mx-3 mx-md-5">
+<div class="mt-5 pt-5 container">
   <div class="row">
     <p-galleria
       [value]="colorItem.images"
-      
       class="col-12 col-md-6"
       thumbnailsPosition="left"
       [showThumbnailNavigators]="false"
@@ -13,27 +12,6 @@
 
       <ng-template pTemplate="thumbnail" let-item>
         <div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div>
-        <div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
-          <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
-        </div><div class="thumbnail-container">
           <img [src]="getFullImageUrl(item.imageUrl)" class="thumbnail-img" />
         </div>
       </ng-template>
@@ -136,7 +114,7 @@
           </div>
         </div>
 
-        <p-accordion>
+        <!-- <p-accordion>
           <p-accordionTab header="Rewiews">
             <div
               *ngFor="let review of productItem.reviews"
@@ -171,7 +149,99 @@
               </form>
             </div>
           </p-accordionTab>
-        </p-accordion>
+        </p-accordion> -->
+      </div>
+    </div>
+
+    <!-- reviews section -->
+    <div class="col-12 col-md-6 p-4">
+      <h3 class="title">Reviews</h3>
+
+      <div class="row text-center bg-light p-4 my-3">
+        <!-- Overall Rating -->
+        <div class="col-md-4 mb-3">
+          <h6 class="fw-bold">5.0 Overall Rating</h6>
+          <p-rating [ngModel]="5" [readonly]="true" [cancel]="false" />
+        </div>
+
+        <!-- Rating Breakdown -->
+        <div class="col-md-4 mb-3">
+          <div
+            *ngFor="let rating of ratings"
+            class="d-flex align-items-center mb-1"
+          >
+            <span class="me-2"
+              >{{ rating.stars }} <i class="bi bi-star-fill text-dark"></i
+            ></span>
+            <div class="progress flex-fill" style="height: 8px">
+              <div
+                class="progress-bar bg-dark"
+                [style.width.%]="rating.count * 50"
+              ></div>
+            </div>
+            <span class="ms-2">{{ rating.count }}</span>
+          </div>
+        </div>
+
+        <!-- Fit Indicator -->
+        <div class="col-md-4 mb-3">
+          <h6 class="fw-bold">Runs slightly large</h6>
+          <div class="d-flex justify-content-between">
+            <small>Run small</small>
+            <small>Run large</small>
+          </div>
+          <div
+            class="position-relative mt-1"
+            style="height: 8px; background-color: #e9ecef"
+          >
+            <div
+              class="position-absolute bg-dark"
+              style="width: 20%; height: 100%; left: 70%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-end">
+        <button class="btn btn-dark rounded-3" (click)="toggleForm()">
+          Add Review
+        </button>
+      </div>
+      <div class="card p-3 rounded-3 mt-4" *ngIf="showForm">
+        <h4 class="text-center">Add Review</h4>
+        <form #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
+          <p-rating [cancel]="false" ngModel name="rating"></p-rating>
+          <input
+            class="form-control"
+            placeholder="comment"
+            ngModel
+            name="review"
+          />
+          <button class="btn btn-dark mt-2 rounded-3" type="submit">Add</button>
+        </form>
+      </div>
+
+      <div
+        class="card p-3 rounded-3 mt-4"
+        *ngFor="let review of productItem?.reviews"
+      >
+        <div class="d-flex justify-content-between">
+          <p-rating
+            [ngModel]="review.rating"
+            [readonly]="true"
+            [cancel]="false"
+          />
+          <i
+            class="bi bi-pencil-square pointer"
+            *ngIf="review?.user?.userId === userId"
+            (click)="setReview()"
+          ></i>
+        </div>
+        <h2>Amir</h2>
+        <p>
+          {{ review?.review }}
+        </p>
+        <p class="time m-0">Post on {{ review.createdAt }}</p>
       </div>
     </div>
   </div>
